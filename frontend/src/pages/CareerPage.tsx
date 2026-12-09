@@ -1,5 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLenis } from 'lenis/react';
+
+gsap.registerPlugin(ScrollTrigger);
 import careerHero from '../assets/career/hero.png';
 import legalHero from '../assets/LEGAL/hero.png';
 import careerAb from '../assets/career/ab.png';
@@ -14,6 +19,7 @@ import './CareerPage.css';
 // ─── Types ───────────────────────────────────────────────────────────────────
 interface JobPosition {
   id: string;
+  slug: string;
   title: string;
   department: string;
   location: string;
@@ -27,6 +33,7 @@ interface JobPosition {
 const openPositions: JobPosition[] = [
   {
     id: 'se-001',
+    slug: 'software-engineer',
     title: 'Software Engineer',
     department: 'Engineering',
     location: 'Noida / Hybrid',
@@ -115,16 +122,133 @@ export const CareerPage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState<JobPosition | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [form, setForm] = useState<FormData>(defaultForm);
+  const [jobsList, setJobsList] = useState<JobPosition[]>(openPositions);
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
+  const [shareModalJob, setShareModalJob] = useState<JobPosition | null>(null);
+  const [copiedJobSlug, setCopiedJobSlug] = useState<string | null>(null);
+  const location = useLocation();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDept, setSelectedDept] = useState('All');
+  const [selectedLocation, setSelectedLocation] = useState('All');
+  const [selectedType, setSelectedType] = useState('All');
+  const [sortBy, setSortBy] = useState<'recommended' | 'title-asc' | 'exp-asc' | 'exp-desc'>('recommended');
   const [currentStep, setCurrentStep] = useState(1);
+
+  // Fetch published jobs from backend and merge with fallback openings
+  useEffect(() => {
+    const parseLines = (text: string): string[] =>
+      text
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[-•*\d.)\s]+/, '').trim())
+        .filter(Boolean);
+
+    fetch('/api/jobs/')
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => {
+        if (!Array.isArray(data) || data.length === 0) return;
+        const apiJobs: JobPosition[] = data.map((j: any) => ({
+          id: `job-${j.id}`,
+          slug: j.slug || String(j.title || `job-${j.id}`).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+          title: j.title || 'Open Position',
+          department: j.department || 'General',
+          location: j.work_mode && !String(j.location || '').includes(j.work_mode)
+            ? `${j.location} / ${j.work_mode}`
+            : (j.location || 'Noida / Hybrid'),
+          experience: j.experience_required || '0–2 Years',
+          type: j.employment_type || 'Full-Time',
+          description: j.description || '',
+          responsibilities: parseLines(j.responsibilities || ''),
+          requirements: parseLines(j.requirements || ''),
+        }));
+        const apiTitles = new Set(apiJobs.map((j) => j.title.toLowerCase()));
+        const remainingStatic = openPositions.filter((j) => !apiTitles.has(j.title.toLowerCase()));
+        setJobsList([...apiJobs, ...remainingStatic]);
+      })
+      .catch((err) => {
+        console.error('Failed to load published jobs:', err);
+      });
+  }, []);
+
+  const departments = useMemo(
+    () => ['All', ...Array.from(new Set(jobsList.map((j) => j.department)))],
+    [jobsList]
+  );
+  const locations = useMemo(
+    () => ['All', ...Array.from(new Set(jobsList.map((j) => j.location)))],
+    [jobsList]
+  );
+  const jobTypes = useMemo(
+    () => ['All', ...Array.from(new Set(jobsList.map((j) => j.type)))],
+    [jobsList]
+  );
+
+  const parseMinExperience = (exp: string): number => {
+    const match = exp.match(/\d+/);
+    return match ? parseInt(match[0], 10) : 0;
+  };
+
+  const filteredPositions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    const list = jobsList.filter((job) => {
+      if (selectedDept !== 'All' && job.department !== selectedDept) return false;
+      if (selectedLocation !== 'All' && job.location !== selectedLocation) return false;
+      if (selectedType !== 'All' && job.type !== selectedType) return false;
+      if (q) {
+        const haystack = [
+          job.title,
+          job.department,
+          job.location,
+          job.type,
+          job.description,
+          ...job.responsibilities,
+          ...job.requirements,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'title-asc') {
+      return [...list].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sortBy === 'exp-asc') {
+      return [...list].sort((a, b) => parseMinExperience(a.experience) - parseMinExperience(b.experience));
+    }
+    if (sortBy === 'exp-desc') {
+      return [...list].sort((a, b) => parseMinExperience(b.experience) - parseMinExperience(a.experience));
+    }
+    return list;
+  }, [jobsList, searchQuery, selectedDept, selectedLocation, selectedType, sortBy]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' ||
+    selectedDept !== 'All' ||
+    selectedLocation !== 'All' ||
+    selectedType !== 'All' ||
+    sortBy !== 'recommended';
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedDept('All');
+    setSelectedLocation('All');
+    setSelectedType('All');
+    setSortBy('recommended');
+  };
   const fileInputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLElement>(null);
+  const lenis = useLenis();
 
   const openModal = (job?: JobPosition) => {
     setSelectedJob(job || null);
     setForm(defaultForm);
     setSubmitted(false);
+    setSubmitError('');
     setCurrentStep(1);
     setModalOpen(true);
   };
@@ -136,6 +260,119 @@ export const CareerPage: React.FC = () => {
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', handleKey); document.body.style.overflow = ''; };
   }, [modalOpen]);
+
+  // Lenis-synced GSAP ScrollTrigger animations
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const rootEl = pageRef.current;
+      if (!rootEl) return;
+
+      // 1. Hero entrance + Lenis scrub parallax
+      const heroItems = gsap.utils.toArray<HTMLElement>(
+        '.career-hero__title, .career-hero__subtitle, .career-hero__cta',
+        rootEl
+      );
+      if (heroItems.length > 0) {
+        gsap.from(heroItems, {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      const heroBg = rootEl.querySelector('.career-hero__bg');
+      const heroSection = rootEl.querySelector('.career-hero');
+      if (heroBg && heroSection) {
+        gsap.to(heroBg, {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      // 2. Staggered section & card animations
+      const animateGroup = (triggerSelector: string, itemSelector: string, yOffset = 28) => {
+        const triggerEl = rootEl.querySelector(triggerSelector);
+        const items = gsap.utils.toArray<HTMLElement>(itemSelector, rootEl);
+        if (triggerEl && items.length > 0) {
+          gsap.from(items, {
+            y: yOffset,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: triggerEl,
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+      };
+
+      animateGroup('.career-intro', '.career-intro__inner > *');
+      animateGroup('.career-why', '.career-why-card');
+      animateGroup('.career-lifestyle-section', '.career-lifestyle-card');
+      animateGroup('.career-openings-section', '.career-openings-toolbar, .career-job-card, .career-no-role', 22);
+    }, pageRef);
+
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, []);
+
+  // Open & scroll to shared job when ?job=<slug> is present in URL
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const jobSlug = params.get('job');
+    if (!jobSlug) return;
+    const match = jobsList.find((j) => j.slug.toLowerCase() === jobSlug.toLowerCase());
+    if (!match) return;
+
+    setExpandedJob(match.id);
+    const t = setTimeout(() => {
+      const el = document.getElementById(`job-${match.slug}`);
+      if (el) {
+        if (lenis) {
+          lenis.scrollTo(el, { duration: 1.0, offset: -95 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }, 180);
+    return () => clearTimeout(t);
+  }, [location.search, jobsList, lenis]);
+
+  const getJobShareUrl = (slug: string) =>
+    `${window.location.origin}/company/careers?job=${encodeURIComponent(slug)}`;
+
+  const handleOpenShareModal = (e: React.MouseEvent, job: JobPosition) => {
+    e.stopPropagation();
+    setShareModalJob(job);
+  };
+
+  const handleCopyJobLink = async (job: JobPosition) => {
+    const url = getJobShareUrl(job.slug);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      }
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+    setCopiedJobSlug(job.slug);
+    window.setTimeout(() => {
+      setCopiedJobSlug((prev) => (prev === job.slug ? null : prev));
+    }, 2200);
+  };
 
   const handleBackdrop = (e: React.MouseEvent) => {
     if (modalRef.current && !modalRef.current.contains(e.target as Node)) setModalOpen(false);
@@ -162,13 +399,53 @@ export const CareerPage: React.FC = () => {
   const handleNext = () => setCurrentStep(prev => Math.min(prev + 1, 3));
   const handleBack = () => setCurrentStep(prev => Math.max(prev - 1, 1));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (!form.fullName.trim() || !form.email.trim() || !form.phone.trim()) {
+      setSubmitError('Please provide your full name, email address, and phone number.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    const positionTitle = selectedJob
+      ? selectedJob.title
+      : form.areaOfInterest || 'General Application';
+
+    try {
+      const res = await fetch('/api/careers/apply/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: form.fullName.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          position: positionTitle,
+          current_role: form.currentRole.trim(),
+          experience: form.experience,
+          area_of_interest: form.areaOfInterest,
+          work_location: form.workLocation.join(', '),
+          linkedin: form.linkedin.trim(),
+          portfolio: form.portfolio.trim(),
+          cover_letter: form.coverLetter.trim(),
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to submit application. Please try again.');
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <main className="career-page">
+    <main className="career-page" ref={pageRef}>
       {/* HERO */}
       <section className="career-hero">
         <img src={careerHero} alt="Careers at Sentr AI" className="career-hero__bg" />
@@ -177,7 +454,16 @@ export const CareerPage: React.FC = () => {
           <h1 className="career-hero__title">Careers</h1>
           <p className="career-hero__subtitle">Join Our Team &amp; Build Technology That Makes a Difference</p>
           <div className="career-hero__cta">
-            <a href="#open-positions" className="career-btn career-btn--primary">
+            <a
+              href="#open-positions"
+              className="career-btn career-btn--primary"
+              onClick={(e) => {
+                if (lenis) {
+                  e.preventDefault();
+                  lenis.scrollTo('#open-positions', { duration: 1.15, offset: -70 });
+                }
+              }}
+            >
               View Open Positions
             </a>
             <button className="career-btn career-btn--outline" onClick={() => openModal()}>
@@ -318,77 +604,225 @@ export const CareerPage: React.FC = () => {
 
 
       {/* OPEN POSITIONS */}
-      <section id="open-positions" className="career-section career-section--light">
+      <section id="open-positions" className="career-section career-section--light career-openings-section">
         <div className="container">
-          <div className="career-section__header">
-            <span className="career-label">Current Open Positions</span>
-            <h2 className="career-section__title">Find Your Next Opportunity.</h2>
-            <p className="career-section__desc">Explore our current openings and find a role that matches your skills, experience, and interests.</p>
-          </div>
-          <div className="career-positions">
-            {openPositions.map((job) => (
-              <div key={job.id} className={`career-job-card ${expandedJob === job.id ? 'career-job-card--expanded' : ''}`}>
-                <div className="career-job-card__header" onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}>
-                  <div className="career-job-card__meta">
-                    <span className="career-job-card__dept">{job.department}</span>
-                    <h3 className="career-job-card__title">{job.title}</h3>
-                    <div className="career-job-card__tags">
-                      <span className="career-tag career-tag--location" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        {job.location}
-                      </span>
-                      <span className="career-tag career-tag--exp" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                        {job.experience}
-                      </span>
-                      <span className="career-tag career-tag--type" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                        {job.type}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="career-job-card__actions">
-                    <button className="career-btn career-btn--primary career-btn--sm" onClick={(e) => { e.stopPropagation(); openModal(job); }}>
-                      Apply Now
-                    </button>
-                    <span className="career-job-card__toggle">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: expandedJob === job.id ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }}>
-                        <polyline points="6 9 12 15 18 9"/>
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-                {expandedJob === job.id && (
-                  <div className="career-job-card__body">
-                    <p className="career-job-card__desc">{job.description}</p>
-                    <div className="career-job-card__cols">
-                      <div>
-                        <h4 className="career-job-card__section-title">Key Responsibilities</h4>
-                        <ul className="career-job-card__list">{job.responsibilities.map((r, i) => <li key={i}>{r}</li>)}</ul>
-                      </div>
-                      <div>
-                        <h4 className="career-job-card__section-title">Requirements</h4>
-                        <ul className="career-job-card__list">{job.requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
-                      </div>
-                    </div>
-                    <button className="career-btn career-btn--primary" onClick={() => openModal(job)}>
-                      Apply for this Position
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                    </button>
-                  </div>
-                )}
-              </div>
-            ))}
+          <div className="career-openings-top">
+            <div className="career-section__header career-openings-header">
+              <span className="career-label">Current Open Positions</span>
+              <h2 className="career-section__title">Find Your Next Opportunity.</h2>
+              <p className="career-section__desc">Explore our current openings and find a role that matches your skills, experience, and interests.</p>
+            </div>
+            <div className="career-openings-count" aria-live="polite">
+              Showing <strong>{filteredPositions.length}</strong> of <strong>{jobsList.length}</strong> {jobsList.length === 1 ? 'Role' : 'Roles'}
+            </div>
           </div>
 
-          {/* No Role Fallback */}
-          <div className="career-no-role">
-            <div className="career-no-role__icon">📩</div>
-            <h3 className="career-no-role__title">Don't See a Role That Fits?</h3>
-            <p className="career-no-role__desc">
-              We're always interested in connecting with talented people. If you believe your skills and experience could contribute to Sentr AI, you can still send us your resume.
-            </p>
-            <button className="career-btn career-btn--primary" onClick={() => openModal()}>Submit Your Resume</button>
+          {/* Filter & Sort Toolbar */}
+          <div className="career-openings-toolbar" role="region" aria-label="Filter and sort open positions">
+            <div className="career-openings-toolbar__top">
+              <div className="career-search-box">
+                <svg className="career-search-box__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  type="search"
+                  className="career-search-box__input"
+                  placeholder="Search roles, skills, or keywords..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search open positions"
+                />
+              </div>
+
+              <div className="career-filter-selects">
+                <label className="career-select-wrap">
+                  <span className="career-select-wrap__label">Location</span>
+                  <select
+                    className="career-select"
+                    value={selectedLocation}
+                    onChange={(e) => setSelectedLocation(e.target.value)}
+                    aria-label="Filter by location"
+                  >
+                    {locations.map((loc) => (
+                      <option key={loc} value={loc}>
+                        {loc === 'All' ? 'All Locations' : loc}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="career-select-wrap">
+                  <span className="career-select-wrap__label">Type</span>
+                  <select
+                    className="career-select"
+                    value={selectedType}
+                    onChange={(e) => setSelectedType(e.target.value)}
+                    aria-label="Filter by job type"
+                  >
+                    {jobTypes.map((jt) => (
+                      <option key={jt} value={jt}>
+                        {jt === 'All' ? 'All Types' : jt}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="career-select-wrap">
+                  <span className="career-select-wrap__label">Sort By</span>
+                  <select
+                    className="career-select"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
+                    aria-label="Sort positions"
+                  >
+                    <option value="recommended">Recommended</option>
+                    <option value="title-asc">Title (A–Z)</option>
+                    <option value="exp-asc">Experience (Low to High)</option>
+                    <option value="exp-desc">Experience (High to Low)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div className="career-openings-toolbar__bottom">
+              <div className="career-dept-pills" role="group" aria-label="Filter by department">
+                {departments.map((dept) => (
+                  <button
+                    key={dept}
+                    type="button"
+                    className={`career-dept-pill ${selectedDept === dept ? 'career-dept-pill--active' : ''}`}
+                    onClick={() => setSelectedDept(dept)}
+                  >
+                    {dept}
+                  </button>
+                ))}
+              </div>
+              {hasActiveFilters && (
+                <button type="button" className="career-clear-filters" onClick={resetFilters}>
+                  Reset Filters
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="career-openings-layout">
+            <div className="career-positions">
+              {filteredPositions.length === 0 ? (
+                <div className="career-empty-positions">
+                  <h3>No matching positions found</h3>
+                  <p>Try adjusting your search or filter criteria, or submit your resume for future openings.</p>
+                  <div className="career-empty-positions__actions">
+                    <button type="button" className="career-btn career-btn--outline" onClick={resetFilters}>
+                      Reset Filters
+                    </button>
+                    <button type="button" className="career-btn career-btn--primary" onClick={() => openModal()}>
+                      Submit General Resume
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                filteredPositions.map((job) => (
+                <div key={job.id} id={`job-${job.slug}`} className={`career-job-card ${expandedJob === job.id ? 'career-job-card--expanded' : ''}`}>
+                  <div className="career-job-card__header" onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}>
+                    <div className="career-job-card__meta">
+                      <span className="career-job-card__dept">{job.department}</span>
+                      <h3 className="career-job-card__title">{job.title}</h3>
+                      <div className="career-job-card__tags">
+                        <span className="career-tag career-tag--location" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                          {job.location}
+                        </span>
+                        <span className="career-tag career-tag--exp" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                          {job.experience}
+                        </span>
+                        <span className="career-tag career-tag--type" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                          {job.type}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="career-job-card__actions">
+                      <button
+                        type="button"
+                        className="career-share-btn career-share-btn--icon"
+                        onClick={(e) => handleOpenShareModal(e, job)}
+                        title="Share job"
+                        aria-label={`Share ${job.title}`}
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <circle cx="18" cy="5" r="3" />
+                          <circle cx="6" cy="12" r="3" />
+                          <circle cx="18" cy="19" r="3" />
+                          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+                        </svg>
+                      </button>
+                      <button className="career-btn career-btn--primary career-btn--sm" onClick={(e) => { e.stopPropagation(); openModal(job); }}>
+                        Apply Now
+                      </button>
+                      <span className="career-job-card__toggle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: expandedJob === job.id ? 'rotate(180deg)' : 'none', transition: 'transform 0.3s' }}>
+                          <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                  {expandedJob === job.id && (
+                    <div className="career-job-card__body">
+                      <p className="career-job-card__desc">{job.description}</p>
+                      <div className="career-job-card__cols">
+                        <div>
+                          <h4 className="career-job-card__section-title">Key Responsibilities</h4>
+                          <ul className="career-job-card__list">{job.responsibilities.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                        </div>
+                        <div>
+                          <h4 className="career-job-card__section-title">Requirements</h4>
+                          <ul className="career-job-card__list">{job.requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                        </div>
+                      </div>
+                      <div className="career-job-card__footer-actions">
+                        <button className="career-btn career-btn--primary career-btn--sm" onClick={() => openModal(job)}>
+                          Apply for this Position
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                        <button
+                          type="button"
+                          className={`career-share-btn ${copiedJobSlug === job.slug ? 'career-share-btn--copied' : ''}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleCopyJobLink(job);
+                          }}
+                        >
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                          </svg>
+                          <span>{copiedJobSlug === job.slug ? 'Link Copied!' : 'Copy Job Link'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))
+              )}
+            </div>
+
+            {/* No Role Fallback */}
+            <aside className="career-no-role">
+              <div className="career-no-role__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </div>
+              <h3 className="career-no-role__title">Don't See a Role That Fits?</h3>
+              <p className="career-no-role__desc">
+                We're always interested in connecting with talented people. If you believe your skills and experience could contribute to Sentr AI, you can still send us your resume.
+              </p>
+              <button className="career-btn career-btn--primary" onClick={() => openModal()}>Submit Your Resume</button>
+            </aside>
           </div>
         </div>
       </section>
@@ -586,12 +1020,17 @@ export const CareerPage: React.FC = () => {
                           Next Step
                         </button>
                       ) : (
-                        <button type="submit" className="career-btn career-btn--primary" disabled={!form.consent || !form.resume}>
-                          Submit Application
+                        <button type="submit" className="career-btn career-btn--primary" disabled={!form.consent || !form.resume || isSubmitting}>
+                          {isSubmitting ? 'Submitting...' : 'Submit Application'}
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                         </button>
                       )}
                     </div>
+                    {submitError && (
+                      <p role="alert" style={{ color: '#dc2626', fontSize: '0.88rem', marginTop: '0.75rem', marginBottom: 0 }}>
+                        {submitError}
+                      </p>
+                    )}
                   </form>
                 </>
               ) : (
@@ -609,6 +1048,104 @@ export const CareerPage: React.FC = () => {
                   </button>
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* SHARE JOB POPUP MODAL */}
+      {shareModalJob && (
+        <div
+          className="career-modal-backdrop"
+          data-lenis-prevent
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShareModalJob(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Share ${shareModalJob.title}`}
+        >
+          <div className="career-share-modal" data-lenis-prevent>
+            <div className="career-share-modal__header">
+              <div>
+                <span className="career-share-modal__eyebrow">Share Opportunity</span>
+                <h3 className="career-share-modal__title">{shareModalJob.title}</h3>
+                <p className="career-share-modal__meta">
+                  {shareModalJob.department} · {shareModalJob.location} · {shareModalJob.type}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="career-share-modal__close"
+                onClick={() => setShareModalJob(null)}
+                aria-label="Close share popup"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="career-share-modal__channels">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`Check out this ${shareModalJob.title} role at Sentr AI: ${getJobShareUrl(shareModalJob.slug)}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="career-share-channel"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.22-1.63a11.9 11.9 0 0 0 5.83 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.19-1.24-6.19-3.5-8.42zm-8.46 18.37h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.69.97.99-3.6-.24-.37a9.9 9.9 0 0 1-1.52-5.29c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.91 7.01c0 5.47-4.46 9.9-9.98 9.9zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(getJobShareUrl(shareModalJob.slug))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="career-share-channel"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`Hiring: ${shareModalJob.title} at Sentr AI`)}&url=${encodeURIComponent(getJobShareUrl(shareModalJob.slug))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="career-share-channel"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#0f172a" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>X / Twitter</span>
+              </a>
+              <a
+                href={`mailto:?subject=${encodeURIComponent(`${shareModalJob.title} — Careers at Sentr AI`)}&body=${encodeURIComponent(`Take a look at this opening at Sentr AI:\n\n${shareModalJob.title} (${shareModalJob.location})\n${getJobShareUrl(shareModalJob.slug)}`)}`}
+                className="career-share-channel"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+
+            <div className="career-share-modal__copy-label">Direct Job Link</div>
+            <div className="career-share-modal__copy-row">
+              <input
+                type="text"
+                readOnly
+                value={getJobShareUrl(shareModalJob.slug)}
+                onClick={(e) => (e.target as HTMLInputElement).select()}
+                className="career-share-modal__input"
+                aria-label="Shareable job URL"
+              />
+              <button
+                type="button"
+                className={`career-btn career-btn--sm ${copiedJobSlug === shareModalJob.slug ? 'career-share-btn--copied-solid' : 'career-btn--primary'}`}
+                onClick={() => handleCopyJobLink(shareModalJob)}
+              >
+                {copiedJobSlug === shareModalJob.slug ? 'Copied!' : 'Copy Link'}
+              </button>
             </div>
           </div>
         </div>

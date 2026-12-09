@@ -1,5 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link, Navigate } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ReactLenis, useLenis } from 'lenis/react';
+import type { LenisRef } from 'lenis/react';
+import 'lenis/dist/lenis.css';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
@@ -17,6 +22,7 @@ import { EnterpriseITPage } from './pages/EnterpriseITPage';
 import { CybersecurityPage } from './pages/CybersecurityPage';
 import { SolutionsPage } from './pages/SolutionsPage';
 import { ManufacturingPage } from './pages/ManufacturingPage';
+import { HospitalityHealthcarePage } from './pages/HospitalityHealthcarePage';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { AdminApp } from './admin/AdminApp';
 import heroImg from './assets/contact us/hero.png';
@@ -25,6 +31,8 @@ import siliconImg from './assets/alliance logo/silicon.png';
 import './styles/globals.css';
 import './styles/components.css';
 import './pages/ContactPage.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Simple placeholder pages
 const PlaceholderPage: React.FC<{ title: string }> = ({ title }) => (
@@ -60,6 +68,29 @@ const NotFound: React.FC = () => (
 
 const FULL_CONTACT_SUBTITLE = "Whether you have a question about Aindri, need enterprise IT support or want to explore how we can work together — we're here.";
 
+const CONTACT_SUBJECT_OPTIONS = [
+  { label: 'Aindri — Intelligent Monitoring', inquiryType: 'indri' },
+  { label: 'AI & Computer Vision Solutions', inquiryType: 'other' },
+  { label: 'IoT & Industrial Automation', inquiryType: 'other' },
+  { label: 'Manufacturing / Manufapp MES', inquiryType: 'other' },
+  { label: 'Cybersecurity Solutions', inquiryType: 'cybersecurity' },
+  { label: 'Cloud Infrastructure (Azure / AWS)', inquiryType: 'cloud' },
+  { label: 'Enterprise IT & Digital Workplace', inquiryType: 'enterprise-it' },
+  { label: 'Partnership & Alliances', inquiryType: 'partnership' },
+  { label: 'General Inquiry', inquiryType: 'general' },
+  { label: 'Other', inquiryType: 'other' },
+];
+
+const HEARD_ABOUT_OPTIONS = [
+  'Google Search',
+  'LinkedIn',
+  'Social Media',
+  'Referral / Word of Mouth',
+  'SiliconIndia Magazine',
+  'Event / Conference',
+  'Other',
+];
+
 const ContactPage: React.FC = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const scrollLeft = () => { if (scrollRef.current) scrollRef.current.scrollBy({ left: -300, behavior: 'smooth' }); };
@@ -67,6 +98,73 @@ const ContactPage: React.FC = () => {
 
   const [displayedSubtitle, setDisplayedSubtitle] = useState('');
   const [isTypingDone, setIsTypingDone] = useState(false);
+
+  const [formData, setFormData] = useState({
+    name: '',
+    company: '',
+    phone: '',
+    email: '',
+    subject: '',
+    heardAbout: '',
+    message: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitMessage, setSubmitMessage] = useState('');
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
+      setSubmitStatus('error');
+      setSubmitMessage('Please fill in your name, email, subject, and message.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+    setSubmitMessage('');
+
+    try {
+      const selectedSubject = CONTACT_SUBJECT_OPTIONS.find((opt) => opt.label === formData.subject);
+      const metaLines: string[] = [`Subject: ${formData.subject.trim()}`];
+      if (formData.heardAbout.trim()) {
+        metaLines.push(`How did you hear about us: ${formData.heardAbout.trim()}`);
+      }
+
+      const payload = {
+        full_name: formData.name.trim(),
+        company: formData.company.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        inquiry_type: selectedSubject?.inquiryType || 'general',
+        subject: formData.subject.trim(),
+        heard_about: formData.heardAbout.trim(),
+        message: `${metaLines.join('\n')}\n\n${formData.message.trim()}`,
+      };
+
+      const res = await fetch('/api/contact/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || 'Unable to send your message. Please try again.');
+      }
+
+      setSubmitStatus('success');
+      setSubmitMessage(
+        data.message || 'Thank you for your response. We will review your request and get back to you within 24 hours.'
+      );
+      setFormData({ name: '', company: '', phone: '', email: '', subject: '', heardAbout: '', message: '' });
+    } catch (err) {
+      setSubmitStatus('error');
+      setSubmitMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     let currentIndex = 0;
@@ -174,40 +272,129 @@ const ContactPage: React.FC = () => {
             <div className="contact-card__right">
               <h3 className="contact-card__heading">Send us a message</h3>
               
-              <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+              <form className="contact-form" onSubmit={handleContactSubmit}>
                 <div className="contact-form__row">
                   <div className="form-group">
                     <label className="form-label" htmlFor="name">Name</label>
-                    <input type="text" id="name" className="form-input" placeholder="Name" />
+                    <input
+                      type="text"
+                      id="name"
+                      className="form-input"
+                      placeholder="Name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    />
                   </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="company">Company</label>
-                    <input type="text" id="company" className="form-input" placeholder="Company" />
+                    <input
+                      type="text"
+                      id="company"
+                      className="form-input"
+                      placeholder="Company"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    />
                   </div>
                 </div>
 
                 <div className="contact-form__row">
                   <div className="form-group">
                     <label className="form-label" htmlFor="phone">Phone</label>
-                    <input type="tel" id="phone" className="form-input" placeholder="Phone" />
+                    <input
+                      type="tel"
+                      id="phone"
+                      className="form-input"
+                      placeholder="Phone"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
                   </div>
                   <div className="form-group">
                     <label className="form-label" htmlFor="email">Email</label>
-                    <input type="email" id="email" className="form-input" placeholder="Email" />
+                    <input
+                      type="email"
+                      id="email"
+                      className="form-input"
+                      placeholder="Email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
                   </div>
                 </div>
                 
-                <div className="form-group">
-                  <label className="form-label" htmlFor="subject">Subject</label>
-                  <input type="text" id="subject" className="form-input" placeholder="Subject" />
+                <div className="contact-form__row">
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="subject">Subject</label>
+                    <select
+                      id="subject"
+                      className="form-select"
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    >
+                      <option value="">Select a subject</option>
+                      {CONTACT_SUBJECT_OPTIONS.map((opt) => (
+                        <option key={opt.label} value={opt.label}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label" htmlFor="heardAbout">How did you hear about us?</label>
+                    <select
+                      id="heardAbout"
+                      className="form-select"
+                      value={formData.heardAbout}
+                      onChange={(e) => setFormData({ ...formData, heardAbout: e.target.value })}
+                    >
+                      <option value="">Select an option</option>
+                      {HEARD_ABOUT_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 
                 <div className="form-group form-group--last">
                   <label className="form-label" htmlFor="message">Message</label>
-                  <textarea id="message" className="form-textarea" placeholder="Message" rows={4}></textarea>
+                  <textarea
+                    id="message"
+                    className="form-textarea"
+                    placeholder="Message"
+                    rows={4}
+                    required
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  ></textarea>
                 </div>
+
+                {submitStatus !== 'idle' && (
+                  <div
+                    role="status"
+                    style={{
+                      marginBottom: '1rem',
+                      padding: '0.75rem 1rem',
+                      borderRadius: '10px',
+                      fontSize: '0.88rem',
+                      lineHeight: 1.45,
+                      background: submitStatus === 'success' ? '#eff6ff' : '#fef2f2',
+                      border: `1px solid ${submitStatus === 'success' ? '#bfdbfe' : '#fecaca'}`,
+                      color: submitStatus === 'success' ? '#1e40af' : '#991b1b',
+                    }}
+                  >
+                    {submitMessage}
+                  </div>
+                )}
                 
-                <button type="submit" className="contact-form__btn">Send</button>
+                <button type="submit" className="contact-form__btn" disabled={isSubmitting}>
+                  {isSubmitting ? 'Sending...' : 'Send'}
+                </button>
               </form>
             </div>
           </div>
@@ -338,21 +525,66 @@ const CloudInfrastructureRedirect: React.FC = () => {
   return <Navigate to={`/cloud-solutions${location.hash || ''}`} replace />;
 };
 
+// Sync Lenis scroll events with GSAP ScrollTrigger
+const LenisScrollSync: React.FC = () => {
+  useLenis(() => {
+    ScrollTrigger.update();
+  });
+  return null;
+};
+
 // Inner app that has access to router context for hooks
 const AppInner: React.FC = () => {
   const location = useLocation();
+  const lenisRef = useRef<LenisRef>(null);
+  const isAdminRoute = location.pathname.startsWith('/admin');
   useScrollAnimation();
+
+  // Drive Lenis via GSAP ticker for unified 60/120fps animation sync
+  useEffect(() => {
+    if (isAdminRoute) return;
+
+    function update(time: number) {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    }
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+    };
+  }, [isAdminRoute]);
 
   // Scroll to top on route change (unless hash anchor)
   useEffect(() => {
     if (!location.hash) {
+      lenisRef.current?.lenis?.scrollTo(0, { immediate: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [location.pathname]);
+    const refreshId = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 100);
+    return () => window.clearTimeout(refreshId);
+  }, [location.pathname, location.hash]);
 
   return (
     <>
-      {!location.pathname.startsWith('/admin') && location.pathname !== '/products/indri' && location.pathname !== '/products/aindri' && <Navbar />}
+      {!isAdminRoute && (
+        <ReactLenis
+          root
+          ref={lenisRef}
+          options={{
+            autoRaf: false,
+            lerp: 0.085,
+            duration: 1.2,
+            smoothWheel: true,
+          }}
+        >
+          <LenisScrollSync />
+        </ReactLenis>
+      )}
+      {!isAdminRoute && location.pathname !== '/products/indri' && location.pathname !== '/products/aindri' && <Navbar />}
       <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/" element={<HomePage />} />
@@ -372,6 +604,7 @@ const AppInner: React.FC = () => {
         <Route path="/products/roadmap" element={<PlaceholderPage title="Product Roadmap" />} />
         <Route path="/industries" element={<PlaceholderPage title="Industries" />} />
         <Route path="/industries/manufacturing" element={<ManufacturingPage />} />
+        <Route path="/industries/hospitality-healthcare" element={<HospitalityHealthcarePage />} />
         <Route path="/industries/:slug" element={<PlaceholderPage title="Industry Detail" />} />
         <Route path="/cloud-solutions" element={<CloudSolutionsPage />} />
         <Route path="/microsoft-azure-solutions" element={<Navigate to="/cloud-solutions?openModal=true&provider=azure" replace />} />

@@ -37,6 +37,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       { label: 'Manufacturing', to: '/industries/manufacturing' },
       { label: 'Industrial Operations', to: '/industries/industrial-operations' },
+      { label: 'Hospitality & Healthcare', to: '/industries/hospitality-healthcare' },
     ],
   },
   {

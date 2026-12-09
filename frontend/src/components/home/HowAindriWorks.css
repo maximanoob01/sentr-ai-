@@ -212,27 +212,53 @@
 
 @media (max-width: 768px) {
   .how-works {
-    padding-block: var(--space-8);
+    padding-block: 2rem;
   }
   .how-works__split {
-    gap: 3rem;
+    gap: 1.5rem;
   }
   .how-works__title {
-    font-size: 1.5rem; /* Very compact title */
-    line-height: 1.25;
+    font-size: 1.28rem;
+    line-height: 1.24;
   }
   .how-works__desc {
-    font-size: 0.9rem; /* Smaller description */
+    font-size: 0.82rem;
     line-height: 1.5;
   }
   .how-works__btn {
-    padding: 10px 24px;
-    font-size: 0.9rem;
+    padding: 8px 18px;
+    font-size: 0.82rem;
   }
 }
 
 @media (max-width: 640px) {
   .how-works__grid-col {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .how-works__grid-col::-webkit-scrollbar {
+    display: none;
+  }
+  .how-works__card {
+    flex: 0 0 78vw;
+    max-width: 285px;
+    scroll-snap-align: center;
+    padding: 1.05rem 1rem;
+    border-radius: 14px;
+    min-height: auto;
+  }
+  .how-works__card-title {
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+  .how-works__card-desc {
+    font-size: 0.78rem;
+    line-height: 1.48;
   }
 }

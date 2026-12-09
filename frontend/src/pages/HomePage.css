@@ -181,24 +181,32 @@
     font-weight: 600;
   }
   .why-sentrai__card {
-    min-width: 82vw; /* Match screen width nicely */
-    max-width: 320px;
-    min-height: 480px;
+    min-width: 78vw;
+    max-width: 280px;
+    min-height: auto;
+    border-radius: 16px;
     scroll-snap-align: center;
   }
   .why-sentrai__card-img-wrap {
-    height: 180px !important;
+    height: 145px !important;
+  }
+  .why-sentrai__card-img-content {
+    padding: 0.85rem;
   }
   .why-sentrai__card-title {
-    font-size: 1rem !important;
-    white-space: nowrap;
+    font-size: 0.92rem !important;
+    white-space: normal;
   }
   .why-sentrai__card-desc {
-    font-size: 0.85rem !important;
-    line-height: 1.5;
+    font-size: 0.78rem !important;
+    line-height: 1.45;
   }
   .why-sentrai__card-content {
-    padding: var(--space-4) !important;
+    padding: 0.95rem !important;
+  }
+  .why-sentrai__card-btn {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.9rem;
   }
 }
 

@@ -56,6 +56,23 @@ const steps = [
 
 export const HowAindriWorks: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (window.innerWidth <= 640 && gridRef.current) {
+        const track = gridRef.current;
+        const firstCard = track.firstElementChild as HTMLElement | null;
+        const stepWidth = firstCard ? firstCard.offsetWidth + 12 : track.clientWidth;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: stepWidth, behavior: 'smooth' });
+        }
+      }
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -94,8 +111,8 @@ export const HowAindriWorks: React.FC = () => {
             </Link>
           </div>
 
-          {/* Right Column: 2x2 Grid */}
-          <div className="how-works__grid-col">
+          {/* Right Column: 2x2 Grid (Horizontal auto-slider on mobile) */}
+          <div className="how-works__grid-col" ref={gridRef}>
             {steps.map((step, index) => {
               const isDark = index === 1; // Top-Right: Dark Navy card
               const isBlue = index === 2; // Bottom-Left: Deep Blue card

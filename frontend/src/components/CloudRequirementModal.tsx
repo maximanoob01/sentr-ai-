@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLenis } from 'lenis/react';
 import './CloudRequirementModal.css';
 
 // Brand Logos
@@ -20,6 +21,7 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 }) => {
   const [activeSection, setActiveSection] = useState<number>(1);
   const modalContainerRef = useRef<HTMLDivElement | null>(null);
+  const lenis = useLenis();
 
   const [formData, setFormData] = useState({
     // Section 1: Company & Contact Details
@@ -77,16 +79,19 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      lenis?.stop();
       window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
+      lenis?.start();
     }
 
     return () => {
       document.body.style.overflow = '';
+      lenis?.start();
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, lenis]);
 
   if (!isOpen) return null;
 
@@ -260,6 +265,7 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
   return (
     <div
       className="cloud-modal-overlay"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -267,7 +273,7 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
       aria-modal="true"
       aria-labelledby="cloud-modal-title"
     >
-      <div className="cloud-modal-container" ref={modalContainerRef}>
+      <div className="cloud-modal-container" ref={modalContainerRef} data-lenis-prevent>
         {/* Close Button */}
         <button
           type="button"

@@ -255,16 +255,16 @@
     min-height: 180px;
   }
   .testimonials__quote-card {
-    padding: 24px 20px;
+    padding: 18px 16px;
   }
   .testimonials__controls {
-    bottom: 20px;
-    right: 20px;
+    bottom: 16px;
+    right: 16px;
   }
   .testimonials__quote-text {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 50px; /* Room for absolute controls */
+    font-size: 0.86rem;
+    line-height: 1.48;
+    margin-bottom: 42px;
   }
   .testimonials__quote-author strong {
     font-size: 0.85rem;

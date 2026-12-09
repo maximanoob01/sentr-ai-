@@ -1,6 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLenis } from 'lenis/react';
 import './CloudSolutionsPage.css';
+
+gsap.registerPlugin(ScrollTrigger);
 import { CloudRequirementModal } from '../components/CloudRequirementModal';
 import herooBg from '../assets/heroo.png';
 import msLogo from '../assets/alliance logo/2.png';
@@ -384,6 +389,8 @@ export const CloudSolutionsPage: React.FC = () => {
   const [isCloudModalOpen, setIsCloudModalOpen] = useState(false);
   const [selectedPlatform, setSelectedPlatform] = useState<string>('');
   const servicesScrollRef = React.useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLElement>(null);
+  const lenis = useLenis();
   const location = useLocation();
 
   const handleOpenPlatformModal = (platformTitle: string) => {
@@ -451,9 +458,13 @@ export const CloudSolutionsPage: React.FC = () => {
   useEffect(() => {
     if (location.hash) {
       const scrollToHash = () => {
-        const element = document.querySelector(location.hash);
+        const element = document.querySelector(location.hash) as HTMLElement | null;
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          if (lenis) {
+            lenis.scrollTo(element, { duration: 1.15, offset: -80 });
+          } else {
+            element.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       };
       const t1 = setTimeout(scrollToHash, 80);
@@ -462,10 +473,12 @@ export const CloudSolutionsPage: React.FC = () => {
         clearTimeout(t1);
         clearTimeout(t2);
       };
+    } else if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, lenis]);
 
   // Auto-scroll the services carousel every 5 seconds
   useEffect(() => {
@@ -491,18 +504,90 @@ export const CloudSolutionsPage: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  /* Scroll-reveal */
+  /* Scroll-reveal + Lenis-synced GSAP ScrollTrigger animations */
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
       { threshold: 0.1 }
     );
     document.querySelectorAll('.fade-in-up').forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+
+    const ctx = gsap.context(() => {
+      const rootEl = pageRef.current;
+      if (!rootEl) return;
+
+      // Hero entrance + Lenis scrub parallax
+      const heroItems = gsap.utils.toArray<HTMLElement>(
+        '.cs-hero__headline, .cs-hero__sub, .cs-hero__actions',
+        rootEl
+      );
+      if (heroItems.length > 0) {
+        gsap.from(heroItems, {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      const heroBg = rootEl.querySelector('.cs-hero__bg');
+      const heroSection = rootEl.querySelector('.cs-hero');
+      if (heroBg && heroSection) {
+        gsap.to(heroBg, {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      // Staggered card & item animations triggered on Lenis scroll
+      const animateGroup = (triggerSelector: string, itemSelector: string, yOffset = 28) => {
+        const triggerEl = rootEl.querySelector(triggerSelector);
+        const items = gsap.utils.toArray<HTMLElement>(itemSelector, rootEl);
+        if (triggerEl && items.length > 0) {
+          gsap.from(items, {
+            y: yOffset,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: triggerEl,
+              start: 'top 84%',
+              once: true,
+            },
+          });
+        }
+      };
+
+      animateGroup('.cs-platforms', '.cs-platform-card');
+      animateGroup('.cs-delivery', '.cs-delivery-card');
+      animateGroup('.cs-services', '.cs-service-card');
+      animateGroup('.cs-journey', '.cs-journey-card, .cs-step-card');
+      animateGroup('.cs-ecosystem', '.cs-eco-node', 18);
+      animateGroup('.cs-needs', '.cs-need-card');
+      animateGroup('.cs-industries', '.cs-industry-card');
+      animateGroup('.cs-faq', '.cs-faq-item', 20);
+    }, pageRef);
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      observer.disconnect();
+      ctx.revert();
+    };
   }, []);
 
   return (
-    <main className="cs-page">
+    <main className="cs-page" ref={pageRef}>
       {/* ── HERO ── */}
       <section className="cs-hero" aria-label="Cloud Solutions Hero">
         {/* Photo background */}

@@ -10,6 +10,12 @@ import logging
 
 from .models import DemoRequest, ContactInquiry, CloudEnquiry
 from .serializers import DemoRequestSerializer, ContactInquirySerializer, CloudEnquirySerializer
+from .resend_service import (
+    schedule_contact_confirmation_email,
+    send_aindri_demo_confirmation_email,
+    send_career_application_email,
+    send_cloud_enquiry_confirmation_email,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +38,12 @@ class DemoRequestView(APIView):
         # Save to database
         demo_request = serializer.save()
         logger.info(f"New demo request from {demo_request.full_name} at {demo_request.company}")
+
+        # Send automated Aindri Demo confirmation email via Resend (secondary key)
+        try:
+            send_aindri_demo_confirmation_email(demo_request)
+        except Exception as e:
+            logger.error(f"Failed to send Resend Aindri demo confirmation email: {e}")
 
         # Send notification email (console in dev, SMTP in production)
         try:
@@ -82,6 +94,18 @@ class ContactInquiryView(APIView):
         inquiry = serializer.save()
         logger.info(f"New contact inquiry from {inquiry.full_name} — {inquiry.get_inquiry_type_display()}")
 
+        # Schedule automated Resend confirmation email 5 minutes after submission
+        subject_text = str(request.data.get('subject', '') or '').strip()
+        try:
+            schedule_contact_confirmation_email(
+                to_email=inquiry.email,
+                full_name=inquiry.full_name,
+                inquiry_subject=subject_text,
+                delay_minutes=5,
+            )
+        except Exception as e:
+            logger.error(f"Failed to schedule Resend confirmation email: {e}")
+
         try:
             send_mail(
                 subject=f"[Sentr AI] Contact — {inquiry.get_inquiry_type_display()} from {inquiry.full_name}",
@@ -123,6 +147,12 @@ class CloudEnquiryView(APIView):
 
         enquiry = serializer.save()
         logger.info(f"New cloud services enquiry from {enquiry.company} ({enquiry.contact_person})")
+
+        # Send detailed automated confirmation email to the submitter via Resend
+        try:
+            send_cloud_enquiry_confirmation_email(enquiry)
+        except Exception as e:
+            logger.error(f"Failed to send Resend cloud enquiry confirmation email: {e}")
 
         try:
             send_mail(
@@ -173,8 +203,8 @@ class HealthCheckView(APIView):
         return Response({'status': 'ok', 'service': 'Sentr AI API'})
 
 from rest_framework.generics import ListAPIView, RetrieveAPIView
-from .admin_models import Blog
-from .admin_serializers import BlogSerializer
+from .admin_models import Blog, Job
+from .admin_serializers import BlogSerializer, JobSerializer
 
 class PublicBlogListView(ListAPIView):
     serializer_class = BlogSerializer
@@ -186,4 +216,78 @@ class PublicBlogDetailView(RetrieveAPIView):
     lookup_field = 'slug'
     def get_queryset(self):
         return Blog.objects.filter(status='PUBLISHED')
+
+class PublicJobListView(ListAPIView):
+    serializer_class = JobSerializer
+    def get_queryset(self):
+        return Job.objects.filter(status='PUBLISHED').order_by('-created_at')
+
+
+class CareerApplicationView(APIView):
+    """
+    POST /api/careers/apply/
+    Accept job/career applications for any open or general position and send
+    an automated confirmation email from careers@sentrai.in via Resend.
+    """
+
+    def post(self, request):
+        full_name = str(request.data.get('full_name', '') or '').strip()
+        email = str(request.data.get('email', '') or '').strip().lower()
+        phone = str(request.data.get('phone', '') or '').strip()
+        position = str(request.data.get('position', '') or '').strip() or 'General Application'
+        current_role = str(request.data.get('current_role', '') or '').strip()
+        experience = str(request.data.get('experience', '') or '').strip()
+        area_of_interest = str(request.data.get('area_of_interest', '') or '').strip()
+        work_location = request.data.get('work_location', '')
+        linkedin = str(request.data.get('linkedin', '') or '').strip()
+        portfolio = str(request.data.get('portfolio', '') or '').strip()
+        cover_letter = str(request.data.get('cover_letter', '') or '').strip()
+
+        if len(full_name) < 2 or not email or '@' not in email or not phone:
+            return Response(
+                {'error': 'Please provide your full name, a valid email address, and phone number.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        logger.info(f"New career application from {full_name} for {position}")
+
+        try:
+            send_career_application_email(
+                to_email=email,
+                full_name=full_name,
+                position_title=position,
+            )
+        except Exception as e:
+            logger.error(f"Failed to send career application confirmation email: {e}")
+
+        try:
+            send_mail(
+                subject=f"[Sentr AI Careers] Application — {position} ({full_name})",
+                message=(
+                    f"New career application received:\n\n"
+                    f"Position: {position}\n"
+                    f"Name: {full_name}\n"
+                    f"Email: {email}\n"
+                    f"Phone: {phone}\n"
+                    f"Current Role: {current_role or 'Not provided'}\n"
+                    f"Experience: {experience or 'Not provided'}\n"
+                    f"Area of Interest: {area_of_interest or 'Not provided'}\n"
+                    f"Work Location: {work_location or 'Not provided'}\n"
+                    f"LinkedIn: {linkedin or 'Not provided'}\n"
+                    f"Portfolio: {portfolio or 'Not provided'}\n\n"
+                    f"Cover Letter:\n{cover_letter or 'None'}\n"
+                ),
+                from_email=settings.RESEND_CAREERS_FROM_EMAIL,
+                recipient_list=[settings.NOTIFICATION_EMAIL],
+                fail_silently=True,
+            )
+        except Exception as e:
+            logger.error(f"Failed to send internal career notification: {e}")
+
+        return Response(
+            {
+                'message': 'Application submitted successfully. If shortlisted, our HR team will reach out to you.',
+            },
+            status=status.HTTP_201_CREATED,
+        )
 

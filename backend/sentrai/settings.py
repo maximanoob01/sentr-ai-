@@ -8,6 +8,25 @@ import os
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+def _load_env_file(env_path: Path) -> None:
+    """Load KEY=VALUE pairs from a local .env file without overriding set env vars."""
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_env_file(BASE_DIR / '.env')
+_load_env_file(BASE_DIR.parent / '.env')
+
 # SECURITY WARNING: Change this secret key in production!
 SECRET_KEY = 'django-insecure-sentrai-dev-key-change-in-production-immediately'
 
@@ -124,6 +143,22 @@ REST_FRAMEWORK = {
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 DEFAULT_FROM_EMAIL = 'noreply@sentrai.in'
 NOTIFICATION_EMAIL = 'info@sentrai.in'
+
+# Resend API Configuration (loaded from .env / environment variables)
+RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
+RESEND_API_KEY_SECONDARY = os.environ.get('RESEND_API_KEY_SECONDARY', '')
+RESEND_API_KEYS = [
+    key.strip()
+    for key in (
+        os.environ.get('RESEND_API_KEYS', '').split(',')
+        if os.environ.get('RESEND_API_KEYS')
+        else [RESEND_API_KEY, RESEND_API_KEY_SECONDARY]
+    )
+    if key and key.strip()
+]
+RESEND_FROM_EMAIL = 'Sentr AI <noreply@sentrai.in>'
+RESEND_CAREERS_FROM_EMAIL = 'Sentr AI Careers <careers@sentrai.in>'
+RESEND_AINDRI_FROM_EMAIL = 'Aindri by Sentr AI <aindri@sentrai.in>'
 
 import os
 MEDIA_URL = '/media/'

@@ -282,6 +282,86 @@
   }
 }
 
+@media (max-width: 640px) {
+  .magazine-feature {
+    padding: 2rem 0 2.25rem;
+  }
+
+  .magazine-feature__top {
+    gap: 1.5rem;
+  }
+
+  .magazine-feature__label {
+    font-size: 0.72rem;
+    margin-bottom: 0.65rem;
+    gap: 4px;
+  }
+
+  .magazine-feature__silicon-logo {
+    height: 2.35em;
+  }
+
+  .magazine-feature__magazine-text {
+    font-size: 1.55rem;
+  }
+
+  .magazine-feature__heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .magazine-feature__desc {
+    font-size: 0.84rem;
+    line-height: 1.52;
+    margin-bottom: 0.9rem;
+  }
+
+  .magazine-feature__divider {
+    margin-bottom: 0.9rem;
+  }
+
+  .magazine-feature__btn-wrapper {
+    padding-top: 0;
+    gap: 0.65rem;
+  }
+
+  .magazine-feature__btn-wrapper::before {
+    display: none;
+  }
+
+  .magazine-feature__btn {
+    font-size: 0.82rem;
+    padding: 9px 16px;
+  }
+
+  .magazine-feature__overlay-logo-wrapper {
+    top: 14px;
+    left: 14px;
+  }
+
+  .magazine-feature__overlay-logo {
+    height: 22px;
+  }
+
+  .magazine-feature__floating-card {
+    padding: 14px 16px;
+    margin-top: -10px;
+  }
+
+  .magazine-feature__card-title {
+    font-size: 0.92rem;
+  }
+
+  .magazine-feature__card-logo {
+    height: 17px;
+  }
+
+  .magazine-feature__card-list li {
+    font-size: 0.76rem;
+    margin-bottom: 4px;
+  }
+}
+
 /* ============================================
    Magazine Feature Lightbox Modal
    ============================================ */

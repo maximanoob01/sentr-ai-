@@ -218,6 +218,7 @@
 }
 
 .contact-form .form-input,
+.contact-form .form-select,
 .contact-form .form-textarea {
   background: #f8fafc;
   border: 1px solid #cbd5e1;
@@ -231,6 +232,7 @@
 }
 
 .contact-form .form-input:focus,
+.contact-form .form-select:focus,
 .contact-form .form-textarea:focus {
   background: #ffffff;
   border-color: #2563eb;

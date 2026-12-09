@@ -229,21 +229,28 @@
 
 @media (max-width: 768px) {
   .secondary-services {
-    padding-block: var(--space-8);
+    padding-block: 2rem;
+  }
+  .secondary-services__grid {
+    gap: 1.35rem;
   }
   .secondary-services__header {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
   }
   .secondary-services__header .section-label {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
   }
   .secondary-services__heading {
-    font-size: clamp(1.15rem, 3.6vw, 1.35rem);
+    font-size: 1.22rem;
     white-space: normal;
-    line-height: 1.25;
+    line-height: 1.24;
   }
   .secondary-services__desc {
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.82rem;
+    line-height: 1.52;
+  }
+  .secondary-services__btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.82rem;
   }
 }

@@ -1,6 +1,10 @@
 import React, { useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Hero } from '../components/home/Hero';
+
+gsap.registerPlugin(ScrollTrigger);
 import { AindriIntro } from '../components/home/AindriIntro';
 import { MagazineFeature } from '../components/home/MagazineFeature';
 import { HowAindriWorks } from '../components/home/HowAindriWorks';
@@ -188,8 +192,396 @@ const ExperienceStats: React.FC = () => (
 
 
 export const HomePage: React.FC = () => {
+  const homeRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !homeRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const rootEl = homeRef.current;
+      if (!rootEl) return;
+
+      // 1. Above-the-fold Hero entrance + Lenis scroll parallax
+      const heroItems = gsap.utils.toArray<HTMLElement>(
+        '.hero__dots, .hero__headline-new, .hero__sub-new, .hero__btn-primary, .hero__trust-badge',
+        rootEl
+      );
+      if (heroItems.length > 0) {
+        gsap.from(heroItems, {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      const heroBg = rootEl.querySelector('.hero__bg');
+      const heroSection = rootEl.querySelector('.hero');
+      if (heroBg && heroSection) {
+        gsap.to(heroBg, {
+          yPercent: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
+
+      // 2. Aindri Intro split entrance + buttons
+      const aindriContent = rootEl.querySelector('.aindri-hero__content-col');
+      const aindriVideo = rootEl.querySelector('.aindri-hero__video-col');
+      if (aindriContent) {
+        gsap.from(aindriContent, {
+          x: -32,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.aindri-hero', start: 'top 82%', once: true },
+        });
+      }
+      if (aindriVideo) {
+        gsap.from(aindriVideo, {
+          y: 30,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.8,
+          delay: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.aindri-hero', start: 'top 82%', once: true },
+        });
+      }
+
+      // 3. Magazine Feature split reveal + floating card scrub
+      const magText = rootEl.querySelector('.magazine-feature__text-col');
+      const magImg = rootEl.querySelector('.magazine-feature__image-col');
+      const magFloat = rootEl.querySelector('.magazine-feature__floating-card');
+      if (magText) {
+        gsap.from(magText, {
+          x: -28,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.magazine-feature', start: 'top 82%', once: true },
+        });
+      }
+      if (magImg) {
+        gsap.from(magImg, {
+          x: 28,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.magazine-feature', start: 'top 82%', once: true },
+        });
+      }
+      if (magFloat) {
+        gsap.to(magFloat, {
+          y: -16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.magazine-feature',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+      }
+
+      // 4. How Aindri Works split + staggered step cards
+      const howContent = rootEl.querySelector('.how-works__content-col');
+      const howCards = gsap.utils.toArray<HTMLElement>('.how-works__card', rootEl);
+      if (howContent) {
+        gsap.from(howContent, {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.how-works', start: 'top 82%', once: true },
+        });
+      }
+      if (howCards.length > 0) {
+        gsap.from(howCards, {
+          y: 34,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.how-works__grid-col', start: 'top 84%', once: true },
+        });
+      }
+
+      // 5. Marquee scroll-linked horizontal shift
+      const marqueeTrack = rootEl.querySelector('.marquee-banner__track');
+      const marqueeBanner = rootEl.querySelector('.marquee-banner');
+      if (marqueeTrack && marqueeBanner) {
+        gsap.to(marqueeTrack, {
+          xPercent: -6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: marqueeBanner,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      }
+
+      // 6. Why Sentr AI header + staggered pillar cards
+      const whyHeader = rootEl.querySelector('.why-sentrai__header');
+      const whyCards = gsap.utils.toArray<HTMLElement>('.why-sentrai__card', rootEl);
+      if (whyHeader) {
+        gsap.from(whyHeader, {
+          y: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.why-sentrai', start: 'top 84%', once: true },
+        });
+      }
+      if (whyCards.length > 0) {
+        gsap.from(whyCards, {
+          y: 34,
+          opacity: 0,
+          scale: 0.97,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.why-sentrai__track', start: 'top 84%', once: true },
+        });
+      }
+
+      // 7. Secondary Services split + foreground image float
+      const secHeader = rootEl.querySelector('.secondary-services__header');
+      const secVisual = rootEl.querySelector('.secondary-services__visual');
+      const secContent = rootEl.querySelector('.secondary-services__content');
+      const secFg = rootEl.querySelector('.secondary-services__img-fg');
+      if (secHeader) {
+        gsap.from(secHeader, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.secondary-services', start: 'top 84%', once: true },
+        });
+      }
+      if (secVisual) {
+        gsap.from(secVisual, {
+          x: -28,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.secondary-services__grid', start: 'top 84%', once: true },
+        });
+      }
+      if (secContent) {
+        gsap.from(secContent, {
+          x: 28,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.secondary-services__grid', start: 'top 84%', once: true },
+        });
+      }
+      if (secFg) {
+        gsap.to(secFg, {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.secondary-services',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+      }
+
+      // 8. Experience Stats staggered pop-in
+      const statItems = gsap.utils.toArray<HTMLElement>('.experience-stats__item', rootEl);
+      if (statItems.length > 0) {
+        gsap.from(statItems, {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.experience-stats', start: 'top 90%', once: true },
+        });
+      }
+
+      // 9. Blog Section header + staggered blog cards
+      const blogHeader = rootEl.querySelector('.blog-section__header');
+      const blogCards = gsap.utils.toArray<HTMLElement>('.blog-card', rootEl);
+      if (blogHeader) {
+        gsap.from(blogHeader, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.blog-section', start: 'top 84%', once: true },
+        });
+      }
+      if (blogCards.length > 0) {
+        gsap.from(blogCards, {
+          y: 30,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.blog-section__track', start: 'top 85%', once: true },
+        });
+      }
+
+      // 10. Partnerships header + staggered partner cards
+      const partnerHeader = rootEl.querySelector('.partnerships__header');
+      const partnerCards = gsap.utils.toArray<HTMLElement>('.partnerships__card', rootEl);
+      if (partnerHeader) {
+        gsap.from(partnerHeader, {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.partnerships-section', start: 'top 85%', once: true },
+        });
+      }
+      if (partnerCards.length > 0) {
+        gsap.from(partnerCards, {
+          y: 20,
+          scale: 0.95,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.partnerships__grid', start: 'top 86%', once: true },
+        });
+      }
+
+      // 11. Testimonials split reveal
+      const testHeader = rootEl.querySelector('.testimonials__header');
+      const testImg = rootEl.querySelector('.testimonials__image-wrap');
+      const testQuote = rootEl.querySelector('.testimonials__quote-card');
+      if (testHeader) {
+        gsap.from(testHeader, {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.testimonials-section', start: 'top 85%', once: true },
+        });
+      }
+      if (testImg) {
+        gsap.from(testImg, {
+          x: -24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.testimonials__content', start: 'top 85%', once: true },
+        });
+      }
+      if (testQuote) {
+        gsap.from(testQuote, {
+          x: 24,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.testimonials__content', start: 'top 85%', once: true },
+        });
+      }
+
+      // 12. Final CTA card & buttons
+      const ctaWrap = rootEl.querySelector('.final-cta__wrapper');
+      const ctaBtns = gsap.utils.toArray<HTMLElement>(
+        '.final-cta__btn-primary, .final-cta__btn-secondary',
+        rootEl
+      );
+      if (ctaWrap) {
+        gsap.from(ctaWrap, {
+          y: 28,
+          scale: 0.97,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.final-cta', start: 'top 86%', once: true },
+        });
+      }
+      if (ctaBtns.length > 0) {
+        gsap.from(ctaBtns, {
+          y: 16,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          delay: 0.15,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.final-cta', start: 'top 86%', once: true },
+        });
+      }
+
+      // 13. Interactive GSAP hover & press micro-interactions on Home Page buttons
+      const interactiveBtns = gsap.utils.toArray<HTMLElement>(
+        '.hero__btn-primary, .aindri-hero__btn, .magazine-feature__btn, .how-works__btn, .why-sentrai__header-btn, .why-sentrai__card-btn, .secondary-services__btn, .blog-section__btn, .testimonials__review-btn, .testimonials__btn, .final-cta__btn-primary, .final-cta__btn-secondary',
+        rootEl
+      );
+
+      interactiveBtns.forEach((btn) => {
+        const onEnter = () => gsap.to(btn, { scale: 1.035, duration: 0.22, ease: 'power2.out' });
+        const onLeave = () => gsap.to(btn, { scale: 1, duration: 0.25, ease: 'power2.out' });
+        const onDown = () => gsap.to(btn, { scale: 0.97, duration: 0.1, ease: 'power2.out' });
+        const onUp = () => gsap.to(btn, { scale: 1.035, duration: 0.15, ease: 'power2.out' });
+
+        btn.addEventListener('mouseenter', onEnter);
+        btn.addEventListener('mouseleave', onLeave);
+        btn.addEventListener('mousedown', onDown);
+        btn.addEventListener('mouseup', onUp);
+      });
+
+      // 14. Smooth GSAP hover lift on Home Page cards
+      const interactiveCards = gsap.utils.toArray<HTMLElement>(
+        '.how-works__card, .why-sentrai__card, .blog-card, .partnerships__card',
+        rootEl
+      );
+      interactiveCards.forEach((card) => {
+        const onEnter = () => gsap.to(card, { y: -6, duration: 0.28, ease: 'power2.out' });
+        const onLeave = () => gsap.to(card, { y: 0, duration: 0.32, ease: 'power2.out' });
+        card.addEventListener('mouseenter', onEnter);
+        card.addEventListener('mouseleave', onLeave);
+      });
+    }, homeRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <main>
+    <main ref={homeRef}>
       <Hero />
       <AindriIntro />
       <MagazineFeature />
