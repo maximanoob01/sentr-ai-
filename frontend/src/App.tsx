@@ -25,6 +25,8 @@ import { ManufacturingPage } from './pages/ManufacturingPage';
 import { HospitalityHealthcarePage } from './pages/HospitalityHealthcarePage';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { AdminApp } from './admin/AdminApp';
+import { CookieConsent } from './components/CookieConsent';
+import { NotFoundPage } from './pages/NotFoundPage';
 import heroImg from './assets/contact us/hero.png';
 import magzineImg from './assets/magzine.png';
 import siliconImg from './assets/alliance logo/silicon.png';
@@ -45,23 +47,6 @@ const PlaceholderPage: React.FC<{ title: string }> = ({ title }) => (
       <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>
         This page is being built. In the meantime, <a href="mailto:info@sentrai.in" style={{ color: 'var(--accent)' }}>contact us</a> to learn more.
       </p>
-    </div>
-  </main>
-);
-
-const NotFound: React.FC = () => (
-  <main style={{ paddingTop: 'calc(var(--nav-height) + 4rem)', paddingBottom: '6rem', minHeight: '60vh', display: 'flex', alignItems: 'center' }}>
-    <div className="container" style={{ textAlign: 'center' }}>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--accent)', letterSpacing: '0.12em', marginBottom: '1rem', textTransform: 'uppercase' }}>
-        — 404 —
-      </div>
-      <h1 style={{ fontSize: 'clamp(3rem, 8vw, 6rem)', fontWeight: 900, color: 'var(--text-primary)', letterSpacing: '-0.05em', lineHeight: 1, marginBottom: '1rem' }}>
-        Page not found
-      </h1>
-      <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
-        The page you're looking for doesn't exist or has been moved.
-      </p>
-      <a href="/" className="btn btn-primary btn-lg btn-arrow">Back to Homepage</a>
     </div>
   </main>
 );
@@ -602,7 +587,6 @@ const AppInner: React.FC = () => {
         <Route path="/solutions/:slug" element={<PlaceholderPage title="Solution Detail" />} />
         <Route path="/products" element={<PlaceholderPage title="Products" />} />
         <Route path="/products/roadmap" element={<PlaceholderPage title="Product Roadmap" />} />
-        <Route path="/industries" element={<PlaceholderPage title="Industries" />} />
         <Route path="/industries/manufacturing" element={<ManufacturingPage />} />
         <Route path="/industries/hospitality-healthcare" element={<HospitalityHealthcarePage />} />
         <Route path="/industries/:slug" element={<PlaceholderPage title="Industry Detail" />} />
@@ -619,9 +603,10 @@ const AppInner: React.FC = () => {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/cookie" element={<CookiePage />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       {!location.pathname.startsWith('/admin') && <Footer />}
+      {!location.pathname.startsWith('/admin') && <CookieConsent />}
     </>
   );
 };

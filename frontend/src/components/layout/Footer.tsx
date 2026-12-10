@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
 import logoImg from '../../assets/logo1.png';
+import { openCookieSettingsModal } from '../../utils/cookies';
 
 interface FooterSection {
   id: string;
@@ -164,6 +165,7 @@ export const Footer: React.FC = () => {
             <div className="footer-main__legal">
               <Link to="/privacy">Privacy Policy</Link>
               <Link to="/cookie">Cookie Policy</Link>
+              <button type="button" onClick={openCookieSettingsModal}>Cookie Settings</button>
               <Link to="/terms">Terms of Use</Link>
             </div>
           </div>

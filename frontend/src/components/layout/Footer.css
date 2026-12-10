@@ -290,13 +290,20 @@ a.footer-contact-item:hover svg {
   gap: var(--space-6);
 }
 
-.footer-main__legal a {
+.footer-main__legal a,
+.footer-main__legal button {
   color: #a0aec0;
   text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
   transition: color var(--transition-fast);
 }
 
-.footer-main__legal a:hover {
+.footer-main__legal a:hover,
+.footer-main__legal button:hover {
   color: #fff;
 }
 

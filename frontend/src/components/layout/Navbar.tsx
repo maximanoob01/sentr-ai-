@@ -116,7 +116,7 @@ const navItems: NavItem[] = [
       title: 'Built for Heavy Industry',
       description: 'Learn how our solutions adapt to the unique challenges of manufacturing and continuous operations.',
       buttonText: 'View Case Studies',
-      href: '/industries'
+      href: '/industries/manufacturing'
     }
   },
   {
