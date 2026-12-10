@@ -3,10 +3,10 @@ import { useLenis } from 'lenis/react';
 import './CloudRequirementModal.css';
 
 // Brand Logos
-import sentrLogo from '../assets/logo.png';
-import awsLogo from '../assets/cloud solutions/aws.png';
-import azureLogo from '../assets/cloud solutions/azure-clean.png';
-import gcpLogo from '../assets/alliance logo/googlecloud-horiz.png';
+import sentrLogo from '../assets/logo.webp';
+import awsLogo from '../assets/cloud solutions/aws.webp';
+import azureLogo from '../assets/cloud solutions/azure-clean.webp';
+import gcpLogo from '../assets/alliance logo/googlecloud-horiz.webp';
 
 interface CloudRequirementModalProps {
   isOpen: boolean;

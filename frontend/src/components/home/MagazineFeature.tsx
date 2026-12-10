@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './MagazineFeature.css';
-import magzineImg from '../../assets/magzine.png';
-import certificateImg from '../../assets/certificate.png';
-import siliconLogo from '../../assets/alliance logo/silicon.png';
+import magzineImg from '../../assets/magzine.webp';
+import certificateImg from '../../assets/certificate.webp';
+import siliconLogo from '../../assets/alliance logo/silicon.webp';
 
 interface ModalImageState {
   src: string;

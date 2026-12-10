@@ -1,18 +1,18 @@
 import React from 'react';
 import './Partnerships.css';
 
-import logo1 from '../../assets/alliance logo/1.png';
-import logo2 from '../../assets/alliance logo/2.png';
-import logo3 from '../../assets/alliance logo/3.png';
-import logo4 from '../../assets/alliance logo/4.png';
-import logo5 from '../../assets/alliance logo/5.png';
-import logo6 from '../../assets/alliance logo/6.png';
-import logo7 from '../../assets/alliance logo/7.png';
-import logo9 from '../../assets/alliance logo/9.png';
-import logo10 from '../../assets/alliance logo/10.png';
-import logo11 from '../../assets/alliance logo/11.png';
-import logo12 from '../../assets/alliance logo/12.png';
-import logo13 from '../../assets/alliance logo/13.png';
+import logo1 from '../../assets/alliance logo/1.webp';
+import logo2 from '../../assets/alliance logo/2.webp';
+import logo3 from '../../assets/alliance logo/3.webp';
+import logo4 from '../../assets/alliance logo/4.webp';
+import logo5 from '../../assets/alliance logo/5.webp';
+import logo6 from '../../assets/alliance logo/6.webp';
+import logo7 from '../../assets/alliance logo/7.webp';
+import logo9 from '../../assets/alliance logo/9.webp';
+import logo10 from '../../assets/alliance logo/10.webp';
+import logo11 from '../../assets/alliance logo/11.webp';
+import logo12 from '../../assets/alliance logo/12.webp';
+import logo13 from '../../assets/alliance logo/13.webp';
 
 const partners = [
   { id: 1, logo: logo1, name: 'Partner 1' },

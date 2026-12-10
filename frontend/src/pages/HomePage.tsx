@@ -15,10 +15,10 @@ import { Partnerships } from '../components/home/Partnerships';
 import { Testimonials } from '../components/home/Testimonials';
 import './HomePage.css';
 
-import whyImg1 from '../assets/why us/1.png';
-import whyImg2 from '../assets/why us/2.png';
-import whyImg4 from '../assets/why us/4.png';
-import whyImg5 from '../assets/why us/5.png';
+import whyImg1 from '../assets/why us/1.webp';
+import whyImg2 from '../assets/why us/2.webp';
+import whyImg4 from '../assets/why us/4.webp';
+import whyImg5 from '../assets/why us/5.webp';
 
 // Inline Why Sentr AI section
 const WhySentrAI: React.FC = () => {

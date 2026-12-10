@@ -60,24 +60,24 @@ const FAQAccordion: React.FC = () => {
   );
 };
 
-import heroImg from '../assets/aindri/hero.png';
-import aindriiImg from '../assets/aindri/aindri.png';
+import heroImg from '../assets/aindri/hero.webp';
+import aindriiImg from '../assets/aindri/aindri.webp';
 import aindriDemoVideo from '../assets/aindri/aindri.mp4';
 import ccfVideo from '../assets/aindri/ccf.mp4';
-import girlImg from '../assets/aindri/girl.png';
-import img1 from '../assets/aindri/1.png';
-import img2 from '../assets/aindri/2.png';
-import img3 from '../assets/aindri/3.png';
-import img4 from '../assets/aindri/4.png';
-import img5 from '../assets/aindri/5.png';
-import aaImg from '../assets/aindri/aa.png';
-import abImg from '../assets/aindri/ab.png';
-import acImg from '../assets/aindri/ac.png';
-import adImg from '../assets/aindri/ad.png';
-import aeImg from '../assets/aindri/ae.png';
-import warehouseImg from '../assets/aindri/warehouse.png';
-import cctvHardwareImg from '../assets/cctv.png';
-import iotFactoryImg from '../assets/solution/iot.png';
+import girlImg from '../assets/aindri/girl.webp';
+import img1 from '../assets/aindri/1.webp';
+import img2 from '../assets/aindri/2.webp';
+import img3 from '../assets/aindri/3.webp';
+import img4 from '../assets/aindri/4.webp';
+import img5 from '../assets/aindri/5.webp';
+import aaImg from '../assets/aindri/aa.webp';
+import abImg from '../assets/aindri/ab.webp';
+import acImg from '../assets/aindri/ac.webp';
+import adImg from '../assets/aindri/ad.webp';
+import aeImg from '../assets/aindri/ae.webp';
+import warehouseImg from '../assets/aindri/warehouse.webp';
+import cctvHardwareImg from '../assets/cctv.webp';
+import iotFactoryImg from '../assets/solution/iot.webp';
 
 const howWorksSteps = [
   {

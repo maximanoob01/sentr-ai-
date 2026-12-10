@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './AISolutionsPage.css';
-import herooImg from '../assets/solution/heroo.png';
-import teamPhoto from '../assets/about us/hero.png';
-import card1 from '../assets/solution/card1.png';
+import herooImg from '../assets/solution/heroo.webp';
+import teamPhoto from '../assets/about us/hero.webp';
+import card1 from '../assets/solution/card1.webp';
 
 const FULL_HERO_SUBTITLE =
   'Build smarter operations with artificial intelligence, machine learning, and computer vision. Sentrai helps businesses connect their data, automate complex workflows, and gain real-time insights to make better decisions.';

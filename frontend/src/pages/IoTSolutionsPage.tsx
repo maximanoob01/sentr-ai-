@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './IoTSolutionsPage.css';
-import iotBg from '../assets/solution/iot.png';
-import aboutImg from '../assets/solution/112.png';
+import iotBg from '../assets/solution/iot.webp';
+import aboutImg from '../assets/solution/112.webp';
 
 const FULL_IOT_SUBTITLE =
   'Sentr AI connects your production line, inspection and warehouse with software and AI vision, so every product is tracked, checked and accounted for.';

@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
-import newBg from '../../assets/newbg.png';
+import newBg from '../../assets/newbg.webp';
 import ConstellationGrid from '../ui/constellation-grid';
-import person1 from '../../assets/people/1.png';
-import person2 from '../../assets/people/2.png';
-import person4 from '../../assets/people/4.png';
+import person1 from '../../assets/people/1.webp';
+import person2 from '../../assets/people/2.webp';
+import person4 from '../../assets/people/4.webp';
 
 const SLIDES = [
   {

@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './AindriIntro.css';
 import aindriVideo from '../../assets/aindri.mp4';
-import aindriLogo from '../../assets/aindri/aindri.png';
+import aindriLogo from '../../assets/aindri/aindri.webp';
 
 export const AindriIntro: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);

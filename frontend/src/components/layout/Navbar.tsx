@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
-import logoImg from '../../assets/logo.png';
-import siliconImg from '../../assets/alliance logo/silicon.png';
-import lenovoImg from '../../assets/lenvo.png';
+import logoImg from '../../assets/logo.webp';
+import siliconImg from '../../assets/alliance logo/silicon.webp';
+import lenovoImg from '../../assets/lenvo.webp';
 
 interface NavItem {
   label: string;

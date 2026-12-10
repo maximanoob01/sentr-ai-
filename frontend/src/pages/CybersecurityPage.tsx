@@ -1,15 +1,15 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './CybersecurityPage.css';
-import secuImg from '../assets/solution/secu.png';
-import buildingImg from '../assets/solution/building.png';
-import srv1 from '../assets/solution/enterprise/1.png';
-import srv2 from '../assets/solution/enterprise/2.png';
-import srv3 from '../assets/solution/enterprise/3.png';
-import srv4 from '../assets/solution/enterprise/4.png';
-import handshakeImg from '../assets/career/handshake.png';
-import serverImg from '../assets/cloud solutions/server.png';
-import whyUs1Img from '../assets/why us/1.png';
+import secuImg from '../assets/solution/secu.webp';
+import buildingImg from '../assets/solution/building.webp';
+import srv1 from '../assets/solution/enterprise/1.webp';
+import srv2 from '../assets/solution/enterprise/2.webp';
+import srv3 from '../assets/solution/enterprise/3.webp';
+import srv4 from '../assets/solution/enterprise/4.webp';
+import handshakeImg from '../assets/career/handshake.webp';
+import serverImg from '../assets/cloud solutions/server.webp';
+import whyUs1Img from '../assets/why us/1.webp';
 
 const FULL_HERO_SUBTITLE =
   'Sentr AI helps you spot threats, strengthen security and protect your business data.';

@@ -3,19 +3,19 @@ import { Link } from 'react-router-dom';
 import './SolutionsPage.css';
 
 // Asset imports
-import spaceHeroBg from '../assets/solution/space.png';
-import cctvImg from '../assets/aindri/cctv.png';
-import card1Img from '../assets/solution/card1.png';
-import iotImg from '../assets/solution/iot.png';
-import cloudImg from '../assets/solution/enterprise/3.png';
-import secuImg from '../assets/solution/secu.png';
-import enterpriseImg from '../assets/solution/enterprise/1.png';
-import lenovoImg from '../assets/lenvo.png';
-import ffImg from '../assets/solution/ff.png';
-import ggImg from '../assets/solution/gg.png';
-import hhImg from '../assets/solution/hh.png';
-import backkImg from '../assets/solution/backk.png';
-import contactCardImg from '../assets/contact us/hero.png';
+import spaceHeroBg from '../assets/solution/space.webp';
+import cctvImg from '../assets/aindri/cctv.webp';
+import card1Img from '../assets/solution/card1.webp';
+import iotImg from '../assets/solution/iot.webp';
+import cloudImg from '../assets/solution/enterprise/3.webp';
+import secuImg from '../assets/solution/secu.webp';
+import enterpriseImg from '../assets/solution/enterprise/1.webp';
+import lenovoImg from '../assets/lenvo.webp';
+import ffImg from '../assets/solution/ff.webp';
+import ggImg from '../assets/solution/gg.webp';
+import hhImg from '../assets/solution/hh.webp';
+import backkImg from '../assets/solution/backk.webp';
+import contactCardImg from '../assets/contact us/hero.webp';
 
 const FULL_HERO_SUBTITLE =
   'Sentr AI delivers AI vision, cloud, cybersecurity and enterprise IT solutions built for smooth, reliable operations.';

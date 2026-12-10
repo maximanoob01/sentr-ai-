@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import heroImg from "../assets/LEGAL/hero.png";
+import heroImg from "../assets/LEGAL/hero.webp";
 import "./TermsPage.css";
 
 const tocItems = [

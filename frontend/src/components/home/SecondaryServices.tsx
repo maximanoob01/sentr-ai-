@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom';
 import './SecondaryServices.css';
 
 // Import images
-import bgImage from '../../assets/why us/ee.png';
-import fgImage from '../../assets/aindri.png';
-import person1 from '../../assets/people/1.png';
-import person2 from '../../assets/people/2.png';
-import person3 from '../../assets/people/3.png';
+import bgImage from '../../assets/why us/ee.webp';
+import fgImage from '../../assets/aindri.webp';
+import person1 from '../../assets/people/1.webp';
+import person2 from '../../assets/people/2.webp';
+import person3 from '../../assets/people/3.webp';
 
 export const SecondaryServices: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './HowAindriWorks.css';
-import workBg from '../../assets/work.png';
+import workBg from '../../assets/work.webp';
 
 const steps = [
   {

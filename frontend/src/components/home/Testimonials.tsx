@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './Testimonials.css';
-import manImg from '../../assets/blogs/man.png';
-import person1 from '../../assets/people/1.png';
-import person2 from '../../assets/people/2.png';
-import person4 from '../../assets/people/4.png';
+import manImg from '../../assets/blogs/man.webp';
+import person1 from '../../assets/people/1.webp';
+import person2 from '../../assets/people/2.webp';
+import person4 from '../../assets/people/4.webp';
 
 const testimonials = [
   {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Footer.css';
-import logoImg from '../../assets/logo1.png';
+import logoImg from '../../assets/logo1.webp';
 import { openCookieSettingsModal } from '../../utils/cookies';
 
 interface FooterSection {

@@ -1,24 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useLenis } from 'lenis/react';
 import './BlogPage.css';
-import heroBg from '../assets/blog/hero.png';
-
-interface Blog {
-  id: number;
-  slug: string;
-  category_details: { name: string } | null;
-  title: string;
-  short_description: string;
-  content: string;
-  featured_image: string | null;
-  created_at: string;
-  views: number;
-}
+import heroBg from '../assets/blog/hero.webp';
+import { FALLBACK_BLOGS, type BlogItem as Blog } from '../data/fallbackBlogs';
 
 const BLOG_SUB_PART1 = 'Practical insights across AI, cybersecurity, cloud technology, ';
 const BLOG_SUB_PART2 = 'and modern business IT — from the Sentr AI team.';
 const FULL_BLOG_SUBTITLE = BLOG_SUB_PART1 + BLOG_SUB_PART2;
 
 export const BlogPage: React.FC = () => {
+  const lenis = useLenis();
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
   const [loading, setLoading] = useState(true);
@@ -50,32 +41,39 @@ export const BlogPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/blogs/')
-      .then(res => res.json())
+    fetch('/api/blogs/')
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then(data => {
-        if (Array.isArray(data)) {
+        if (Array.isArray(data) && data.length > 0) {
           setBlogs(data);
         } else {
-          console.error('Expected array of blogs but got:', data);
-          setBlogs([]);
+          setBlogs(FALLBACK_BLOGS);
         }
         setLoading(false);
       })
-      .catch(err => {
-        console.error('Failed to fetch blogs:', err);
+      .catch(() => {
+        setBlogs(FALLBACK_BLOGS);
         setLoading(false);
       });
   }, []);
 
-  // Lock body scroll when modal is open
+  // Lock body & Lenis scroll when modal is open
   useEffect(() => {
     if (selectedBlog) {
       document.body.style.overflow = 'hidden';
+      lenis?.stop();
     } else {
       document.body.style.overflow = '';
+      lenis?.start();
     }
-    return () => { document.body.style.overflow = ''; };
-  }, [selectedBlog]);
+    return () => {
+      document.body.style.overflow = '';
+      lenis?.start();
+    };
+  }, [selectedBlog, lenis]);
 
   // Close on Escape
   useEffect(() => {
@@ -183,10 +181,12 @@ export const BlogPage: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-label={selectedBlog.title}
+          data-lenis-prevent
         >
           <div
             className="blog-modal"
             onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent
           >
             <div className="blog-modal__img-wrap">
               {selectedBlog.featured_image ? (

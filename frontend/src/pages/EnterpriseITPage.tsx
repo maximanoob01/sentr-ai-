@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './EnterpriseITPage.css';
-import spaceBg from '../assets/solution/space.png';
-import car1Img from '../assets/solution/car1.png';
-import srv1 from '../assets/solution/enterprise/1.png';
-import srv2 from '../assets/solution/enterprise/2.png';
-import srv3 from '../assets/solution/enterprise/3.png';
-import srv4 from '../assets/solution/enterprise/4.png';
-import workplaceHeroBg from '../assets/solution/hero.png';
-import emailImg from '../assets/email.png';
+import spaceBg from '../assets/solution/space.webp';
+import car1Img from '../assets/solution/car1.webp';
+import srv1 from '../assets/solution/enterprise/1.webp';
+import srv2 from '../assets/solution/enterprise/2.webp';
+import srv3 from '../assets/solution/enterprise/3.webp';
+import srv4 from '../assets/solution/enterprise/4.webp';
+import workplaceHeroBg from '../assets/solution/hero.webp';
+import emailImg from '../assets/email.webp';
 
 const FULL_HERO_SUBTITLE =
   'Build a smarter, more secure and connected workplace with Sentr AI. We help businesses modernise their IT infrastructure, improve employee productivity, optimise technology costs and manage their digital operations.';

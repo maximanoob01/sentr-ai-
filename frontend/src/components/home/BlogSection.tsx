@@ -1,11 +1,11 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './BlogSection.css';
-import blog1 from '../../assets/blogs/1.png';
-import blog2 from '../../assets/blogs/2.png';
-import blog3 from '../../assets/blogs/3.png';
-import blog4 from '../../assets/blogs/4.png';
-import blog5 from '../../assets/blogs/5.png';
+import blog1 from '../../assets/blogs/1.webp';
+import blog2 from '../../assets/blogs/2.webp';
+import blog3 from '../../assets/blogs/3.webp';
+import blog4 from '../../assets/blogs/4.webp';
+import blog5 from '../../assets/blogs/5.webp';
 
 const blogs = [
   {

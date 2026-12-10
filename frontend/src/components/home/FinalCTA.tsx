@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './FinalCTA.css';
-import emailBg from '../../assets/email.png';
-import logoDark from '../../assets/logo.png';
+import emailBg from '../../assets/email.webp';
+import logoDark from '../../assets/logo.webp';
 
 export const FinalCTA: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './AindriDemoModal.css';
-import logoImg from '../assets/logo.png';
+import logoImg from '../assets/logo.webp';
 
 interface AindriDemoModalProps {
   isOpen: boolean;

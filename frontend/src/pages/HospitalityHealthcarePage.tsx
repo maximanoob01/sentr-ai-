@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HospitalityHealthcarePage.css';
-import wewImg from '../assets/solution/wew.png';
+import wewImg from '../assets/solution/wew.webp';
 import securityCameraGif from '../assets/Security Camera Scanning Crowd.gif';
-import officeImg from '../assets/aindri/office.png';
-import asaImg from '../assets/manfuapp/asa.png';
-import girlImg from '../assets/aindri/girl.png';
-import rerImg from '../assets/solution/rer.png';
-import guestImg from '../assets/manfuapp/guest.png';
-import buildingImg from '../assets/solution/building.png';
-import aindriHeroImg from '../assets/aindri/hero.png';
-import spaceImg from '../assets/solution/space.png';
-import warehouseBg from '../assets/aindri/warehouse.png';
-import mountainBg from '../assets/mountain.png';
+import officeImg from '../assets/aindri/office.webp';
+import asaImg from '../assets/manfuapp/asa.webp';
+import girlImg from '../assets/aindri/girl.webp';
+import rerImg from '../assets/solution/rer.webp';
+import guestImg from '../assets/manfuapp/guest.webp';
+import buildingImg from '../assets/solution/building.webp';
+import aindriHeroImg from '../assets/aindri/hero.webp';
+import spaceImg from '../assets/solution/space.webp';
+import warehouseBg from '../assets/aindri/warehouse.webp';
+import mountainBg from '../assets/mountain.webp';
 
 interface HospitalityPillar {
   id: string;

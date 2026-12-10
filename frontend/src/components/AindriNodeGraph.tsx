@@ -1,5 +1,5 @@
 import React from 'react';
-import herooImg from '../assets/solution/heroo.png';
+import herooImg from '../assets/solution/heroo.webp';
 
 interface FeatureItem {
   id: string;

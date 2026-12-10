@@ -1,22 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ManufacturingPage.css';
-import aavImg from '../assets/cloud solutions/aav.png';
-import slateImg from '../assets/manfuapp/slate.png';
-import img2 from '../assets/manfuapp/2.png';
-import warehouseImg from '../assets/aindri/warehouse.png';
-import iotImg from '../assets/solution/iot.png';
-import cctvImg from '../assets/cctv.png';
+import aavImg from '../assets/cloud solutions/aav.webp';
+import slateImg from '../assets/manfuapp/slate.webp';
+import img2 from '../assets/manfuapp/2.webp';
+import warehouseImg from '../assets/aindri/warehouse.webp';
+import iotImg from '../assets/solution/iot.webp';
+import cctvImg from '../assets/cctv.webp';
 
 // Stylized step numbers matching reference image
-import step01Gray from '../assets/manfuapp/step-01-gray.png';
-import step01Blue from '../assets/manfuapp/step-01-blue.png';
-import step02Gray from '../assets/manfuapp/step-02-gray.png';
-import step02Blue from '../assets/manfuapp/step-02-blue.png';
-import step03Gray from '../assets/manfuapp/step-03-gray.png';
-import step03Blue from '../assets/manfuapp/step-03-blue.png';
-import step04Gray from '../assets/manfuapp/step-04-gray.png';
-import step04Blue from '../assets/manfuapp/step-04-blue.png';
+import step01Gray from '../assets/manfuapp/step-01-gray.webp';
+import step01Blue from '../assets/manfuapp/step-01-blue.webp';
+import step02Gray from '../assets/manfuapp/step-02-gray.webp';
+import step02Blue from '../assets/manfuapp/step-02-blue.webp';
+import step03Gray from '../assets/manfuapp/step-03-gray.webp';
+import step03Blue from '../assets/manfuapp/step-03-blue.webp';
+import step04Gray from '../assets/manfuapp/step-04-gray.webp';
+import step04Blue from '../assets/manfuapp/step-04-blue.webp';
 
 const FULL_HERO_SUBTITLE =
   'Manufapp collects data from your machines and teams in real time, so you can fix problems early and run production with confidence.';

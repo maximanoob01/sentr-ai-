@@ -5,15 +5,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from 'lenis/react';
 
 gsap.registerPlugin(ScrollTrigger);
-import careerHero from '../assets/career/hero.png';
-import legalHero from '../assets/LEGAL/hero.png';
-import careerAb from '../assets/career/ab.png';
-import careerAba from '../assets/career/aba.png';
-import careerAbb from '../assets/career/abb.png';
-import careerHandshake from '../assets/career/handshake.png';
-import careerOwner from '../assets/career/owner.png';
-import careerTt from '../assets/career/tt.png';
-import logo from '../assets/logo.png';
+import careerHero from '../assets/career/hero.webp';
+import legalHero from '../assets/LEGAL/hero.webp';
+import careerAb from '../assets/career/ab.webp';
+import careerAba from '../assets/career/aba.webp';
+import careerAbb from '../assets/career/abb.webp';
+import careerHandshake from '../assets/career/handshake.webp';
+import careerOwner from '../assets/career/owner.webp';
+import careerTt from '../assets/career/tt.webp';
+import logo from '../assets/logo.webp';
 import './CareerPage.css';
 
 // ─── Types ───────────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import heroImg from "../assets/contact us/hero.png";
+import heroImg from "../assets/contact us/hero.webp";
 import "./PrivacyPage.css";
 
 const tocSections = [
