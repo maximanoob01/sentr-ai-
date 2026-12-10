@@ -26,7 +26,7 @@ import { HospitalityHealthcarePage } from './pages/HospitalityHealthcarePage';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { AdminApp } from './admin/AdminApp';
 import heroImg from './assets/contact us/hero.png';
-import workImg from './assets/work.png';
+import magzineImg from './assets/magzine.png';
 import siliconImg from './assets/alliance logo/silicon.png';
 import './styles/globals.css';
 import './styles/components.css';
@@ -426,7 +426,7 @@ const ContactPage: React.FC = () => {
 
             <div className="fade-in-up contact-feature__visual">
               <div className="contact-feature__img-wrap">
-                <img src={workImg} alt="Sentr AI Workspace" />
+                <img src={magzineImg} alt="SiliconIndia Magazine Feature" />
               </div>
             </div>
           </div>

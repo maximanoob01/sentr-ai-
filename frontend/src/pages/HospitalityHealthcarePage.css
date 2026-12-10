@@ -185,16 +185,16 @@
 /* ── 2. HOSPITALITY VISION OVERVIEW SECTION ───────────────────── */
 .hh-overview {
   padding: 3.25rem 0;
-  background: #f8fafc;
+  background: #ffffff;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
 }
 
 .hh-overview__grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.95fr 1.05fr;
   gap: 2.75rem;
-  align-items: start;
+  align-items: center;
 }
 
 .hh-overview__title {
@@ -203,7 +203,7 @@
   color: #0f172a;
   letter-spacing: -0.025em;
   line-height: 1.22;
-  margin: 0 0 1rem 0;
+  margin: 0.35rem 0 0.25rem 0;
 }
 
 .hh-overview__media {
@@ -211,16 +211,17 @@
   border: none;
   box-shadow: none;
   border-radius: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   overflow: visible;
 }
 
 .hh-overview__img {
   width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 390px;
   object-fit: contain;
   display: block;
+  mix-blend-mode: multiply;
 }
 
 .hh-overview__pills {
@@ -283,6 +284,31 @@
   padding: 3.75rem 0;
   border-top: 1px solid #f1f5f9;
   background: #ffffff;
+}
+
+.hh-showcase--bg {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-top: none;
+  overflow: hidden;
+}
+
+.hh-showcase__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 26, 0.72) 0%, rgba(15, 23, 42, 0.82) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hh-showcase--bg .hh-eyebrow {
+  color: #93c5fd;
+}
+
+.hh-showcase--bg .hh-showcase__title {
+  color: #ffffff;
 }
 
 .hh-showcase__header {
@@ -1107,7 +1133,7 @@
   }
 
   .hh-overview__img {
-    max-height: 175px;
+    max-height: 250px;
   }
 
   .hh-overview__pills {
