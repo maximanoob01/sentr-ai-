@@ -146,12 +146,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 345px;
+  min-height: 440px;
 }
 
 .hh-hero__pill-frame {
-  width: 250px;
-  height: 335px;
+  width: 320px;
+  height: 420px;
   border-radius: 9999px;
   overflow: hidden;
   border: 1px solid #e2e8f0;
@@ -169,15 +169,15 @@
 }
 
 .hh-hero__circle-frame {
-  width: 138px;
-  height: 138px;
+  width: 176px;
+  height: 176px;
   border-radius: 50%;
   overflow: hidden;
   border: 5px solid #ffffff;
   box-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.22);
   position: absolute;
-  bottom: 12px;
-  right: 14px;
+  bottom: 8px;
+  right: 4px;
   z-index: 3;
   background: #f8fafc;
 }
@@ -263,8 +263,8 @@
 
 .hh-hero__annotation {
   position: absolute;
-  top: 26px;
-  right: 12px;
+  top: 14px;
+  right: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -345,12 +345,22 @@
   box-shadow: 0 16px 34px -8px rgba(37, 99, 235, 0.28);
 }
 
-.hh-photo-card--black {
-  background: #000000;
+.hh-photo-card--blue {
+  background: linear-gradient(145deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
 }
 
-.hh-photo-card--black .hh-photo-card__overlay {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.88) 100%);
+.hh-photo-card--blue .hh-photo-card__img {
+  object-fit: contain;
+  padding: 1.35rem 1.2rem 3.1rem;
+  transform: scale(0.9);
+}
+
+.hh-photo-card--blue:hover .hh-photo-card__img {
+  transform: scale(0.94);
+}
+
+.hh-photo-card--blue .hh-photo-card__overlay {
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.08) 0%, rgba(15, 23, 42, 0.72) 100%);
 }
 
 .hh-photo-card__img {
@@ -506,9 +516,22 @@
 
 /* ── 3. SENTR AI VISION PLATFORM (SPLIT HEADER + 6 MINIMAL CARDS) ── */
 .hh-platform {
+  position: relative;
   padding: 4rem 0;
-  border-top: 1px solid #f1f5f9;
-  background: #ffffff;
+  border-top: 1px solid #0f172a;
+  background-color: #090e1a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.hh-platform__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 14, 26, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
 .hh-platform__split-header {
@@ -521,19 +544,27 @@
   margin: 0 auto 2.5rem;
 }
 
+.hh-platform--bg .hh-eyebrow {
+  color: #93c5fd;
+}
+
 .hh-platform__title {
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   font-weight: 800;
-  color: #0f172a;
+  color: #ffffff;
   letter-spacing: -0.025em;
   line-height: 1.18;
   margin: 0;
 }
 
+.hh-platform--bg .hh-hero__title-accent {
+  color: #60a5fa;
+}
+
 .hh-platform__lead {
   font-size: 0.98rem;
   line-height: 1.65;
-  color: #475569;
+  color: #cbd5e1;
   max-width: 640px;
   margin: 0 auto;
 }
@@ -545,8 +576,10 @@
 }
 
 .hh-feature-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 16px;
   padding: 1.45rem 1.35rem;
   display: flex;
@@ -1032,20 +1065,20 @@
   }
 
   .hh-hero__visual {
-    min-height: 220px;
+    min-height: 280px;
   }
 
   .hh-hero__pill-frame {
-    width: 168px;
-    height: 220px;
+    width: 215px;
+    height: 275px;
   }
 
   .hh-hero__circle-frame {
-    width: 92px;
-    height: 92px;
-    border-width: 3px;
+    width: 118px;
+    height: 118px;
+    border-width: 4px;
     bottom: 4px;
-    right: 16px;
+    right: 10px;
   }
 
   .hh-hero__annotation {

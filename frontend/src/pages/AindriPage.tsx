@@ -62,7 +62,8 @@ const FAQAccordion: React.FC = () => {
 
 import heroImg from '../assets/aindri/hero.png';
 import aindriiImg from '../assets/aindri/aindri.png';
-import ccImg from '../assets/aindri/cc.png';
+import aindriDemoVideo from '../assets/aindri/aindri.mp4';
+import ccfVideo from '../assets/aindri/ccf.mp4';
 import girlImg from '../assets/aindri/girl.png';
 import img1 from '../assets/aindri/1.png';
 import img2 from '../assets/aindri/2.png';
@@ -118,7 +119,39 @@ const howWorksSteps = [
    ============================================ */
 export const AindriPage: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
+  const pipelineGridRef = useRef<HTMLDivElement>(null);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (window.innerWidth <= 768 && pipelineGridRef.current) {
+        const track = pipelineGridRef.current;
+        const firstCard = track.firstElementChild as HTMLElement | null;
+        const stepWidth = firstCard ? firstCard.offsetWidth + 12 : track.clientWidth;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
+          track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: stepWidth, behavior: 'smooth' });
+        }
+      }
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    if (!isVideoModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsVideoModalOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isVideoModalOpen]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -197,10 +230,7 @@ export const AindriPage: React.FC = () => {
               <button
                 type="button"
                 className="indri-btn-play"
-                onClick={() => {
-                  const target = document.querySelector('.indri-issues');
-                  target?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                onClick={() => setIsVideoModalOpen(true)}
               >
                 <div className="indri-play-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -223,89 +253,72 @@ export const AindriPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ======== 1.5 THE REALITY (NEW SECTION) ======== */}
+      {/* ======== 1.5 THE REALITY (EDITORIAL HUD SECTION) ======== */}
       <section className="indri-issues section-y">
         <div className="container">
-          <div className="indri-issues__header fade-in-up">
-            <div className="indri-issues__header-left">
-              <h2 className="indri-issues__heading">
-                Your Cameras Record Everything.<br />Who Is Watching?
-              </h2>
+          <div className="indri-issues__hud">
+            {/* Top HUD Meta Bar */}
+            <div className="indri-issues__hud-top">
+              <span className="indri-issues__hud-code">01 // REAL-TIME MONITORING</span>
+              <span className="indri-issues__hud-code">AI VISION · 24/7</span>
             </div>
-            <div className="indri-issues__header-right">
-              <p className="indri-issues__subtext">
-                Normal CCTV shows you what went wrong after the damage is done. Aindri turns your existing cameras into an AI monitor that spots problems as they happen and alerts your team right away.
-              </p>
-            </div>
-          </div>
 
-          <div className="indri-issues__grid">
-            <div className="indri-issues__list">
-              {[
-                { num: '01', text: 'A tampered package.' },
-                { num: '02', text: 'A misloaded shipment.' },
-                { num: '03', text: 'Unexpected product movement.' },
-                { num: '04', text: 'An unsafe activity.' },
-              ].map((item, i) => (
-                <div key={item.num} className="indri-issues__card fade-in-up" style={{ transitionDelay: `${i * 0.1}s` }}>
-                  <div className="indri-issues__card-num">{item.num}</div>
-                  <div className="indri-issues__card-text">{item.text}</div>
-                </div>
-              ))}
+            {/* Background Uncropped Video Layer */}
+            <div className="indri-issues__video-stage">
+              <video
+                className="indri-issues__video-frame"
+                src={ccfVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                aria-label="Aindri live camera monitoring"
+              />
             </div>
-            
-            <div className="indri-issues__visual fade-in-up" style={{ transitionDelay: '0.4s' }}>
-              <div className="indri-issues__image-wrap">
-                <img src={ccImg} alt="CCTV Analysis" className="indri-issues__image" />
-                <div className="indri-issues__overlay">
-                  <h3 className="indri-issues__overlay-title">Aindri changes that.</h3>
+
+            {/* Foreground Structured HUD Content */}
+            <div className="indri-issues__hud-grid">
+              <div className="indri-issues__hud-left fade-in-up">
+                <div className="indri-issues__header">
+                  <span className="indri-issues__kicker">Continuous Intelligence</span>
+                  <h2 className="indri-issues__heading">
+                    Your Cameras Record Everything.<br />
+                    <span className="indri-issues__heading-accent">Who Is Watching?</span>
+                  </h2>
+                </div>
+
+                <div className="indri-issues__list">
+                  {[
+                    { num: '01', text: 'A tampered package.' },
+                    { num: '02', text: 'A misloaded shipment.' },
+                    { num: '03', text: 'Unexpected product movement.' },
+                    { num: '04', text: 'An unsafe activity.' },
+                  ].map((item, i) => (
+                    <div key={item.num} className="indri-issues__card fade-in-up" style={{ transitionDelay: `${i * 0.08}s` }}>
+                      <div className="indri-issues__card-num">{item.num}</div>
+                      <div className="indri-issues__card-text">{item.text}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="indri-issues__floating-card fade-in-up" style={{ transitionDelay: '0.6s' }}>
-                <p className="indri-issues__floating-text">
-                  Instead of simply recording activity, Aindri continuously analyzes live camera feeds to identify relevant events and bring important anomalies to your team's attention in real time.
-                </p>
-                <div className="indri-issues__floating-status">
-                  <span className="status-dot"></span>
-                  Real-time Alert
+
+              <div className="indri-issues__hud-right fade-in-up" style={{ transitionDelay: '0.2s' }}>
+                <div className="indri-issues__counter">
+                  <span className="indri-issues__counter-big">1</span>
+                  <span className="indri-issues__counter-sub">/4</span>
+                </div>
+
+                <div className="indri-issues__right-note">
+                  <span className="indri-issues__note-dot" aria-hidden="true" />
+                  <p className="indri-issues__subtext">
+                    Normal CCTV shows you what went wrong after the damage is done. Aindri turns your existing cameras into an AI monitor that spots problems as they happen and alerts your team right away.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-
-      {/* ======== MARQUEE STRIP ======== */}
-      <div className="aindri-node__marquee-strip">
-        <div className="aindri-node__marquee-content">
-          <span>Real-Time Detection</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>5 Core Capabilities</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>Existing Camera Infrastructure</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>Snapshot-Based Evidence</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>24/7 Operational Visibility</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          
-          {/* Duplicate for infinite loop */}
-          <span>Real-Time Detection</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>5 Core Capabilities</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>Existing Camera Infrastructure</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>Snapshot-Based Evidence</span>
-          <span className="aindri-node__marquee-dot">•</span>
-          <span>24/7 Operational Visibility</span>
-          <span className="aindri-node__marquee-dot">•</span>
-        </div>
-      </div>
-
-      {/* ======== 2. AINDRI AT THE CENTER OF YOUR OPERATIONS ======== */}
-      <AindriNodeGraph />
 
       {/* ======== 2.5 FROM SURVEILLANCE TO INTELLIGENCE ======== */}
       <section id="product" className="surveillance-intel section-y">
@@ -392,7 +405,7 @@ export const AindriPage: React.FC = () => {
           </div>
 
           {/* 5-Step Pipeline Grid */}
-          <div className="aindri-pipeline__grid fade-in-up" style={{ transitionDelay: '0.2s' }}>
+          <div ref={pipelineGridRef} className="aindri-pipeline__grid fade-in-up" style={{ transitionDelay: '0.2s' }}>
             {howWorksSteps.map((step, i) => (
               <div key={step.num} className="aindri-pipeline__card" style={{ transitionDelay: `${i * 0.08}s` }}>
                 <div className="aindri-pipeline__card-top">
@@ -401,11 +414,6 @@ export const AindriPage: React.FC = () => {
 
                 <h3 className="aindri-pipeline__card-title">{step.title}</h3>
                 <p className="aindri-pipeline__card-desc">{step.desc}</p>
-
-                <div className="aindri-pipeline__card-footer">
-                  <span className="aindri-pipeline__card-tag">{step.tag}</span>
-                  <span className="aindri-pipeline__card-step-indicator">{i + 1}/5</span>
-                </div>
               </div>
             ))}
           </div>
@@ -582,6 +590,9 @@ export const AindriPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* ======== 2. AINDRI AT THE CENTER OF YOUR OPERATIONS ======== */}
+      <AindriNodeGraph />
 
       {/* ======== 4. WHO IS AINDRI FOR ======== */}
       <section id="usecases" className="who-aindri-for">
@@ -803,6 +814,41 @@ export const AindriPage: React.FC = () => {
 
       {/* ======== DEMO POPUP MODAL ======== */}
       <AindriDemoModal isOpen={isDemoModalOpen} onClose={handleCloseModal} />
+
+      {/* ======== VIDEO POPUP MODAL ======== */}
+      {isVideoModalOpen && (
+        <div
+          className="indri-video-modal__backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="How Aindri Works Video"
+          onClick={() => setIsVideoModalOpen(false)}
+        >
+          <div
+            className="indri-video-modal__dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="indri-video-modal__close"
+              onClick={() => setIsVideoModalOpen(false)}
+              aria-label="Close video"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <video
+              src={aindriDemoVideo}
+              className="indri-video-modal__player"
+              controls
+              autoPlay
+              playsInline
+            />
+          </div>
+        </div>
+      )}
 
     </main>
   );

@@ -25,6 +25,7 @@ interface JobPosition {
   location: string;
   experience: string;
   type: string;
+  createdAt?: string;
   description: string;
   responsibilities: string[];
   requirements: string[];
@@ -159,6 +160,7 @@ export const CareerPage: React.FC = () => {
             : (j.location || 'Noida / Hybrid'),
           experience: j.experience_required || '0–2 Years',
           type: j.employment_type || 'Full-Time',
+          createdAt: j.created_at,
           description: j.description || '',
           responsibilities: parseLines(j.responsibilities || ''),
           requirements: parseLines(j.requirements || ''),
@@ -353,6 +355,23 @@ export const CareerPage: React.FC = () => {
 
   const getJobShareUrl = (slug: string) =>
     `${window.location.origin}/company/careers?job=${encodeURIComponent(slug)}`;
+
+  const formatTimeAgo = (isoDate?: string): string => {
+    if (!isoDate) return 'Posted recently';
+    const diffMs = Date.now() - new Date(isoDate).getTime();
+    if (Number.isNaN(diffMs) || diffMs < 0) return 'Posted just now';
+    const mins = Math.floor(diffMs / 60000);
+    if (mins < 1) return 'Posted just now';
+    if (mins < 60) return `Posted ${mins}m ago`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 24) return `Posted ${hours}h ago`;
+    const days = Math.floor(hours / 24);
+    if (days < 7) return `Posted ${days}d ago`;
+    const weeks = Math.floor(days / 7);
+    if (weeks < 5) return `Posted ${weeks}w ago`;
+    const months = Math.floor(days / 30);
+    return `Posted ${months}mo ago`;
+  };
 
   const handleOpenShareModal = (e: React.MouseEvent, job: JobPosition) => {
     e.stopPropagation();
@@ -726,7 +745,10 @@ export const CareerPage: React.FC = () => {
                 <div key={job.id} id={`job-${job.slug}`} className={`career-job-card ${expandedJob === job.id ? 'career-job-card--expanded' : ''}`}>
                   <div className="career-job-card__header" onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}>
                     <div className="career-job-card__meta">
-                      <span className="career-job-card__dept">{job.department}</span>
+                      <div className="career-job-card__top-meta">
+                        <span className="career-job-card__dept">{job.department}</span>
+                        <span className="career-job-card__posted">&middot; {formatTimeAgo(job.createdAt)}</span>
+                      </div>
                       <h3 className="career-job-card__title">{job.title}</h3>
                       <div className="career-job-card__tags">
                         <span className="career-tag career-tag--location" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>

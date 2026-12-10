@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HospitalityHealthcarePage.css';
 import wewImg from '../assets/solution/wew.png';
-import lprcImg from '../assets/solution/lprc.png';
 import officeImg from '../assets/aindri/office.png';
-import secuImg from '../assets/solution/secu.png';
+import asaImg from '../assets/manfuapp/asa.png';
 import girlImg from '../assets/aindri/girl.png';
 import rerImg from '../assets/solution/rer.png';
+import guestImg from '../assets/manfuapp/guest.png';
 import buildingImg from '../assets/solution/building.png';
 import aindriHeroImg from '../assets/aindri/hero.png';
 import spaceImg from '../assets/solution/space.png';
+import warehouseBg from '../assets/aindri/warehouse.png';
 
 interface HospitalityPillar {
   id: string;
@@ -40,7 +41,7 @@ const HOSPITALITY_PILLARS: HospitalityPillar[] = [
       'Monitor overcrowding in lobbies, swimming pools, and event spaces.',
       'Receive real-time alerts to support faster incident response.',
     ],
-    image: secuImg,
+    image: asaImg,
   },
   {
     id: 'guest-experience',
@@ -58,7 +59,7 @@ const HOSPITALITY_PILLARS: HospitalityPillar[] = [
       'Support personalized digital signage and guest communication.',
       'Gain insights into guest engagement and experience trends.',
     ],
-    image: officeImg,
+    image: guestImg,
   },
   {
     id: 'operations',
@@ -185,7 +186,6 @@ export const HospitalityHealthcarePage: React.FC = () => {
           <div className="hh-hero__grid">
             {/* Left Copy */}
             <div>
-              <span className="hh-eyebrow">AI-POWERED HOSPITALITY INTELLIGENCE</span>
               <h1 className="hh-hero__title">
                 Protect Your Guests. Improve Operations.{' '}
                 <span className="hh-hero__title-accent">Deliver Exceptional Experiences.</span>
@@ -197,16 +197,6 @@ export const HospitalityHealthcarePage: React.FC = () => {
               <div className="hh-hero__actions">
                 <Link to="/company/contact" className="hh-btn-pill hh-btn-pill--primary">
                   Request a Demo
-                </Link>
-                <Link
-                  to="/products/aindri"
-                  className="hh-btn-circle"
-                  aria-label="Explore Sentr AI Platform"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
                 </Link>
                 <Link to="/products/aindri" className="hh-btn-pill hh-btn-pill--outline">
                   Explore Sentr AI Platform
@@ -242,48 +232,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 2. HOSPITALITY VISION OVERVIEW SECTION ── */}
-      <section className="hh-overview" aria-label="Hospitality Vision Overview">
-        <div className="hh-container">
-          <div className="hh-overview__grid">
-            <div>
-              <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
-                END-TO-END PROPERTY INTELLIGENCE
-              </span>
-              <h2 className="hh-overview__title">
-                From Guest Arrival to Departure, Always Aware.
-              </h2>
-              <div className="hh-overview__media">
-                <img
-                  src={lprcImg}
-                  alt="License Plate Recognition and Guest Arrival Intelligence"
-                  className="hh-overview__img"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-            <div className="hh-overview__copy">
-              <p>
-                The Sentr AI Vision Platform uses advanced AI-powered video analytics to help hotels, resorts, restaurants, and hospitality venues strengthen security, streamline daily operations, and deliver better guest experiences.
-              </p>
-              <p>
-                From the moment guests arrive until they leave, Sentr AI continuously analyzes activity across your property to identify potential risks, monitor visitor movement, and provide actionable insights. Automate parking access with License Plate Recognition (LPR), identify VIP arrivals, monitor occupancy levels, manage queues, and detect unusual activities before they become serious incidents.
-              </p>
-              <p>
-                With intelligent video analytics working alongside your existing IP cameras and video infrastructure, Sentr AI helps hospitality businesses operate more efficiently, improve situational awareness, and allow staff to focus on what matters most: their guests.
-              </p>
-              <div className="hh-overview__pills" style={{ marginTop: '0.35rem' }}>
-                <span className="hh-overview__pill">LPR Parking Access</span>
-                <span className="hh-overview__pill">VIP Arrival Alerts</span>
-                <span className="hh-overview__pill">Queue &amp; Occupancy</span>
-                <span className="hh-overview__pill">Existing IP Cameras</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. SMARTER HOSPITALITY 4-CARD PHOTO SHOWCASE ── */}
+      {/* ── 2. SMARTER HOSPITALITY 4-CARD PHOTO SHOWCASE ── */}
       <section className="hh-showcase" aria-label="Smarter Hospitality Video Analytics">
         <div className="hh-container">
           <div className="hh-showcase__header">
@@ -293,9 +242,6 @@ export const HospitalityHealthcarePage: React.FC = () => {
                 Smarter Hospitality Starts with Intelligent Video Analytics
               </h2>
             </div>
-            <Link to="/company/contact" className="hh-showcase__hint">
-              Request a Demo &rarr;
-            </Link>
           </div>
 
           <div className="hh-photo-grid-4">
@@ -306,7 +252,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
                   key={pillar.id}
                   type="button"
                   onClick={() => setActivePillarId(pillar.id)}
-                  className={`hh-photo-card ${pillar.id === 'infrastructure' ? 'hh-photo-card--black' : ''} ${isActive ? 'hh-photo-card--active' : ''}`}
+                  className={`hh-photo-card ${pillar.id === 'infrastructure' ? 'hh-photo-card--blue' : ''} ${isActive ? 'hh-photo-card--active' : ''}`}
                 >
                   <img
                     src={pillar.image}
@@ -325,7 +271,6 @@ export const HospitalityHealthcarePage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="hh-photo-card__title">{pillar.title}</h3>
-                      <p className="hh-photo-card__sub">{pillar.shortDesc}</p>
                     </div>
                   </div>
                 </button>
@@ -360,9 +305,47 @@ export const HospitalityHealthcarePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 3. THE SENTR AI VISION PLATFORM (SPLIT HEADER + 6 CARDS) ── */}
-      <section className="hh-platform" aria-label="The Sentr AI Vision Platform">
+      {/* ── 3. HOSPITALITY VISION OVERVIEW SECTION ── */}
+      <section className="hh-overview" aria-label="Hospitality Vision Overview">
         <div className="hh-container">
+          <div className="hh-overview__grid">
+            <div>
+              <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
+                END-TO-END PROPERTY INTELLIGENCE
+              </span>
+              <h2 className="hh-overview__title">
+                From Guest Arrival to Departure, Always Aware.
+              </h2>
+            </div>
+            <div className="hh-overview__copy">
+              <p>
+                The Sentr AI Vision Platform uses advanced AI-powered video analytics to help hotels, resorts, restaurants, and hospitality venues strengthen security, streamline daily operations, and deliver better guest experiences.
+              </p>
+              <p>
+                From the moment guests arrive until they leave, Sentr AI continuously analyzes activity across your property to identify potential risks, monitor visitor movement, and provide actionable insights. Automate parking access with License Plate Recognition (LPR), identify VIP arrivals, monitor occupancy levels, manage queues, and detect unusual activities before they become serious incidents.
+              </p>
+              <p>
+                With intelligent video analytics working alongside your existing IP cameras and video infrastructure, Sentr AI helps hospitality businesses operate more efficiently, improve situational awareness, and allow staff to focus on what matters most: their guests.
+              </p>
+              <div className="hh-overview__pills" style={{ marginTop: '0.35rem' }}>
+                <span className="hh-overview__pill">LPR Parking Access</span>
+                <span className="hh-overview__pill">VIP Arrival Alerts</span>
+                <span className="hh-overview__pill">Queue &amp; Occupancy</span>
+                <span className="hh-overview__pill">Existing IP Cameras</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. THE SENTR AI VISION PLATFORM (SPLIT HEADER + 6 CARDS) ── */}
+      <section
+        className="hh-platform hh-platform--bg"
+        aria-label="The Sentr AI Vision Platform"
+        style={{ backgroundImage: `url(${warehouseBg})` }}
+      >
+        <div className="hh-platform__overlay" aria-hidden="true" />
+        <div className="hh-container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="hh-platform__split-header">
             <div>
               <span className="hh-eyebrow">THE SENTR AI VISION PLATFORM</span>

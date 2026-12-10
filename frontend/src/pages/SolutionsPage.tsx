@@ -15,6 +15,7 @@ import ffImg from '../assets/solution/ff.png';
 import ggImg from '../assets/solution/gg.png';
 import hhImg from '../assets/solution/hh.png';
 import backkImg from '../assets/solution/backk.png';
+import contactCardImg from '../assets/contact us/hero.png';
 
 const FULL_HERO_SUBTITLE =
   'Sentr AI delivers AI vision, cloud, cybersecurity and enterprise IT solutions built for smooth, reliable operations.';
@@ -897,32 +898,90 @@ export const SolutionsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================================================================
-          5. BOTTOM CTA SECTION
-          ================================================================ */}
-      <section className="solutions-cta-section" aria-label="Solutions Call to Action">
+      {/* ── EXPLORE MORE ACROSS OUR PLATFORM (COLLAGE) ── */}
+      <section className="sol-explore-section" aria-label="Explore More from Sentr AI">
         <div className="solutions-container">
-          <div className="solutions-cta-card fade-in-up">
-            <div className="solutions-cta-content">
-              <h2 className="solutions-cta-title">
-                Ready to Modernize Your Operations?
-              </h2>
-              <p className="solutions-cta-desc">
-                Speak directly with our solution architects to evaluate your current setup, discuss technical requirements, and build a tailored deployment roadmap.
-              </p>
-              <div className="solutions-cta-actions">
-                <Link to="/company/contact" className="solutions-btn solutions-btn--primary">
-                  Talk to a Solutions Architect
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </Link>
-                <Link to="/products/aindri" className="solutions-btn solutions-btn--ghost">
-                  Explore Aindri Platform &rarr;
-                </Link>
-              </div>
-            </div>
+          <div className="sol-explore-header">
+            <span className="sol-explore-eyebrow">EXPLORE SENTR AI</span>
+            <h2 className="sol-explore-title">Discover More Across Our Platform</h2>
+          </div>
+
+          <div className="sol-explore-bento">
+            {[
+              {
+                tag: 'Contact',
+                title: 'Contact Sentr AI',
+                desc: 'Speak directly with our solution architects to evaluate your setup and plan your deployment.',
+                cta: 'Contact Us',
+                href: '/company/contact',
+                variant: 'dark',
+                image: contactCardImg,
+              },
+              {
+                tag: 'Security',
+                title: 'Cybersecurity',
+                desc: 'Proactive 24/7 threat monitoring, identity, and endpoint protection.',
+                cta: 'Explore Security',
+                href: '/solutions/cybersecurity',
+                variant: 'light',
+              },
+              {
+                tag: 'Industry',
+                title: 'Manufacturing MES',
+                desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
+                cta: 'Explore Manufacturing',
+                href: '/industries/manufacturing',
+                variant: 'light',
+              },
+              {
+                tag: 'Team',
+                title: 'Careers at Sentr AI',
+                desc: 'Join engineers building practical AI, IoT, and security products.',
+                cta: 'Explore Careers',
+                href: '/company/careers',
+                variant: 'tint',
+              },
+              {
+                tag: 'Company',
+                title: 'About Sentr AI',
+                desc: 'Our mission, vision, technology alliances, and client stories.',
+                cta: 'About Us',
+                href: '/company/about',
+                variant: 'blue',
+              },
+            ].map((item) => (
+              <Link
+                key={item.title}
+                to={item.href}
+                className={`sol-explore-card sol-explore-card--${item.variant} ${item.image ? 'sol-explore-card--has-img' : ''}`}
+              >
+                {item.image && (
+                  <>
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="sol-explore-card__bg-img"
+                      loading="lazy"
+                    />
+                    <div className="sol-explore-card__bg-overlay" aria-hidden="true" />
+                  </>
+                )}
+                <div className="sol-explore-card__top">
+                  <span className="sol-explore-card__tag">{item.tag}</span>
+                  <span className="sol-explore-card__arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+                <div className="sol-explore-card__body">
+                  <h3 className="sol-explore-card__title">{item.title}</h3>
+                  <p className="sol-explore-card__desc">{item.desc}</p>
+                </div>
+                <span className="sol-explore-card__cta">{item.cta} &rarr;</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
