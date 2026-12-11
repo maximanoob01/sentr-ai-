@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Target } from 'lucide-react';
+import { adminFetch } from '../adminApi';
 
 export const AdminDashboard: React.FC = () => {
   const [stats, setStats] = useState({
@@ -15,31 +17,41 @@ export const AdminDashboard: React.FC = () => {
     recent_demo_requests: [] as any[]
   });
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/admin/dashboard-stats/')
-      .then(res => res.json())
+    adminFetch('/api/admin/dashboard-stats/')
+      .then(res => {
+        if (!res.ok) throw new Error('Unable to load dashboard stats.');
+        return res.json();
+      })
       .then(data => {
         setStats(data);
         setLoading(false);
       })
       .catch(err => {
         console.error('Failed to fetch dashboard stats', err);
+        setError('Failed to load dashboard statistics.');
         setLoading(false);
       });
   }, []);
 
   return (
     <div className="admin-dashboard" style={{ maxWidth: '1200px', margin: '0 auto' }}>
+      {error && (
+        <div role="alert" style={{ marginBottom: '1rem', padding: '0.75rem 1rem', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', fontSize: '0.875rem' }}>
+          {error}
+        </div>
+      )}
       <header style={{ marginBottom: '2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
           <h1 style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.25rem' }}>Dashboard</h1>
           <p style={{ color: '#64748b' }}>Welcome back. Here's what's happening today.</p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <Link to="/admin/demo-requests" className="admin-btn-primary" style={{ background: '#0f172a' }}>🎯 View Demos</Link>
+          <Link to="/admin/demo-requests" className="admin-btn-primary" style={{ background: '#0f172a', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}><Target size={16} aria-hidden="true" /> View Demos</Link>
           <Link to="/admin/blogs/new" className="admin-btn-primary">+ New Blog</Link>
-          <Link to="/admin/careers/new" className="admin-btn-outline">+ Add Job</Link>
+          <Link to="/admin/careers/jobs/new" className="admin-btn-outline">+ Add Job</Link>
         </div>
       </header>
 
@@ -75,7 +87,7 @@ export const AdminDashboard: React.FC = () => {
       </div>
 
       {/* Tables Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '2rem' }}>
         
         {/* Recent Demo Requests */}
         <section className="admin-panel" style={{ borderTop: '3px solid #2563eb' }}>

@@ -2,18 +2,41 @@
 
 User-agent: *
 Allow: /
-
-# Disallow admin portal & internal API routes
 Disallow: /admin/
 Disallow: /admin/*
 Disallow: /api/
 Disallow: /api/*
 
-# Crawl Delay
-Crawl-delay: 1
+# AI Search & Assistant Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
 
-# Host
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
 Host: https://sentrai.in
-
-# Sitemap
 Sitemap: https://sentrai.in/sitemap.xml

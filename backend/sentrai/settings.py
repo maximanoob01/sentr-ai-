@@ -27,13 +27,24 @@ def _load_env_file(env_path: Path) -> None:
 _load_env_file(BASE_DIR / '.env')
 _load_env_file(BASE_DIR.parent / '.env')
 
-# SECURITY WARNING: Change this secret key in production!
-SECRET_KEY = 'django-insecure-sentrai-dev-key-change-in-production-immediately'
-
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('true', '1', 'yes')
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+# SECURITY WARNING: Set DJANGO_SECRET_KEY in production!
+_env_secret_key = os.environ.get('DJANGO_SECRET_KEY', '').strip()
+if _env_secret_key:
+    SECRET_KEY = _env_secret_key
+elif DEBUG:
+    SECRET_KEY = 'django-insecure-sentrai-dev-key-change-in-production-immediately'
+else:
+    raise RuntimeError('DJANGO_SECRET_KEY environment variable must be set when DEBUG is False.')
+
+_env_hosts = os.environ.get('DJANGO_ALLOWED_HOSTS', '').strip()
+ALLOWED_HOSTS = (
+    [h.strip() for h in _env_hosts.split(',') if h.strip()]
+    if _env_hosts
+    else (['localhost', '127.0.0.1', '0.0.0.0'] if DEBUG else [])
+)
 
 # Application definition
 INSTALLED_APPS = [
@@ -114,13 +125,30 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # CORS Configuration
 # Allow requests from the React dev server
 # ============================================================
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3000',
-]
+_env_cors = os.environ.get('DJANGO_CORS_ALLOWED_ORIGINS', '').strip()
+CORS_ALLOWED_ORIGINS = (
+    [o.strip() for o in _env_cors.split(',') if o.strip()]
+    if _env_cors
+    else [
+        'http://localhost:5173',
+        'http://127.0.0.1:5173',
+        'http://localhost:3000',
+    ]
+)
 
-CORS_ALLOW_ALL_ORIGINS = DEBUG  # Allow all in development
+CORS_ALLOW_ALL_ORIGINS = False
+
+_env_csrf = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').strip()
+if _env_csrf:
+    CSRF_TRUSTED_ORIGINS = [o.strip() for o in _env_csrf.split(',') if o.strip()]
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', 'True').lower() in ('true', '1', 'yes')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
 
 # ============================================================
 # Django REST Framework
@@ -129,11 +157,19 @@ REST_FRAMEWORK = {
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
     ],
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAdminUser',
+    ],
     'DEFAULT_THROTTLE_CLASSES': [
         'rest_framework.throttling.AnonRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES': {
         'anon': '3000/hour',
+        'form_submit': '10/hour',
     },
 }
 

@@ -426,10 +426,11 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 
                   <div className="grid">
                     <div className="field">
-                      <label>
+                      <label htmlFor="cloud-company">
                         Company Name <span className="required">*</span>
                       </label>
                       <input
+                        id="cloud-company"
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
@@ -440,10 +441,11 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>
+                      <label htmlFor="cloud-contact-person">
                         Contact Person <span className="required">*</span>
                       </label>
                       <input
+                        id="cloud-contact-person"
                         name="contact_person"
                         value={formData.contact_person}
                         onChange={handleChange}
@@ -453,8 +455,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Designation</label>
+                      <label htmlFor="cloud-designation">Designation</label>
                       <input
+                        id="cloud-designation"
                         name="designation"
                         value={formData.designation}
                         onChange={handleChange}
@@ -463,10 +466,11 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>
+                      <label htmlFor="cloud-email">
                         Business Email <span className="required">*</span>
                       </label>
                       <input
+                        id="cloud-email"
                         type="email"
                         name="email"
                         value={formData.email}
@@ -477,10 +481,11 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>
+                      <label htmlFor="cloud-phone">
                         Contact Number <span className="required">*</span>
                       </label>
                       <input
+                        id="cloud-phone"
                         type="tel"
                         name="phone"
                         value={formData.phone}
@@ -491,8 +496,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Industry</label>
-                      <select name="industry" value={formData.industry} onChange={handleChange}>
+                      <label htmlFor="cloud-industry">Industry</label>
+                      <select id="cloud-industry" name="industry" value={formData.industry} onChange={handleChange}>
                         <option value="">Select Industry</option>
                         <option>IT &amp; ITES</option>
                         <option>Healthcare</option>
@@ -535,10 +540,10 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                   </div>
 
                   <div className="field">
-                    <label>
+                    <label htmlFor="cloud-services">
                       Required Services <span className="required">*</span>
                     </label>
-                    <select name="services" value={formData.services} onChange={handleChange} required autoFocus>
+                    <select id="cloud-services" name="services" value={formData.services} onChange={handleChange} required autoFocus>
                       <option value="">Select Service</option>
                       <option>Cloud Infrastructure (IaaS)</option>
                       <option>Cloud Hosting &amp; Virtual Machines</option>
@@ -556,8 +561,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 
                   <div className="grid">
                     <div className="field">
-                      <label>Preferred Cloud Platform</label>
+                      <label htmlFor="cloud-provider">Preferred Cloud Platform</label>
                       <select
+                        id="cloud-provider"
                         name="cloud_provider"
                         value={formData.cloud_provider}
                         onChange={handleChange}
@@ -573,8 +579,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Current Infrastructure</label>
+                      <label htmlFor="cloud-infrastructure">Current Infrastructure</label>
                       <select
+                        id="cloud-infrastructure"
                         name="infrastructure"
                         value={formData.infrastructure}
                         onChange={handleChange}
@@ -590,8 +597,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                   </div>
 
                   <div className="field">
-                    <label>Business Application / Workload Details</label>
+                    <label htmlFor="cloud-workload">Business Application / Workload Details</label>
                     <textarea
+                      id="cloud-workload"
                       name="workload"
                       value={formData.workload}
                       onChange={handleChange}
@@ -639,8 +647,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 
                   <div className="grid">
                     <div className="field">
-                      <label>Number of Users</label>
+                      <label htmlFor="cloud-users">Number of Users</label>
                       <input
+                        id="cloud-users"
                         type="number"
                         name="users"
                         min="1"
@@ -652,8 +661,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Number of Servers / VMs</label>
+                      <label htmlFor="cloud-servers">Number of Servers / VMs</label>
                       <input
+                        id="cloud-servers"
                         type="number"
                         name="servers"
                         min="0"
@@ -664,8 +674,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Operating System</label>
-                      <select name="os" value={formData.os} onChange={handleChange}>
+                      <label htmlFor="cloud-os">Operating System</label>
+                      <select id="cloud-os" name="os" value={formData.os} onChange={handleChange}>
                         <option value="">Select OS</option>
                         <option>Windows Server</option>
                         <option>Linux</option>
@@ -675,8 +685,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Required Storage</label>
-                      <select name="storage" value={formData.storage} onChange={handleChange}>
+                      <label htmlFor="cloud-storage">Required Storage</label>
+                      <select id="cloud-storage" name="storage" value={formData.storage} onChange={handleChange}>
                         <option value="">Select Storage</option>
                         <option>Below 500 GB</option>
                         <option>500 GB – 1 TB</option>
@@ -690,8 +700,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                   </div>
 
                   <div className="field">
-                    <label>Migration Requirement</label>
-                    <select name="migration" value={formData.migration} onChange={handleChange}>
+                    <label htmlFor="cloud-migration">Migration Requirement</label>
+                    <select id="cloud-migration" name="migration" value={formData.migration} onChange={handleChange}>
                       <option value="">Select Requirement</option>
                       <option>On-Premises to Cloud</option>
                       <option>Cloud to Cloud</option>
@@ -742,8 +752,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
 
                   <div className="grid">
                     <div className="field">
-                      <label>Backup Requirement</label>
-                      <select name="backup" value={formData.backup} onChange={handleChange} autoFocus>
+                      <label htmlFor="cloud-backup">Backup Requirement</label>
+                      <select id="cloud-backup" name="backup" value={formData.backup} onChange={handleChange} autoFocus>
                         <option value="">Select Requirement</option>
                         <option>Daily Backup</option>
                         <option>Weekly Backup</option>
@@ -754,8 +764,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Security Requirement</label>
-                      <select name="security" value={formData.security} onChange={handleChange}>
+                      <label htmlFor="cloud-security">Security Requirement</label>
+                      <select id="cloud-security" name="security" value={formData.security} onChange={handleChange}>
                         <option value="">Select Requirement</option>
                         <option>Firewall &amp; Network Security</option>
                         <option>Endpoint Protection / EDR</option>
@@ -766,8 +776,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Availability Requirement</label>
-                      <select name="availability" value={formData.availability} onChange={handleChange}>
+                      <label htmlFor="cloud-availability">Availability Requirement</label>
+                      <select id="cloud-availability" name="availability" value={formData.availability} onChange={handleChange}>
                         <option value="">Select Availability</option>
                         <option>Business Hours</option>
                         <option>24x7 Support</option>
@@ -778,8 +788,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Preferred Data Centre Region</label>
-                      <select name="region" value={formData.region} onChange={handleChange}>
+                      <label htmlFor="cloud-region">Preferred Data Centre Region</label>
+                      <select id="cloud-region" name="region" value={formData.region} onChange={handleChange}>
                         <option value="">Select Region</option>
                         <option>India – Mumbai</option>
                         <option>India – Hyderabad</option>
@@ -790,8 +800,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Expected Project Timeline</label>
-                      <select name="timeline" value={formData.timeline} onChange={handleChange}>
+                      <label htmlFor="cloud-timeline">Expected Project Timeline</label>
+                      <select id="cloud-timeline" name="timeline" value={formData.timeline} onChange={handleChange}>
                         <option value="">Select Timeline</option>
                         <option>Immediate</option>
                         <option>Within 15 Days</option>
@@ -802,8 +812,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
 
                     <div className="field">
-                      <label>Estimated Budget (INR)</label>
-                      <select name="budget" value={formData.budget} onChange={handleChange}>
+                      <label htmlFor="cloud-budget">Estimated Budget (INR)</label>
+                      <select id="cloud-budget" name="budget" value={formData.budget} onChange={handleChange}>
                         <option value="">Select Budget</option>
                         <option>Below ₹10,000 / Month</option>
                         <option>₹10,000 – ₹25,000 / Month</option>
@@ -817,8 +827,9 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                   </div>
 
                   <div className="field">
-                    <label>Additional Requirements / Remarks</label>
+                    <label htmlFor="cloud-remarks">Additional Requirements / Remarks</label>
                     <textarea
+                      id="cloud-remarks"
                       name="remarks"
                       value={formData.remarks}
                       onChange={handleChange}

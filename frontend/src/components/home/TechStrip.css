@@ -22,3 +22,19 @@
 .tech-strip__inner {
   overflow: hidden;
 }
+
+@media (max-width: 768px) {
+  .tech-strip {
+    padding-block: var(--space-3);
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-strip {
+    padding-block: 0.65rem;
+  }
+
+  .tech-strip .marquee-item {
+    font-size: 0.82rem;
+  }
+}

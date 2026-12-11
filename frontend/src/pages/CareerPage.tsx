@@ -433,22 +433,25 @@ export const CareerPage: React.FC = () => {
       : form.areaOfInterest || 'General Application';
 
     try {
+      const payload = new FormData();
+      payload.append('full_name', form.fullName.trim());
+      payload.append('email', form.email.trim());
+      payload.append('phone', form.phone.trim());
+      payload.append('position', positionTitle);
+      payload.append('current_role', form.currentRole.trim());
+      payload.append('experience', form.experience);
+      payload.append('area_of_interest', form.areaOfInterest);
+      payload.append('work_location', form.workLocation.join(', '));
+      payload.append('linkedin', form.linkedin.trim());
+      payload.append('portfolio', form.portfolio.trim());
+      payload.append('cover_letter', form.coverLetter.trim());
+      if (form.resume) {
+        payload.append('resume', form.resume);
+      }
+
       const res = await fetch('/api/careers/apply/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          full_name: form.fullName.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          position: positionTitle,
-          current_role: form.currentRole.trim(),
-          experience: form.experience,
-          area_of_interest: form.areaOfInterest,
-          work_location: form.workLocation.join(', '),
-          linkedin: form.linkedin.trim(),
-          portfolio: form.portfolio.trim(),
-          cover_letter: form.coverLetter.trim(),
-        }),
+        body: payload,
       });
 
       const data = await res.json().catch(() => ({}));
@@ -743,7 +746,19 @@ export const CareerPage: React.FC = () => {
               ) : (
                 filteredPositions.map((job) => (
                 <div key={job.id} id={`job-${job.slug}`} className={`career-job-card ${expandedJob === job.id ? 'career-job-card--expanded' : ''}`}>
-                  <div className="career-job-card__header" onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}>
+                  <div
+                    className="career-job-card__header"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={expandedJob === job.id}
+                    onClick={() => setExpandedJob(expandedJob === job.id ? null : job.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setExpandedJob(expandedJob === job.id ? null : job.id);
+                      }
+                    }}
+                  >
                     <div className="career-job-card__meta">
                       <div className="career-job-card__top-meta">
                         <span className="career-job-card__dept">{job.department}</span>
@@ -974,9 +989,21 @@ export const CareerPage: React.FC = () => {
                   <div className="career-form__section">
                     <h3 className="career-form__section-title">Resume</h3>
                     <div className="career-form__group">
-                      <label className="career-form__label">Upload Your Resume <span>*</span></label>
-                      <div className={`career-form__upload ${form.resume ? 'career-form__upload--has-file' : ''}`} onClick={() => fileInputRef.current?.click()}>
-                        <input ref={fileInputRef} type="file" accept=".pdf,.doc,.docx" onChange={handleFileChange} style={{ display: 'none' }} />
+                      <label htmlFor="career-resume" className="career-form__label">Upload Your Resume <span>*</span></label>
+                      <div
+                        className={`career-form__upload ${form.resume ? 'career-form__upload--has-file' : ''}`}
+                        role="button"
+                        tabIndex={0}
+                        aria-label="Upload your resume (PDF, DOC, or DOCX)"
+                        onClick={() => fileInputRef.current?.click()}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
+                      >
+                        <input id="career-resume" ref={fileInputRef} type="file" accept=".pdf,.doc,.docx" onChange={handleFileChange} style={{ display: 'none' }} />
                         {form.resume ? (
                           <>
                             <div className="career-form__upload-icon career-form__upload-icon--success">

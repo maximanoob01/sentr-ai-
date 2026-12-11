@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { adminFetch } from '../adminApi';
 
 export const BlogEditor: React.FC = () => {
   const navigate = useNavigate();
@@ -7,6 +8,7 @@ export const BlogEditor: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'CONTENT' | 'SEO' | 'SETTINGS'>('CONTENT');
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(!!id);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [existingImage, setExistingImage] = useState<string | null>(null);
 
@@ -25,7 +27,7 @@ export const BlogEditor: React.FC = () => {
 
   useEffect(() => {
     if (id) {
-      fetch(`http://localhost:8000/api/admin/blogs/${id}/`)
+      adminFetch(`/api/admin/blogs/${id}/`)
         .then(res => res.json())
         .then(data => {
           setFormData({
@@ -70,6 +72,7 @@ export const BlogEditor: React.FC = () => {
 
   const handleSave = async (status: 'DRAFT' | 'PUBLISHED') => {
     setLoading(true);
+    setErrorMsg(null);
     
     try {
       const formPayload = new FormData();
@@ -84,9 +87,9 @@ export const BlogEditor: React.FC = () => {
       }
       
       const method = id ? 'PUT' : 'POST';
-      const url = id ? `http://localhost:8000/api/admin/blogs/${id}/` : 'http://localhost:8000/api/admin/blogs/';
+      const url = id ? `/api/admin/blogs/${id}/` : '/api/admin/blogs/';
       
-      const response = await fetch(url, {
+      const response = await adminFetch(url, {
         method: method,
         body: formPayload,
       });
@@ -96,7 +99,7 @@ export const BlogEditor: React.FC = () => {
       navigate('/admin/blogs');
     } catch (err) {
       console.error(err);
-      alert('Error saving blog.');
+      setErrorMsg('Error saving blog. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -110,7 +113,7 @@ export const BlogEditor: React.FC = () => {
     <div style={{ maxWidth: '1200px', margin: '0 auto', paddingBottom: '4rem' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button onClick={() => navigate('/admin/blogs')} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
+          <button onClick={() => navigate('/admin/blogs')} aria-label="Back to blogs" style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
             {id ? 'Edit Blog Post' : 'Create New Blog Post'}
           </h1>
@@ -124,6 +127,12 @@ export const BlogEditor: React.FC = () => {
           </button>
         </div>
       </header>
+
+      {errorMsg && (
+        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 500 }}>
+          {errorMsg}
+        </div>
+      )}
 
       <div style={{ display: 'flex', gap: '2rem' }}>
         {/* Main Editor Column */}
@@ -152,18 +161,18 @@ export const BlogEditor: React.FC = () => {
             {activeTab === 'CONTENT' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Blog Title *</label>
-                  <input type="text" name="title" value={formData.title} onChange={handleChange} placeholder="e.g. The Future of AI in Manufacturing" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem' }} />
+                  <label htmlFor="blog-title" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Blog Title *</label>
+                  <input id="blog-title" type="text" name="title" value={formData.title} onChange={handleChange} placeholder="e.g. The Future of AI in Manufacturing" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem' }} />
                 </div>
                 
                 <div style={{ display: 'flex', gap: '1.5rem' }}>
                   <div style={{ flex: 1 }}>
-                    <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>URL Slug *</label>
-                    <input type="text" name="slug" value={formData.slug} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', color: '#64748b' }} />
+                    <label htmlFor="blog-slug" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>URL Slug *</label>
+                    <input id="blog-slug" type="text" name="slug" value={formData.slug} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', color: '#64748b' }} />
                   </div>
                   <div style={{ flex: 1 }}>
-                    <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Category *</label>
-                    <select name="category" value={formData.category} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
+                    <label htmlFor="blog-category" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Category *</label>
+                    <select id="blog-category" name="category" value={formData.category} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
                       <option value="">Select Category</option>
                       <option value="1">Technology</option>
                       <option value="2">Cybersecurity</option>
@@ -173,22 +182,22 @@ export const BlogEditor: React.FC = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Short Description *</label>
-                  <textarea name="short_description" value={formData.short_description} onChange={handleChange} rows={3} placeholder="A brief summary for blog cards and listings..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="blog-short-description" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Short Description *</label>
+                  <textarea id="blog-short-description" name="short_description" value={formData.short_description} onChange={handleChange} rows={3} placeholder="A brief summary for blog cards and listings..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Content *</label>
+                  <label htmlFor="blog-content" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Content *</label>
                   {/* Fake Rich Text Toolbar */}
                   <div style={{ border: '1px solid #cbd5e1', borderBottom: 'none', borderRadius: '8px 8px 0 0', padding: '0.5rem', display: 'flex', gap: '0.5rem', background: '#f8fafc' }}>
-                    <button type="button" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}><strong>B</strong></button>
-                    <button type="button" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}><em>I</em></button>
-                    <button type="button" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}>H2</button>
+                    <button type="button" aria-label="Bold" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}><strong>B</strong></button>
+                    <button type="button" aria-label="Italic" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}><em>I</em></button>
+                    <button type="button" aria-label="Heading 2" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}>H2</button>
                     <div style={{ width: '1px', background: '#cbd5e1', margin: '0 0.25rem' }} />
                     <button type="button" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}>🖼️ Image</button>
                     <button type="button" style={{ background: 'white', border: '1px solid #e2e8f0', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}>🔗 Link</button>
                   </div>
-                  <textarea name="content" value={formData.content} onChange={handleChange} rows={15} placeholder="Write your blog post here..." style={{ width: '100%', padding: '1rem', borderRadius: '0 0 8px 8px', border: '1px solid #cbd5e1', fontSize: '1rem', resize: 'vertical', fontFamily: 'inherit', lineHeight: 1.6 }} />
+                  <textarea id="blog-content" name="content" value={formData.content} onChange={handleChange} rows={15} placeholder="Write your blog post here..." style={{ width: '100%', padding: '1rem', borderRadius: '0 0 8px 8px', border: '1px solid #cbd5e1', fontSize: '1rem', resize: 'vertical', fontFamily: 'inherit', lineHeight: 1.6 }} />
                 </div>
               </div>
             )}
@@ -196,17 +205,17 @@ export const BlogEditor: React.FC = () => {
             {activeTab === 'SEO' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>SEO Title</label>
-                  <input type="text" name="seo_title" value={formData.seo_title} onChange={handleChange} placeholder="If left blank, the blog title will be used." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="blog-seo-title" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>SEO Title</label>
+                  <input id="blog-seo-title" type="text" name="seo_title" value={formData.seo_title} onChange={handleChange} placeholder="If left blank, the blog title will be used." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Meta Description</label>
-                  <textarea name="seo_description" value={formData.seo_description} onChange={handleChange} rows={3} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="blog-seo-description" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Meta Description</label>
+                  <textarea id="blog-seo-description" name="seo_description" value={formData.seo_description} onChange={handleChange} rows={3} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                   <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '0.25rem' }}>Optimal length is 150-160 characters.</p>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Keywords</label>
-                  <input type="text" name="seo_keywords" value={formData.seo_keywords} onChange={handleChange} placeholder="e.g. AI, manufacturing, cloud" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="blog-seo-keywords" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Keywords</label>
+                  <input id="blog-seo-keywords" type="text" name="seo_keywords" value={formData.seo_keywords} onChange={handleChange} placeholder="e.g. AI, manufacturing, cloud" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
               </div>
             )}

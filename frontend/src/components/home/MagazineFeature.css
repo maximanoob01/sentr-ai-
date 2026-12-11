@@ -7,7 +7,7 @@
   background-color: #ffffff;
   padding: 50px 0 80px; /* Added bottom padding to accommodate floating card */
   color: #0f172a;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   overflow: hidden;
 }
 
@@ -456,5 +456,49 @@
   .magazine-modal-img {
     max-height: 80vh;
     border-radius: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .magazine-feature {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .magazine-feature__top {
+    gap: 2rem;
+  }
+
+  .magazine-feature__label-logo-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .magazine-feature__magazine-text {
+    font-size: 1.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .magazine-feature {
+    padding: 1.75rem 0 2rem;
+  }
+
+  .magazine-feature__btn-wrapper {
+    width: 100%;
+  }
+
+  .magazine-feature__btn-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .magazine-feature__btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .magazine-feature__card-header {
+    flex-wrap: wrap;
   }
 }

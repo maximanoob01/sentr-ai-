@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AdminLayout } from './AdminLayout';
+import { adminFetch, clearAdminToken, getAdminToken } from './adminApi';
 import { AdminLogin } from './pages/AdminLogin';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { BlogList } from './pages/BlogList';
@@ -19,11 +20,49 @@ const Placeholder: React.FC<{ title: string }> = ({ title }) => (
   </div>
 );
 
+const RequireAdminAuth: React.FC<{ children: React.ReactElement }> = ({ children }) => {
+  const [status, setStatus] = useState<'checking' | 'ok' | 'unauthorized'>(() =>
+    getAdminToken() ? 'checking' : 'unauthorized'
+  );
+
+  useEffect(() => {
+    if (!getAdminToken()) {
+      setStatus('unauthorized');
+      return;
+    }
+    let active = true;
+    adminFetch('/api/admin/me/')
+      .then((res) => {
+        if (!active) return;
+        if (res.ok) {
+          setStatus('ok');
+        } else {
+          clearAdminToken();
+          setStatus('unauthorized');
+        }
+      })
+      .catch(() => {
+        if (active) setStatus('unauthorized');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (status === 'checking') {
+    return <div style={{ padding: '2rem', textAlign: 'center', color: '#64748b' }}>Verifying admin session...</div>;
+  }
+  if (status === 'unauthorized') {
+    return <Navigate to="/admin/login" replace />;
+  }
+  return children;
+};
+
 export const AdminApp: React.FC = () => {
   return (
     <Routes>
       <Route path="login" element={<AdminLogin />} />
-      <Route path="/" element={<AdminLayout />}>
+      <Route path="/" element={<RequireAdminAuth><AdminLayout /></RequireAdminAuth>}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="demo-requests" element={<DemoRequestList />} />

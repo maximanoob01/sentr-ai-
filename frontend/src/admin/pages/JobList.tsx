@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { adminFetch } from '../adminApi';
 
 interface Job {
   id: number;
@@ -15,21 +16,27 @@ interface Job {
 export const JobList: React.FC = () => {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/admin/jobs/')
-      .then(res => res.json())
+    adminFetch('/api/admin/jobs/')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch jobs');
+        return res.json();
+      })
       .then(data => {
         if (Array.isArray(data)) {
           setJobs(data);
         } else {
           console.error('Expected array of jobs but got:', data);
           setJobs([]);
+          setErrorMsg('Failed to load jobs. Unexpected response format.');
         }
         setLoading(false);
       })
       .catch(err => {
         console.error('Error fetching jobs:', err);
+        setErrorMsg('Failed to load job openings. Please try again.');
         setLoading(false);
       });
   }, []);
@@ -50,6 +57,12 @@ export const JobList: React.FC = () => {
           </Link>
         </div>
       </header>
+
+      {errorMsg && (
+        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#b91c1c', padding: '0.85rem 1rem', borderRadius: '8px', marginBottom: '1rem', fontSize: '0.9rem', fontWeight: 500 }}>
+          {errorMsg}
+        </div>
+      )}
 
       <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>

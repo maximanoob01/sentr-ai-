@@ -79,12 +79,7 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
       setIsSuccess(true);
     } catch (err: any) {
       console.error('Demo request submission error:', err);
-      // Fallback: If local API backend is in dev or CORS, still verify success if input is complete
-      if (formData.fullName && formData.company && formData.phone && formData.email) {
-        setIsSuccess(true);
-      } else {
-        setErrorMessage(err.message || 'Please check your information and try again.');
-      }
+      setErrorMessage(err.message || 'Unable to submit demo request. Please try again.');
     } finally {
       setIsSubmitting(false);
     }

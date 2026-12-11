@@ -1,0 +1,24 @@
+# Sentr AI
+
+> Sentr AI builds intelligent monitoring and enterprise technology solutions for modern industry. Our flagship platform, Aindri, turns existing CCTV cameras into 24/7 AI-powered monitoring agents for safety, compliance, and operations.
+
+## Core Products & Platforms
+- [Aindri — AI Vision & Intelligent Monitoring](https://sentrai.in/products/aindri): Computer vision platform for PPE compliance, intrusion detection, and real-time operational alerts.
+
+## Solutions
+- [All Solutions](https://sentrai.in/solutions)
+- [AI & Computer Vision](https://sentrai.in/solutions/ai)
+- [Industrial IoT](https://sentrai.in/solutions/iot)
+- [Enterprise IT](https://sentrai.in/solutions/enterprise-it)
+- [Cybersecurity](https://sentrai.in/solutions/cybersecurity)
+- [Cloud Solutions (AWS, Azure, GCP)](https://sentrai.in/cloud-solutions)
+
+## Industries
+- [Manufacturing & Smart Factories](https://sentrai.in/industries/manufacturing)
+- [Hospitality & Healthcare](https://sentrai.in/industries/hospitality-healthcare)
+
+## Company & Resources
+- [About Sentr AI](https://sentrai.in/company/about)
+- [Careers](https://sentrai.in/company/careers)
+- [Blog & Insights](https://sentrai.in/blog)
+- [Contact](https://sentrai.in/company/contact)

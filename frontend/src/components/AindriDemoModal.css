@@ -465,3 +465,26 @@
     font-size: 0.82rem;
   }
 }
+
+@media (max-width: 768px) {
+  .demo-modal-overlay {
+    padding: 1rem;
+  }
+
+  .demo-modal-container {
+    padding: 1.75rem 1.5rem;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .demo-modal-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .demo-modal-container {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+}

@@ -74,16 +74,14 @@ export const Hero: React.FC = () => {
   return (
     <section className="hero" ref={heroRef} aria-label="Sentr AI hero">
       {/* Background elements */}
-      <div
-        className="hero__bg"
-        aria-hidden="true"
-        style={{
-          backgroundImage: `url(${newBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      >
+      <div className="hero__bg" aria-hidden="true">
+        <img
+          src={newBg}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
+        />
         <div
           className="hero__bg-overlay"
           style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0)' }}

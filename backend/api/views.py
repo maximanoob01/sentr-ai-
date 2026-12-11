@@ -4,9 +4,17 @@ Sentr AI API — Views
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import AllowAny
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from django.core.mail import send_mail
+from django.core.validators import validate_email
+from django.core.exceptions import ValidationError
+from django.utils.text import slugify
 from django.conf import settings
 import logging
+import os
+import uuid
 
 from .models import DemoRequest, ContactInquiry, CloudEnquiry
 from .serializers import DemoRequestSerializer, ContactInquirySerializer, CloudEnquirySerializer
@@ -25,6 +33,9 @@ class DemoRequestView(APIView):
     POST /api/demo-request/
     Accept demo request form submissions from the Indri product page.
     """
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'form_submit'
 
     def post(self, request):
         serializer = DemoRequestSerializer(data=request.data)
@@ -81,6 +92,9 @@ class ContactInquiryView(APIView):
     POST /api/contact/
     Accept general contact form submissions.
     """
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'form_submit'
 
     def post(self, request):
         serializer = ContactInquirySerializer(data=request.data)
@@ -137,6 +151,9 @@ class CloudEnquiryView(APIView):
     POST /api/cloud-enquiries/ or /api/cloud-enquiries
     Accept cloud requirement inquiry form submissions.
     """
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'form_submit'
     def post(self, request):
         serializer = CloudEnquirySerializer(data=request.data)
         if not serializer.is_valid():
@@ -199,25 +216,29 @@ class HealthCheckView(APIView):
     GET /api/health/
     Simple health check endpoint.
     """
+    permission_classes = [AllowAny]
     def get(self, request):
         return Response({'status': 'ok', 'service': 'Sentr AI API'})
 
 from rest_framework.generics import ListAPIView, RetrieveAPIView
-from .admin_models import Blog, Job
+from .admin_models import Blog, Job, JobApplication
 from .admin_serializers import BlogSerializer, JobSerializer
 
 class PublicBlogListView(ListAPIView):
+    permission_classes = [AllowAny]
     serializer_class = BlogSerializer
     def get_queryset(self):
         return Blog.objects.filter(status='PUBLISHED').order_by('-published_date', '-created_at')
 
 class PublicBlogDetailView(RetrieveAPIView):
+    permission_classes = [AllowAny]
     serializer_class = BlogSerializer
     lookup_field = 'slug'
     def get_queryset(self):
         return Blog.objects.filter(status='PUBLISHED')
 
 class PublicJobListView(ListAPIView):
+    permission_classes = [AllowAny]
     serializer_class = JobSerializer
     def get_queryset(self):
         return Job.objects.filter(status='PUBLISHED').order_by('-created_at')
@@ -226,9 +247,13 @@ class PublicJobListView(ListAPIView):
 class CareerApplicationView(APIView):
     """
     POST /api/careers/apply/
-    Accept job/career applications for any open or general position and send
-    an automated confirmation email from careers@sentrai.in via Resend.
+    Accept job/career applications for any open or general position, persist to DB,
+    and send an automated confirmation email from careers@sentrai.in via Resend.
     """
+    permission_classes = [AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'form_submit'
+    parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def post(self, request):
         full_name = str(request.data.get('full_name', '') or '').strip()
@@ -238,16 +263,69 @@ class CareerApplicationView(APIView):
         current_role = str(request.data.get('current_role', '') or '').strip()
         experience = str(request.data.get('experience', '') or '').strip()
         area_of_interest = str(request.data.get('area_of_interest', '') or '').strip()
-        work_location = request.data.get('work_location', '')
+        work_location = str(request.data.get('work_location', '') or '').strip()
         linkedin = str(request.data.get('linkedin', '') or '').strip()
         portfolio = str(request.data.get('portfolio', '') or '').strip()
         cover_letter = str(request.data.get('cover_letter', '') or '').strip()
+        resume_file = request.FILES.get('resume')
 
-        if len(full_name) < 2 or not email or '@' not in email or not phone:
+        try:
+            validate_email(email)
+        except ValidationError:
+            email = ''
+
+        if len(full_name) < 2 or not email or not phone:
             return Response(
                 {'error': 'Please provide your full name, a valid email address, and phone number.'},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+
+        if resume_file:
+            ext = os.path.splitext(resume_file.name)[1].lower()
+            if ext not in ('.pdf', '.doc', '.docx'):
+                return Response(
+                    {'error': 'Resume must be a PDF, DOC, or DOCX file.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            if resume_file.size > 5 * 1024 * 1024:
+                return Response(
+                    {'error': 'Resume file size must be 5 MB or smaller.'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        job = Job.objects.filter(title__iexact=position).first()
+        if not job:
+            base_slug = slugify(position)[:45] or 'general-application'
+            job, _ = Job.objects.get_or_create(
+                slug=base_slug,
+                defaults={
+                    'title': position[:255],
+                    'department': area_of_interest[:100] or 'General',
+                    'location': work_location[:100] or 'Noida / Hybrid',
+                    'work_mode': 'Hybrid',
+                    'employment_type': 'Full-time',
+                    'description': f'Applications submitted for {position}.',
+                    'responsibilities': 'As per role requirements.',
+                    'requirements': 'As per role requirements.',
+                    'status': 'DRAFT',
+                },
+            )
+
+        application = JobApplication.objects.create(
+            job=job,
+            application_id=f"APP-{uuid.uuid4().hex[:8].upper()}",
+            full_name=full_name[:200],
+            email=email,
+            phone=phone[:30],
+            current_job_title=current_role[:100],
+            years_of_experience=experience[:50] or 'Not specified',
+            preferred_location=work_location[:100],
+            linkedin_url=linkedin[:200],
+            portfolio_url=portfolio[:200],
+            cover_letter=cover_letter,
+            resume=resume_file if resume_file else '',
+            consent_given=True,
+        )
 
         logger.info(f"New career application from {full_name} for {position}")
 

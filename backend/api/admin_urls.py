@@ -4,7 +4,7 @@ from .admin_views import (
     MediaViewSet, BlogCategoryViewSet, BlogViewSet, JobViewSet,
     JobApplicationViewSet, PageContentViewSet, FAQViewSet, TestimonialViewSet,
     SiteSettingsViewSet, SEOViewSet, ActivityLogViewSet, AdminDashboardStatsView,
-    DemoRequestViewSet
+    DemoRequestViewSet, AdminLoginView, AdminMeView
 )
 
 router = DefaultRouter()
@@ -22,6 +22,8 @@ router.register(r'seo', SEOViewSet)
 router.register(r'activity', ActivityLogViewSet)
 
 urlpatterns = [
+    path('login/', AdminLoginView.as_view(), name='admin-login'),
+    path('me/', AdminMeView.as_view(), name='admin-me'),
     path('dashboard-stats/', AdminDashboardStatsView.as_view(), name='dashboard-stats'),
     path('', include(router.urls)),
 ]

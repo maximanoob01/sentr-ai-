@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { adminFetch } from '../adminApi';
 
 const EXPERIENCE_OPTIONS = [
   'Fresher / 0–1 Years',
@@ -98,7 +99,7 @@ export const JobEditor: React.FC = () => {
 
   useEffect(() => {
     if (!id) return;
-    fetch(`/api/admin/jobs/${id}/`)
+    adminFetch(`/api/admin/jobs/${id}/`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch job details');
         return res.json();
@@ -188,9 +189,8 @@ export const JobEditor: React.FC = () => {
     try {
       const url = id ? `/api/admin/jobs/${id}/` : '/api/admin/jobs/';
       const method = id ? 'PUT' : 'POST';
-      const res = await fetch(url, {
+      const res = await adminFetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
           slug: finalSlug,
@@ -232,7 +232,7 @@ export const JobEditor: React.FC = () => {
     <div style={{ maxWidth: '1200px', margin: '0 auto', paddingBottom: '4rem' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button onClick={() => navigate('/admin/careers')} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
+          <button onClick={() => navigate('/admin/careers')} aria-label="Back to jobs" style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 700, color: '#0f172a', margin: 0 }}>
             {id ? 'Edit Job Opening' : 'Create Job Opening'}
           </h1>
@@ -281,30 +281,30 @@ export const JobEditor: React.FC = () => {
             {activeTab === 'DETAILS' && (
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Job Title *</label>
-                  <input type="text" name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Senior Software Engineer" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem' }} />
+                  <label htmlFor="job-title" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Job Title *</label>
+                  <input id="job-title" type="text" name="title" value={formData.title} onChange={handleChange} placeholder="e.g. Senior Software Engineer" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem' }} />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Department *</label>
-                  <input type="text" name="department" value={formData.department} onChange={handleChange} placeholder="e.g. Engineering" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="job-department" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Department *</label>
+                  <input id="job-department" type="text" name="department" value={formData.department} onChange={handleChange} placeholder="e.g. Engineering" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Location *</label>
-                  <input type="text" name="location" value={formData.location} onChange={handleChange} placeholder="e.g. Noida, India" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="job-location" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Location *</label>
+                  <input id="job-location" type="text" name="location" value={formData.location} onChange={handleChange} placeholder="e.g. Noida, India" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Work Mode *</label>
-                  <select name="work_mode" value={formData.work_mode} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
+                  <label htmlFor="job-work-mode" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Work Mode *</label>
+                  <select id="job-work-mode" name="work_mode" value={formData.work_mode} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
                     <option value="On-site">On-site</option>
                     <option value="Hybrid">Hybrid</option>
                     <option value="Remote">Remote</option>
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Employment Type *</label>
-                  <select name="employment_type" value={formData.employment_type} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
+                  <label htmlFor="job-employment-type" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Employment Type *</label>
+                  <select id="job-employment-type" name="employment_type" value={formData.employment_type} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
                     <option value="Contract">Contract</option>
@@ -313,8 +313,8 @@ export const JobEditor: React.FC = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Experience Required</label>
-                  <select name="experience_required" value={formData.experience_required} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
+                  <label htmlFor="job-experience-required" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Experience Required</label>
+                  <select id="job-experience-required" name="experience_required" value={formData.experience_required} onChange={handleChange} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white' }}>
                     {experienceChoices.map((exp) => (
                       <option key={exp} value={exp}>
                         {exp}
@@ -323,8 +323,8 @@ export const JobEditor: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Salary / Compensation (Optional)</label>
-                  <input type="text" name="salary_range" value={formData.salary_range} onChange={handleChange} placeholder="e.g. Competitive" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="job-salary-range" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Salary / Compensation (Optional)</label>
+                  <input id="job-salary-range" type="text" name="salary_range" value={formData.salary_range} onChange={handleChange} placeholder="e.g. Competitive" style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
               </div>
             )}
@@ -332,20 +332,20 @@ export const JobEditor: React.FC = () => {
             {activeTab === 'DESCRIPTION' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Job Description *</label>
-                  <textarea name="description" value={formData.description} onChange={handleChange} rows={5} placeholder="Describe the role, impact, and key technologies. SEO suggestions will auto-update from this." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="job-description" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Job Description *</label>
+                  <textarea id="job-description" name="description" value={formData.description} onChange={handleChange} rows={5} placeholder="Describe the role, impact, and key technologies. SEO suggestions will auto-update from this." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Responsibilities *</label>
-                  <textarea name="responsibilities" value={formData.responsibilities} onChange={handleChange} rows={5} placeholder="Enter one responsibility per line..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="job-responsibilities" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Responsibilities *</label>
+                  <textarea id="job-responsibilities" name="responsibilities" value={formData.responsibilities} onChange={handleChange} rows={5} placeholder="Enter one responsibility per line..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Requirements *</label>
-                  <textarea name="requirements" value={formData.requirements} onChange={handleChange} rows={5} placeholder="Enter one requirement per line..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="job-requirements" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Requirements *</label>
+                  <textarea id="job-requirements" name="requirements" value={formData.requirements} onChange={handleChange} rows={5} placeholder="Enter one requirement per line..." style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Benefits (Optional)</label>
-                  <textarea name="benefits" value={formData.benefits} onChange={handleChange} rows={4} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="job-benefits" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Benefits (Optional)</label>
+                  <textarea id="job-benefits" name="benefits" value={formData.benefits} onChange={handleChange} rows={4} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
               </div>
             )}
@@ -366,16 +366,16 @@ export const JobEditor: React.FC = () => {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>URL Slug *</label>
-                  <input type="text" name="slug" value={formData.slug} onChange={handleChange} placeholder={seoSuggestions.suggestedSlug || 'e.g. senior-software-engineer-noida'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="job-slug" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>URL Slug *</label>
+                  <input id="job-slug" type="text" name="slug" value={formData.slug} onChange={handleChange} placeholder={seoSuggestions.suggestedSlug || 'e.g. senior-software-engineer-noida'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>SEO Title</label>
-                  <input type="text" name="seo_title" value={formData.seo_title} onChange={handleChange} placeholder={seoSuggestions.suggestedSeoTitle || 'Auto-suggested from job title & description'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
+                  <label htmlFor="job-seo-title" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>SEO Title</label>
+                  <input id="job-seo-title" type="text" name="seo_title" value={formData.seo_title} onChange={handleChange} placeholder={seoSuggestions.suggestedSeoTitle || 'Auto-suggested from job title & description'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Meta Description</label>
-                  <textarea name="seo_description" value={formData.seo_description} onChange={handleChange} rows={3} placeholder={seoSuggestions.suggestedSeoDesc || 'Auto-suggested summary from job description'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
+                  <label htmlFor="job-seo-description" style={{ display: 'block', fontWeight: 600, color: '#334155', marginBottom: '0.5rem', fontSize: '0.9rem' }}>Meta Description</label>
+                  <textarea id="job-seo-description" name="seo_description" value={formData.seo_description} onChange={handleChange} rows={3} placeholder={seoSuggestions.suggestedSeoDesc || 'Auto-suggested summary from job description'} style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '0.9rem', resize: 'vertical' }} />
                 </div>
               </div>
             )}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { adminFetch } from '../adminApi';
 
 interface Application {
   id: number;
@@ -16,7 +17,7 @@ export const ApplicationList: React.FC = () => {
   const [filter, setFilter] = useState('ALL');
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/admin/applications/')
+    adminFetch('/api/admin/applications/')
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
@@ -60,7 +61,7 @@ export const ApplicationList: React.FC = () => {
     <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <button onClick={() => window.history.back()} style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
+          <button onClick={() => window.history.back()} aria-label="Back to careers" style={{ background: 'none', border: 'none', fontSize: '1.2rem', cursor: 'pointer', color: '#64748b' }}>←</button>
           <div>
             <h1 style={{ fontSize: '1.8rem', fontWeight: 700, color: '#0f172a', margin: '0 0 0.25rem 0' }}>Applications</h1>
             <p style={{ color: '#64748b', margin: 0 }}>Review and manage candidate applications.</p>
@@ -71,6 +72,7 @@ export const ApplicationList: React.FC = () => {
       <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', overflow: 'hidden' }}>
         <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <select 
+            aria-label="Filter by status"
             value={filter} 
             onChange={e => setFilter(e.target.value)}
             style={{ padding: '0.6rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.9rem', background: 'white', fontWeight: 500 }}
@@ -86,6 +88,7 @@ export const ApplicationList: React.FC = () => {
           <div style={{ flex: 1 }} />
           <input 
             type="text" 
+            aria-label="Search applications"
             placeholder="Search candidates or jobs..." 
             style={{ padding: '0.6rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.9rem', width: '300px' }}
           />

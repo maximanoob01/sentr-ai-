@@ -272,6 +272,7 @@ export const AindriPage: React.FC = () => {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 aria-label="Aindri live camera monitoring"
               />
             </div>
@@ -845,6 +846,7 @@ export const AindriPage: React.FC = () => {
               controls
               autoPlay
               playsInline
+              preload="metadata"
             />
           </div>
         </div>

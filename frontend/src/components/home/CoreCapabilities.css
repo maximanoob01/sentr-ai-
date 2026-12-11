@@ -59,3 +59,33 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .capabilities__header {
+    margin-bottom: var(--space-10);
+  }
+
+  .capabilities__sub {
+    font-size: var(--text-base);
+  }
+
+  .capabilities__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .capabilities__header {
+    margin-bottom: var(--space-8);
+  }
+
+  .capabilities__heading {
+    font-size: 1.65rem;
+  }
+
+  .capabilities__sub {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+}

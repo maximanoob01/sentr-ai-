@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { adminFetch } from '../adminApi';
 
 interface DemoRequest {
   id: number;
@@ -23,7 +24,7 @@ export const DemoRequestList: React.FC = () => {
 
   const fetchRequests = () => {
     setLoading(true);
-    fetch('http://127.0.0.1:8000/api/admin/demo-requests/')
+    adminFetch('/api/admin/demo-requests/')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -46,9 +47,8 @@ export const DemoRequestList: React.FC = () => {
   const toggleContacted = async (req: DemoRequest) => {
     setUpdatingId(req.id);
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/admin/demo-requests/${req.id}/toggle_contacted/`, {
+      const res = await adminFetch(`/api/admin/demo-requests/${req.id}/toggle_contacted/`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
       });
       if (res.ok) {
         const data = await res.json();
@@ -205,6 +205,7 @@ export const DemoRequestList: React.FC = () => {
           <div style={{ position: 'relative', width: '320px', maxWidth: '100%' }}>
             <input
               type="text"
+              aria-label="Search demo requests"
               placeholder="Search by name, company, email, phone..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -399,6 +400,7 @@ export const DemoRequestList: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedRequest(null)}
+                aria-label="Close modal"
                 style={{
                   background: '#f1f5f9',
                   border: 'none',

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import './BlogPage.css';
 import heroBg from '../assets/blog/hero.webp';
@@ -10,6 +11,8 @@ const FULL_BLOG_SUBTITLE = BLOG_SUB_PART1 + BLOG_SUB_PART2;
 
 export const BlogPage: React.FC = () => {
   const lenis = useLenis();
+  const { slug } = useParams<{ slug?: string }>();
+  const navigate = useNavigate();
   const [blogs, setBlogs] = useState<Blog[]>([]);
   const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
   const [loading, setLoading] = useState(true);
@@ -59,6 +62,18 @@ export const BlogPage: React.FC = () => {
         setLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    if (!slug || blogs.length === 0) {
+      if (!slug) setSelectedBlog(null);
+      return;
+    }
+    const matched = blogs.find((b) => b.slug === slug);
+    if (matched) {
+      setSelectedBlog(matched);
+      document.title = `${matched.title} | Sentr AI Blog`;
+    }
+  }, [slug, blogs]);
 
   // Lock body & Lenis scroll when modal is open
   useEffect(() => {
@@ -157,7 +172,7 @@ export const BlogPage: React.FC = () => {
                     <p className="bp-card__desc">{blog.short_description}</p>
                     <button
                       className="bp-card__btn"
-                      onClick={() => setSelectedBlog(blog)}
+                      onClick={() => navigate(`/blog/${blog.slug}`)}
                       aria-label={`Read article about ${blog.title}`}
                     >
                       Read Article
@@ -177,7 +192,7 @@ export const BlogPage: React.FC = () => {
       {selectedBlog && (
         <div
           className="blog-modal__backdrop"
-          onClick={() => setSelectedBlog(null)}
+          onClick={() => navigate('/blog')}
           role="dialog"
           aria-modal="true"
           aria-label={selectedBlog.title}

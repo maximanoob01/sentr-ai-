@@ -1,5 +1,17 @@
 import React, { useState } from 'react';
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  Target,
+  FileText,
+  PenSquare,
+  Briefcase,
+  Image,
+  Search,
+  Settings,
+  Bell,
+} from 'lucide-react';
+import { clearAdminToken } from './adminApi';
 import './AdminLayout.css';
 
 export const AdminLayout: React.FC = () => {
@@ -9,19 +21,19 @@ export const AdminLayout: React.FC = () => {
 
   const handleLogout = (e: React.MouseEvent) => {
     e.preventDefault();
-    // TODO: implement logout logic
+    clearAdminToken();
     navigate('/admin/login');
   };
 
   const menuItems = [
-    { label: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
-    { label: 'Demo Requests', path: '/admin/demo-requests', icon: '🎯' },
-    { label: 'Content', path: '/admin/content', icon: '📝' },
-    { label: 'Blogs', path: '/admin/blogs', icon: '✍️' },
-    { label: 'Careers', path: '/admin/careers', icon: '💼' },
-    { label: 'Media', path: '/admin/media', icon: '🖼️' },
-    { label: 'SEO', path: '/admin/seo', icon: '🔍' },
-    { label: 'Settings', path: '/admin/settings', icon: '⚙️' },
+    { label: 'Dashboard', path: '/admin/dashboard', icon: <LayoutDashboard size={18} aria-hidden="true" /> },
+    { label: 'Demo Requests', path: '/admin/demo-requests', icon: <Target size={18} aria-hidden="true" /> },
+    { label: 'Content', path: '/admin/content', icon: <FileText size={18} aria-hidden="true" /> },
+    { label: 'Blogs', path: '/admin/blogs', icon: <PenSquare size={18} aria-hidden="true" /> },
+    { label: 'Careers', path: '/admin/careers', icon: <Briefcase size={18} aria-hidden="true" /> },
+    { label: 'Media', path: '/admin/media', icon: <Image size={18} aria-hidden="true" /> },
+    { label: 'SEO', path: '/admin/seo', icon: <Search size={18} aria-hidden="true" /> },
+    { label: 'Settings', path: '/admin/settings', icon: <Settings size={18} aria-hidden="true" /> },
   ];
 
   return (
@@ -35,7 +47,7 @@ export const AdminLayout: React.FC = () => {
           <Link to="/admin/dashboard" className="admin-logo">
             Sentr AI <span>Admin</span>
           </Link>
-          <button className="admin-close-btn" onClick={() => setSidebarOpen(false)}>×</button>
+          <button className="admin-close-btn" aria-label="Close sidebar" onClick={() => setSidebarOpen(false)}>×</button>
         </div>
         
         <nav className="admin-nav">
@@ -73,12 +85,12 @@ export const AdminLayout: React.FC = () => {
       <main className="admin-main">
         {/* Top Header */}
         <header className="admin-header">
-          <button className="admin-menu-toggle" onClick={() => setSidebarOpen(true)}>
+          <button className="admin-menu-toggle" aria-label="Open menu" onClick={() => setSidebarOpen(true)}>
             ☰
           </button>
           <div className="admin-header-right">
-            <button className="admin-header-btn">🔔</button>
-            <Link to="/" target="_blank" className="admin-header-link">View Site ↗</Link>
+            <button className="admin-header-btn" aria-label="Notifications"><Bell size={18} aria-hidden="true" /></button>
+            <Link to="/" target="_blank" rel="noopener noreferrer" className="admin-header-link">View Site ↗</Link>
           </div>
         </header>
 

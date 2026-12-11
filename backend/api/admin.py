@@ -3,7 +3,10 @@ Sentr AI API — Admin Configuration
 """
 from django.contrib import admin
 from .models import DemoRequest, ContactInquiry, CloudEnquiry
-from .admin_models import Job, JobApplication
+from .admin_models import (
+    AdminProfile, Media, BlogCategory, Blog, Job, JobApplication,
+    PageContent, FAQ, Testimonial, SiteSettings, SEO, ActivityLog,
+)
 
 
 @admin.register(DemoRequest)
@@ -58,6 +61,23 @@ class JobAdmin(admin.ModelAdmin):
     list_filter = ['status', 'department', 'location']
     search_fields = ['title', 'department']
     prepopulated_fields = {'slug': ('title',)}
+
+
+@admin.register(BlogCategory)
+class BlogCategoryAdmin(admin.ModelAdmin):
+    list_display = ['name', 'slug']
+    prepopulated_fields = {'slug': ('name',)}
+
+
+@admin.register(Blog)
+class BlogAdmin(admin.ModelAdmin):
+    list_display = ['title', 'category', 'status', 'is_featured', 'published_date']
+    list_filter = ['status', 'is_featured', 'category']
+    search_fields = ['title', 'short_description']
+    prepopulated_fields = {'slug': ('title',)}
+
+
+admin.site.register([AdminProfile, Media, PageContent, FAQ, Testimonial, SiteSettings, SEO, ActivityLog])
 
 @admin.register(JobApplication)
 class JobApplicationAdmin(admin.ModelAdmin):

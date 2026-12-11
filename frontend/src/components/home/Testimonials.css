@@ -275,3 +275,33 @@
     left: 12px;
   }
 }
+
+@media (max-width: 768px) {
+  .testimonials-section {
+    padding-block: 32px;
+  }
+
+  .testimonials__heading {
+    white-space: normal;
+  }
+
+  .testimonials__thumbnails {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonials-section {
+    padding-block: 20px;
+  }
+
+  .testimonials__quote-card {
+    padding: 16px 14px;
+  }
+
+  .testimonials__thumb {
+    width: 34px;
+    height: 34px;
+  }
+}

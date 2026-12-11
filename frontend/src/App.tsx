@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Link, Navigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -7,26 +7,9 @@ import type { LenisRef } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { HomePage } from './pages/HomePage';
-import { AindriPage } from './pages/AindriPage';
-import { AboutPage } from './pages/AboutPage';
-import { PrivacyPage } from './pages/PrivacyPage';
-import { TermsPage } from './pages/TermsPage';
-import { CookiePage } from './pages/CookiePage';
-import { CareerPage } from './pages/CareerPage';
-import { BlogPage } from './pages/BlogPage';
-import { CloudSolutionsPage } from './pages/CloudSolutionsPage';
-import { AISolutionsPage } from './pages/AISolutionsPage';
-import { IoTSolutionsPage } from './pages/IoTSolutionsPage';
-import { EnterpriseITPage } from './pages/EnterpriseITPage';
-import { CybersecurityPage } from './pages/CybersecurityPage';
-import { SolutionsPage } from './pages/SolutionsPage';
-import { ManufacturingPage } from './pages/ManufacturingPage';
-import { HospitalityHealthcarePage } from './pages/HospitalityHealthcarePage';
+import { RouteSeo } from './components/RouteSeo';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
-import { AdminApp } from './admin/AdminApp';
 import { CookieConsent } from './components/CookieConsent';
-import { NotFoundPage } from './pages/NotFoundPage';
 import heroImg from './assets/contact us/hero.webp';
 import magzineImg from './assets/magzine.webp';
 import siliconImg from './assets/alliance logo/silicon.webp';
@@ -34,22 +17,53 @@ import './styles/globals.css';
 import './styles/components.css';
 import './pages/ContactPage.css';
 
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AindriPage = lazy(() => import('./pages/AindriPage').then((m) => ({ default: m.AindriPage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
+const CookiePage = lazy(() => import('./pages/CookiePage').then((m) => ({ default: m.CookiePage })));
+const CareerPage = lazy(() => import('./pages/CareerPage').then((m) => ({ default: m.CareerPage })));
+const BlogPage = lazy(() => import('./pages/BlogPage').then((m) => ({ default: m.BlogPage })));
+const CloudSolutionsPage = lazy(() => import('./pages/CloudSolutionsPage').then((m) => ({ default: m.CloudSolutionsPage })));
+const AISolutionsPage = lazy(() => import('./pages/AISolutionsPage').then((m) => ({ default: m.AISolutionsPage })));
+const IoTSolutionsPage = lazy(() => import('./pages/IoTSolutionsPage').then((m) => ({ default: m.IoTSolutionsPage })));
+const EnterpriseITPage = lazy(() => import('./pages/EnterpriseITPage').then((m) => ({ default: m.EnterpriseITPage })));
+const CybersecurityPage = lazy(() => import('./pages/CybersecurityPage').then((m) => ({ default: m.CybersecurityPage })));
+const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage })));
+const ManufacturingPage = lazy(() => import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage })));
+const HospitalityHealthcarePage = lazy(() => import('./pages/HospitalityHealthcarePage').then((m) => ({ default: m.HospitalityHealthcarePage })));
+const AdminApp = lazy(() => import('./admin/AdminApp').then((m) => ({ default: m.AdminApp })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+
 gsap.registerPlugin(ScrollTrigger);
 
 // Simple placeholder pages
-const PlaceholderPage: React.FC<{ title: string }> = ({ title }) => (
-  <main style={{ paddingTop: 'calc(var(--nav-height) + 4rem)', paddingBottom: '6rem', minHeight: '60vh' }}>
-    <div className="container">
-      <span className="section-label">Coming Soon</span>
-      <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.03em', marginBottom: '1rem' }}>
-        {title}
-      </h1>
-      <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>
-        This page is being built. In the meantime, <a href="mailto:info@sentrai.in" style={{ color: 'var(--accent)' }}>contact us</a> to learn more.
-      </p>
-    </div>
-  </main>
-);
+const PlaceholderPage: React.FC<{ title: string }> = ({ title }) => {
+  useEffect(() => {
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex, nofollow';
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
+  }, []);
+
+  return (
+    <main style={{ paddingTop: 'calc(var(--nav-height) + 4rem)', paddingBottom: '6rem', minHeight: '60vh' }}>
+      <div className="container">
+        <span className="section-label">Coming Soon</span>
+        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.03em', marginBottom: '1rem' }}>
+          {title}
+        </h1>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>
+          This page is being built. In the meantime, <a href="mailto:info@sentrai.in" style={{ color: 'var(--accent)' }}>contact us</a> to learn more.
+        </p>
+      </div>
+    </main>
+  );
+};
 
 const FULL_CONTACT_SUBTITLE = "Whether you have a question about Aindri, need enterprise IT support or want to explore how we can work together — we're here.";
 
@@ -244,11 +258,9 @@ const ContactPage: React.FC = () => {
 
               {/* Socials */}
               <div className="contact-card__socials">
-                <h4>Follow our social media</h4>
+                <h4>Follow us on LinkedIn</h4>
                 <div className="contact-card__social-links">
-                  <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-                  <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
-                  <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                  <a href="https://www.linkedin.com/company/sentr-ai/home/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
                 </div>
               </div>
             </div>
@@ -403,10 +415,10 @@ const ContactPage: React.FC = () => {
               <p className="contact-feature__desc">
                 The feature highlights Sentr AI's work across intelligent monitoring, cybersecurity, enterprise IT, cloud and managed services.
               </p>
-              <a href="#" className="contact-feature__btn">
-                Read the Feature 
+              <Link to="/company/about" className="contact-feature__btn">
+                Learn About Sentr AI 
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
-              </a>
+              </Link>
             </div>
 
             <div className="fade-in-up contact-feature__visual">
@@ -555,6 +567,7 @@ const AppInner: React.FC = () => {
 
   return (
     <>
+      <RouteSeo />
       {!isAdminRoute && (
         <ReactLenis
           root
@@ -570,7 +583,8 @@ const AppInner: React.FC = () => {
         </ReactLenis>
       )}
       {!isAdminRoute && location.pathname !== '/products/indri' && location.pathname !== '/products/aindri' && <Navbar />}
-      <Routes>
+      <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+        <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/products/indri" element={<IndriRedirect />} />
@@ -600,11 +614,13 @@ const AppInner: React.FC = () => {
         <Route path="/company/partners" element={<PlaceholderPage title="Partners" />} />
         <Route path="/company/careers" element={<CareerPage />} />
         <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/cookie" element={<CookiePage />} />
         <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+        </Routes>
+      </Suspense>
       {!location.pathname.startsWith('/admin') && <Footer />}
       {!location.pathname.startsWith('/admin') && <CookieConsent />}
     </>

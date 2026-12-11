@@ -3,7 +3,7 @@
    Industrial Enterprise Technology Theme
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap');
+/* Google Fonts loaded via index.html <link> */
 
 :root {
   /* =================== COLORS =================== */
@@ -24,8 +24,9 @@
   /* Text */
   --text-primary:   #ECEEF4;
   --text-secondary: #8A93A8;
-  --text-muted:     #4A5268;
+  --text-muted:     #7D879C;
   --text-disabled:  #2E3448;
+  --focus-ring:     0 0 0 2px #080B12, 0 0 0 4px #00C4A1;
 
   /* Borders */
   --border-default: #1E2438;

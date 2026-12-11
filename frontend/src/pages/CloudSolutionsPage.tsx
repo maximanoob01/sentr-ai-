@@ -675,7 +675,9 @@ export const CloudSolutionsPage: React.FC = () => {
                       <img 
                         key={idx}
                         src={imgSrc} 
-                        alt="" 
+                        alt={`${p.title} visual`}
+                        loading="lazy"
+                        decoding="async"
                         style={{ 
                           position: 'absolute', 
                           top: 0, 

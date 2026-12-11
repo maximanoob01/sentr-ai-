@@ -32,6 +32,31 @@
 
     <!-- Theme color -->
     <meta name="theme-color" content="#00C4A1" />
+
+    <!-- Structured Data (Organization & WebSite) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Sentr AI",
+            "url": "https://sentrai.in",
+            "email": "info@sentrai.in",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Noida",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "Sentr AI",
+            "url": "https://sentrai.in"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

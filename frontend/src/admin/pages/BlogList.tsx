@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { adminFetch } from '../adminApi';
 
 // Placeholder interface based on our backend model
 interface Blog {
@@ -19,7 +20,7 @@ export const BlogList: React.FC = () => {
   const [filter, setFilter] = useState('ALL');
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/admin/blogs/')
+    adminFetch('/api/admin/blogs/')
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data)) {
@@ -72,6 +73,7 @@ export const BlogList: React.FC = () => {
           <div style={{ flex: 1 }} />
           <input 
             type="text" 
+            aria-label="Search blogs"
             placeholder="Search blogs..." 
             style={{ padding: '0.6rem 1rem', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.9rem', width: '250px' }}
           />

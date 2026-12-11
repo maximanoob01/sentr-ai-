@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.core.validators import FileExtensionValidator
 
 # ==========================================
 # ADMIN & ROLES
@@ -24,7 +25,10 @@ class AdminProfile(models.Model):
 # ==========================================
 class Media(models.Model):
     title = models.CharField(max_length=255)
-    file = models.FileField(upload_to='media/')
+    file = models.FileField(
+        upload_to='media/',
+        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png', 'webp', 'pdf', 'mp4', 'webm'])],
+    )
     alt_text = models.CharField(max_length=255, blank=True)
     caption = models.TextField(blank=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
@@ -57,7 +61,12 @@ class Blog(models.Model):
     slug = models.SlugField(unique=True)
     category = models.ForeignKey(BlogCategory, on_delete=models.SET_NULL, null=True, related_name='blogs')
     author = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='blogs')
-    featured_image = models.ImageField(upload_to='blogs/', null=True, blank=True)
+    featured_image = models.ImageField(
+        upload_to='blogs/',
+        null=True,
+        blank=True,
+        validators=[FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png', 'webp'])],
+    )
     short_description = models.TextField()
     content = models.TextField()
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='DRAFT')
@@ -136,7 +145,11 @@ class JobApplication(models.Model):
     github_url = models.URLField(blank=True)
     
     cover_letter = models.TextField(blank=True)
-    resume = models.FileField(upload_to='resumes/')
+    resume = models.FileField(
+        upload_to='resumes/',
+        blank=True,
+        validators=[FileExtensionValidator(allowed_extensions=['pdf', 'doc', 'docx'])],
+    )
     consent_given = models.BooleanField(default=False)
     
     status = models.CharField(max_length=50, choices=STATUS_CHOICES, default='NEW')
