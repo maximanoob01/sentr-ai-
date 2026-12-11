@@ -93,6 +93,10 @@
   position: relative;
 }
 
+.navbar__item--mega {
+  position: static;
+}
+
 .navbar__link {
   display: flex;
   align-items: center;
@@ -651,7 +655,7 @@
 
 @media (max-width: 480px) {
   .mobile-menu {
-    width: 100vw;
+    width: 100%;
     border-left: none;
   }
 }

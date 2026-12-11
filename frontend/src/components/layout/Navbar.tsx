@@ -174,14 +174,20 @@ export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const dropdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
   const location = useLocation();
 
   const isItemActive = (item: NavItem) => {
     if (item.href === '/' && location.pathname !== '/') return false;
     if (location.pathname === item.href || location.pathname.startsWith(`${item.href}/`)) return true;
     if (item.children?.some(child => location.pathname === child.href || location.pathname.startsWith(`${child.href}/`))) return true;
+    if (item.columns?.some(col => col.items.some(child => {
+      const cleanHref = child.href.split('#')[0];
+      return cleanHref && (location.pathname === cleanHref || location.pathname.startsWith(`${cleanHref}/`));
+    }))) return true;
     return false;
   };
 
@@ -194,7 +200,30 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     setMobileOpen(false);
     setActiveDropdown(null);
+    setPinnedDropdown(null);
   }, [location]);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null);
+        setPinnedDropdown(null);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveDropdown(null);
+        setPinnedDropdown(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -211,14 +240,27 @@ export const Navbar: React.FC = () => {
   };
 
   const handleMouseLeave = () => {
-    dropdownTimer.current = setTimeout(() => setActiveDropdown(null), 120);
+    dropdownTimer.current = setTimeout(() => {
+      setActiveDropdown((prev) => (pinnedDropdown && prev === pinnedDropdown ? prev : null));
+    }, 120);
+  };
+
+  const handleDropdownClick = (label: string) => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    if (pinnedDropdown === label) {
+      setPinnedDropdown(null);
+      setActiveDropdown(null);
+    } else {
+      setPinnedDropdown(label);
+      setActiveDropdown(label);
+    }
   };
 
   const isHomePage = location.pathname === '/';
 
   return (
     <>
-      <nav className={`navbar ${isHomePage ? 'navbar--home' : 'navbar--solid'} ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
+      <nav ref={navRef} className={`navbar ${isHomePage ? 'navbar--home' : 'navbar--solid'} ${scrolled ? 'navbar--scrolled' : ''}`} role="navigation" aria-label="Main navigation">
         <div className="navbar__inner">
           {/* Logo */}
           <Link to="/" className="navbar__logo" aria-label="Sentr AI — Home">
@@ -230,23 +272,16 @@ export const Navbar: React.FC = () => {
             {navItems.map((item) => (
               <li
                 key={item.label}
-                className={`navbar__item ${item.children || item.megaMenu ? 'navbar__item--dropdown' : ''}`}
+                className={`navbar__item ${item.children || item.megaMenu ? 'navbar__item--dropdown' : ''} ${item.megaMenu ? 'navbar__item--mega' : ''}`}
                 onMouseEnter={() => (item.children || item.megaMenu) && handleMouseEnter(item.label)}
                 onMouseLeave={handleMouseLeave}
               >
                 {item.children || item.megaMenu ? (
                   <>
                     <button
+                      type="button"
                       className={`navbar__link ${isItemActive(item) ? 'navbar__link--active' : ''}`}
-                      onClick={() => {
-                        if (activeDropdown === item.label) {
-                          setActiveDropdown(null);
-                        } else {
-                          setActiveDropdown(item.label);
-                        }
-                      }}
-                      onMouseEnter={() => handleMouseEnter(item.label)}
-                      onMouseLeave={handleMouseLeave}
+                      onClick={() => handleDropdownClick(item.label)}
                       aria-expanded={activeDropdown === item.label}
                       aria-haspopup="true"
                     >
