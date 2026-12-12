@@ -11,14 +11,10 @@ import { JobEditor } from './pages/JobEditor';
 import { ApplicationList } from './pages/ApplicationList';
 import { ApplicationDetail } from './pages/ApplicationDetail';
 import { DemoRequestList } from './pages/DemoRequestList';
-
-// Placeholder component for unimplemented pages
-const Placeholder: React.FC<{ title: string }> = ({ title }) => (
-  <div style={{ padding: '2rem', textAlign: 'center', background: 'white', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-    <h2 style={{ color: '#0f172a', marginBottom: '1rem' }}>{title}</h2>
-    <p style={{ color: '#64748b' }}>This module is currently being built.</p>
-  </div>
-);
+import { ContentManager } from './pages/ContentManager';
+import { MediaLibrary } from './pages/MediaLibrary';
+import { SeoManager } from './pages/SeoManager';
+import { SettingsManager } from './pages/SettingsManager';
 
 const RequireAdminAuth: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const [status, setStatus] = useState<'checking' | 'ok' | 'unauthorized'>(() =>
@@ -67,8 +63,8 @@ export const AdminApp: React.FC = () => {
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="demo-requests" element={<DemoRequestList />} />
         
-        {/* Module Placeholders */}
-        <Route path="content" element={<Placeholder title="Page Content Management" />} />
+        {/* Content CMS */}
+        <Route path="content" element={<ContentManager />} />
         
         {/* Blog CMS */}
         <Route path="blogs" element={<BlogList />} />
@@ -82,9 +78,9 @@ export const AdminApp: React.FC = () => {
         <Route path="careers/applications" element={<ApplicationList />} />
         <Route path="careers/applications/:id" element={<ApplicationDetail />} />
 
-        <Route path="media/*" element={<Placeholder title="Media Library" />} />
-        <Route path="seo/*" element={<Placeholder title="SEO Settings" />} />
-        <Route path="settings/*" element={<Placeholder title="Global Settings" />} />
+        <Route path="media/*" element={<MediaLibrary />} />
+        <Route path="seo/*" element={<SeoManager />} />
+        <Route path="settings/*" element={<SettingsManager />} />
       </Route>
     </Routes>
   );

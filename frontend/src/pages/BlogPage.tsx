@@ -4,6 +4,7 @@ import { useLenis } from 'lenis/react';
 import './BlogPage.css';
 import heroBg from '../assets/blog/hero.webp';
 import { FALLBACK_BLOGS, type BlogItem as Blog } from '../data/fallbackBlogs';
+import { apiUrl } from '../utils/api';
 
 const BLOG_SUB_PART1 = 'Practical insights across AI, cybersecurity, cloud technology, ';
 const BLOG_SUB_PART2 = 'and modern business IT — from the Sentr AI team.';
@@ -44,7 +45,7 @@ export const BlogPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetch('/api/blogs/')
+    fetch(apiUrl('/api/blogs/'))
       .then(res => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
@@ -71,9 +72,13 @@ export const BlogPage: React.FC = () => {
     const matched = blogs.find((b) => b.slug === slug);
     if (matched) {
       setSelectedBlog(matched);
-      document.title = `${matched.title} | Sentr AI Blog`;
     }
   }, [slug, blogs]);
+
+  const handleCloseModal = () => {
+    setSelectedBlog(null);
+    navigate('/blog');
+  };
 
   // Lock body & Lenis scroll when modal is open
   useEffect(() => {
@@ -93,11 +98,14 @@ export const BlogPage: React.FC = () => {
   // Close on Escape
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedBlog(null);
+      if (e.key === 'Escape' && (selectedBlog || slug)) {
+        setSelectedBlog(null);
+        navigate('/blog');
+      }
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [selectedBlog, slug, navigate]);
 
   return (
     <main className="blog-page">
@@ -192,7 +200,7 @@ export const BlogPage: React.FC = () => {
       {selectedBlog && (
         <div
           className="blog-modal__backdrop"
-          onClick={() => navigate('/blog')}
+          onClick={handleCloseModal}
           role="dialog"
           aria-modal="true"
           aria-label={selectedBlog.title}
@@ -212,7 +220,7 @@ export const BlogPage: React.FC = () => {
               <div className="blog-modal__img-overlay" />
               <button
                 className="blog-modal__close"
-                onClick={() => setSelectedBlog(null)}
+                onClick={handleCloseModal}
                 aria-label="Close"
               >
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

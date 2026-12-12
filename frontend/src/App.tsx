@@ -10,6 +10,12 @@ import { Footer } from './components/layout/Footer';
 import { RouteSeo } from './components/RouteSeo';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { CookieConsent } from './components/CookieConsent';
+import { apiUrl } from './utils/api';
+import {
+  TurnstileWidget,
+  getTurnstileSiteKey,
+  type TurnstileWidgetHandle,
+} from './components/TurnstileWidget';
 import heroImg from './assets/contact us/hero.webp';
 import magzineImg from './assets/magzine.webp';
 import siliconImg from './assets/alliance logo/silicon.webp';
@@ -31,39 +37,21 @@ const IoTSolutionsPage = lazy(() => import('./pages/IoTSolutionsPage').then((m) 
 const EnterpriseITPage = lazy(() => import('./pages/EnterpriseITPage').then((m) => ({ default: m.EnterpriseITPage })));
 const CybersecurityPage = lazy(() => import('./pages/CybersecurityPage').then((m) => ({ default: m.CybersecurityPage })));
 const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage })));
+const SolutionDetailPage = lazy(() => import('./pages/SolutionDetailPage').then((m) => ({ default: m.SolutionDetailPage })));
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
+const RoadmapPage = lazy(() => import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage })));
 const ManufacturingPage = lazy(() => import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage })));
 const HospitalityHealthcarePage = lazy(() => import('./pages/HospitalityHealthcarePage').then((m) => ({ default: m.HospitalityHealthcarePage })));
+const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage').then((m) => ({ default: m.IndustryDetailPage })));
+const ResourcesPage = lazy(() => import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage })));
+const ResourceDetailPage = lazy(() => import('./pages/ResourceDetailPage').then((m) => ({ default: m.ResourceDetailPage })));
+const PartnersPage = lazy(() => import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage })));
 const AdminApp = lazy(() => import('./admin/AdminApp').then((m) => ({ default: m.AdminApp })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
-gsap.registerPlugin(ScrollTrigger);
-
-// Simple placeholder pages
-const PlaceholderPage: React.FC<{ title: string }> = ({ title }) => {
-  useEffect(() => {
-    const meta = document.createElement('meta');
-    meta.name = 'robots';
-    meta.content = 'noindex, nofollow';
-    document.head.appendChild(meta);
-    return () => {
-      document.head.removeChild(meta);
-    };
-  }, []);
-
-  return (
-    <main style={{ paddingTop: 'calc(var(--nav-height) + 4rem)', paddingBottom: '6rem', minHeight: '60vh' }}>
-      <div className="container">
-        <span className="section-label">Coming Soon</span>
-        <h1 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.03em', marginBottom: '1rem' }}>
-          {title}
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.125rem' }}>
-          This page is being built. In the meantime, <a href="mailto:info@sentrai.in" style={{ color: 'var(--accent)' }}>contact us</a> to learn more.
-        </p>
-      </div>
-    </main>
-  );
-};
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const FULL_CONTACT_SUBTITLE = "Whether you have a question about Aindri, need enterprise IT support or want to explore how we can work together — we're here.";
 
@@ -110,12 +98,20 @@ const ContactPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
       setSubmitStatus('error');
       setSubmitMessage('Please fill in your name, email, subject, and message.');
+      return;
+    }
+
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      setSubmitStatus('error');
+      setSubmitMessage('Please complete the security verification before sending.');
       return;
     }
 
@@ -139,9 +135,10 @@ const ContactPage: React.FC = () => {
         subject: formData.subject.trim(),
         heard_about: formData.heardAbout.trim(),
         message: `${metaLines.join('\n')}\n\n${formData.message.trim()}`,
+        ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
       };
 
-      const res = await fetch('/api/contact/', {
+      const res = await fetch(apiUrl('/api/contact/'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -162,6 +159,8 @@ const ContactPage: React.FC = () => {
       setSubmitMessage(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
+      turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   };
 
@@ -371,6 +370,12 @@ const ContactPage: React.FC = () => {
                   ></textarea>
                 </div>
 
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  action="contact"
+                  onTokenChange={setTurnstileToken}
+                />
+
                 {submitStatus !== 'idle' && (
                   <div
                     role="status"
@@ -530,16 +535,21 @@ const LenisScrollSync: React.FC = () => {
   return null;
 };
 
-// Inner app that has access to router context for hooks
-const AppInner: React.FC = () => {
+// Router-agnostic inner app exported for both BrowserRouter and SSR StaticRouter
+export const AppContent: React.FC = () => {
   const location = useLocation();
   const lenisRef = useRef<LenisRef>(null);
+  const [isClient, setIsClient] = useState(false);
   const isAdminRoute = location.pathname.startsWith('/admin');
   useScrollAnimation();
 
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   // Drive Lenis via GSAP ticker for unified 60/120fps animation sync
   useEffect(() => {
-    if (isAdminRoute) return;
+    if (!isClient || isAdminRoute) return;
 
     function update(time: number) {
       lenisRef.current?.lenis?.raf(time * 1000);
@@ -551,10 +561,11 @@ const AppInner: React.FC = () => {
     return () => {
       gsap.ticker.remove(update);
     };
-  }, [isAdminRoute]);
+  }, [isClient, isAdminRoute]);
 
   // Scroll to top on route change (unless hash anchor)
   useEffect(() => {
+    if (typeof window === 'undefined') return;
     if (!location.hash) {
       lenisRef.current?.lenis?.scrollTo(0, { immediate: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -568,7 +579,7 @@ const AppInner: React.FC = () => {
   return (
     <>
       <RouteSeo />
-      {!isAdminRoute && (
+      {isClient && !isAdminRoute && (
         <ReactLenis
           root
           ref={lenisRef}
@@ -587,31 +598,33 @@ const AppInner: React.FC = () => {
         <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/" element={<HomePage />} />
+        <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/indri" element={<IndriRedirect />} />
         <Route path="/products/aindri" element={<AindriPage />} />
+        <Route path="/products/roadmap" element={<RoadmapPage />} />
         <Route path="/company/contact" element={<ContactPage />} />
         <Route path="/contact" element={<Navigate to="/company/contact" replace />} />
         <Route path="/solutions" element={<SolutionsPage />} />
         <Route path="/solutions/intelligent-monitoring" element={<Navigate to="/products/aindri" replace />} />
         <Route path="/solutions/cloud-infrastructure" element={<CloudInfrastructureRedirect />} />
+        <Route path="/solutions/cloud" element={<Navigate to="/cloud-solutions" replace />} />
         <Route path="/solutions/ai" element={<AISolutionsPage />} />
         <Route path="/solutions/iot" element={<IoTSolutionsPage />} />
         <Route path="/solutions/enterprise-it" element={<EnterpriseITPage />} />
         <Route path="/solutions/cybersecurity" element={<CybersecurityPage />} />
-        <Route path="/solutions/:slug" element={<PlaceholderPage title="Solution Detail" />} />
-        <Route path="/products" element={<PlaceholderPage title="Products" />} />
-        <Route path="/products/roadmap" element={<PlaceholderPage title="Product Roadmap" />} />
+        <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
+        <Route path="/industries" element={<Navigate to="/industries/manufacturing" replace />} />
         <Route path="/industries/manufacturing" element={<ManufacturingPage />} />
         <Route path="/industries/hospitality-healthcare" element={<HospitalityHealthcarePage />} />
-        <Route path="/industries/:slug" element={<PlaceholderPage title="Industry Detail" />} />
+        <Route path="/industries/:slug" element={<IndustryDetailPage />} />
         <Route path="/cloud-solutions" element={<CloudSolutionsPage />} />
         <Route path="/microsoft-azure-solutions" element={<Navigate to="/cloud-solutions?openModal=true&provider=azure" replace />} />
         <Route path="/aws-cloud-solutions" element={<Navigate to="/cloud-solutions?openModal=true&provider=aws" replace />} />
-        <Route path="/resources" element={<PlaceholderPage title="Resources" />} />
-        <Route path="/resources/:slug" element={<PlaceholderPage title="Resource" />} />
-        <Route path="/company" element={<PlaceholderPage title="Company" />} />
+        <Route path="/resources" element={<ResourcesPage />} />
+        <Route path="/resources/:slug" element={<ResourceDetailPage />} />
+        <Route path="/company" element={<Navigate to="/company/about" replace />} />
         <Route path="/company/about" element={<AboutPage />} />
-        <Route path="/company/partners" element={<PlaceholderPage title="Partners" />} />
+        <Route path="/company/partners" element={<PartnersPage />} />
         <Route path="/company/careers" element={<CareerPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPage />} />
@@ -630,7 +643,7 @@ const AppInner: React.FC = () => {
 export default function App() {
   return (
     <BrowserRouter>
-      <AppInner />
+      <AppContent />
     </BrowserRouter>
   );
 }

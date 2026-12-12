@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     tailwindcss(),
   ],
@@ -13,18 +13,20 @@ export default defineConfig({
     },
   },
   build: {
-    rolldownOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
-            return 'vendor-react';
-          }
-          if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
-            return 'vendor-motion';
-          }
+    rolldownOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/react') || id.includes('node_modules/react-dom') || id.includes('node_modules/react-router')) {
+                return 'vendor-react';
+              }
+              if (id.includes('node_modules/gsap') || id.includes('node_modules/lenis')) {
+                return 'vendor-motion';
+              }
+            },
+          },
         },
-      },
-    },
   },
   server: {
     port: 5173,
@@ -39,4 +41,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

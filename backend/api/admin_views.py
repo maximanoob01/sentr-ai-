@@ -2,9 +2,13 @@ from rest_framework import viewsets, status, permissions
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.decorators import action
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_ipv46_address
+from django.db.models import Q
 from .admin_models import (
     AdminProfile, Media, BlogCategory, Blog, Job, JobApplication,
     ApplicationNote, ApplicationStatusHistory, PageContent, FAQ,
@@ -28,8 +32,57 @@ class IsAdminUser(permissions.IsAuthenticated):
         return bool(request.user and request.user.is_authenticated and request.user.is_staff)
 
 
+def _get_client_ip(request):
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    candidates = [ip.strip() for ip in forwarded.split(',') if ip.strip()] if forwarded else []
+    remote_addr = (request.META.get('REMOTE_ADDR') or '').strip()
+    if remote_addr:
+        candidates.append(remote_addr)
+
+    for candidate in candidates:
+        try:
+            validate_ipv46_address(candidate)
+            return candidate
+        except ValidationError:
+            continue
+    return None
+
+
+def _log_activity(request, action_name, resource_type, resource_id=''):
+    user = request.user if getattr(request, 'user', None) and request.user.is_authenticated else None
+    ActivityLog.objects.create(
+        user=user,
+        action=action_name,
+        resource_type=resource_type,
+        resource_id=str(resource_id or '')[:100],
+        ip_address=_get_client_ip(request),
+    )
+
+
+class _ActivityLogMixin:
+    activity_resource_type = ''
+
+    def _get_resource_id(self, instance):
+        return str(getattr(instance, 'pk', '') or '')
+
+    def perform_create(self, serializer):
+        instance = serializer.save()
+        _log_activity(self.request, 'create', self.activity_resource_type, self._get_resource_id(instance))
+
+    def perform_update(self, serializer):
+        instance = serializer.save()
+        _log_activity(self.request, 'update', self.activity_resource_type, self._get_resource_id(instance))
+
+    def perform_destroy(self, instance):
+        resource_id = self._get_resource_id(instance)
+        instance.delete()
+        _log_activity(self.request, 'delete', self.activity_resource_type, resource_id)
+
+
 class AdminLoginView(APIView):
     permission_classes = [permissions.AllowAny]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = 'admin_login'
 
     def post(self, request):
         identifier = str(request.data.get('email') or request.data.get('username') or '').strip()
@@ -62,14 +115,58 @@ class AdminMeView(APIView):
     def get(self, request):
         return Response({'user': UserSerializer(request.user).data})
 
-class MediaViewSet(viewsets.ModelViewSet):
+class MediaViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
     queryset = Media.objects.all().order_by('-uploaded_at')
     serializer_class = MediaSerializer
     permission_classes = [IsAdminUser]
     parser_classes = [MultiPartParser, FormParser, JSONParser]
+    activity_resource_type = 'Media'
+
+    def get_queryset(self):
+        qs = Media.objects.all().order_by('-uploaded_at')
+        media_type = (self.request.query_params.get('type') or '').strip().lower()
+        if media_type == 'image':
+            qs = qs.filter(
+                Q(file__iendswith='.jpg')
+                | Q(file__iendswith='.jpeg')
+                | Q(file__iendswith='.png')
+                | Q(file__iendswith='.webp')
+                | Q(file__iendswith='.gif')
+                | Q(file__iendswith='.svg')
+            )
+        elif media_type == 'video':
+            qs = qs.filter(
+                Q(file__iendswith='.mp4')
+                | Q(file__iendswith='.webm')
+                | Q(file__iendswith='.mov')
+            )
+        elif media_type == 'document':
+            qs = qs.filter(
+                Q(file__iendswith='.pdf')
+                | Q(file__iendswith='.doc')
+                | Q(file__iendswith='.docx')
+                | Q(file__iendswith='.txt')
+                | Q(file__iendswith='.csv')
+            )
+
+        search = (self.request.query_params.get('search') or '').strip()
+        if search:
+            qs = qs.filter(Q(title__icontains=search) | Q(alt_text__icontains=search))
+        return qs
 
     def perform_create(self, serializer):
-        serializer.save(uploaded_by=self.request.user)
+        instance = serializer.save(uploaded_by=self.request.user)
+        _log_activity(self.request, 'create', self.activity_resource_type, self._get_resource_id(instance))
+
+    def perform_destroy(self, instance):
+        resource_id = self._get_resource_id(instance)
+        if instance.file:
+            try:
+                instance.file.delete(save=False)
+            except Exception:
+                pass
+        instance.delete()
+        _log_activity(self.request, 'delete', self.activity_resource_type, resource_id)
 
 class BlogCategoryViewSet(viewsets.ModelViewSet):
     queryset = BlogCategory.objects.all()
@@ -135,32 +232,72 @@ class JobApplicationViewSet(viewsets.ModelViewSet):
             return Response({'status': 'note added'})
         return Response({'error': 'Note required'}, status=status.HTTP_400_BAD_REQUEST)
 
-class PageContentViewSet(viewsets.ModelViewSet):
-    queryset = PageContent.objects.all()
+class PageContentViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
+    queryset = PageContent.objects.all().order_by('-updated_at')
     serializer_class = PageContentSerializer
     permission_classes = [IsAdminUser]
     lookup_field = 'page_identifier'
+    lookup_value_regex = '[^/]+'
+    activity_resource_type = 'PageContent'
 
-class FAQViewSet(viewsets.ModelViewSet):
-    queryset = FAQ.objects.all().order_by('display_order')
+    def _get_resource_id(self, instance):
+        return instance.page_identifier
+
+class FAQViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
+    queryset = FAQ.objects.all().order_by('display_order', 'id')
     serializer_class = FAQSerializer
     permission_classes = [IsAdminUser]
+    activity_resource_type = 'FAQ'
 
-class TestimonialViewSet(viewsets.ModelViewSet):
-    queryset = Testimonial.objects.all().order_by('display_order')
+    def get_queryset(self):
+        qs = FAQ.objects.all().order_by('display_order', 'id')
+        page_assignment = (self.request.query_params.get('page_assignment') or '').strip()
+        if page_assignment:
+            qs = qs.filter(page_assignment=page_assignment)
+        category = (self.request.query_params.get('category') or '').strip()
+        if category:
+            qs = qs.filter(category=category)
+        return qs
+
+class TestimonialViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
+    queryset = Testimonial.objects.all().order_by('display_order', 'id')
     serializer_class = TestimonialSerializer
     permission_classes = [IsAdminUser]
+    activity_resource_type = 'Testimonial'
 
-class SiteSettingsViewSet(viewsets.ModelViewSet):
-    queryset = SiteSettings.objects.all()
+class SiteSettingsViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
+    queryset = SiteSettings.objects.all().order_by('key')
     serializer_class = SiteSettingsSerializer
     permission_classes = [IsAdminUser]
     lookup_field = 'key'
+    lookup_value_regex = '[^/]+'
+    activity_resource_type = 'SiteSettings'
 
-class SEOViewSet(viewsets.ModelViewSet):
-    queryset = SEO.objects.all()
+    def _get_resource_id(self, instance):
+        return instance.key
+
+class SEOViewSet(_ActivityLogMixin, viewsets.ModelViewSet):
+    queryset = SEO.objects.all().order_by('target_type', 'target_id')
     serializer_class = SEOSerializer
     permission_classes = [IsAdminUser]
+    activity_resource_type = 'SEO'
+
+    def _get_resource_id(self, instance):
+        return f"{instance.target_type}:{instance.target_id}"
+
+    def get_queryset(self):
+        qs = SEO.objects.all().order_by('target_type', 'target_id')
+        target_type = (self.request.query_params.get('target_type') or '').strip().lower()
+        if target_type:
+            qs = qs.filter(target_type=target_type)
+        search = (self.request.query_params.get('search') or '').strip()
+        if search:
+            qs = qs.filter(
+                Q(target_id__icontains=search)
+                | Q(seo_title__icontains=search)
+                | Q(meta_description__icontains=search)
+            )
+        return qs
 
 class ActivityLogViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = ActivityLog.objects.all().order_by('-created_at')

@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLenis } from 'lenis/react';
 import './CloudRequirementModal.css';
+import { apiUrl } from '../utils/api';
+import {
+  TurnstileWidget,
+  getTurnstileSiteKey,
+  type TurnstileWidgetHandle,
+} from './TurnstileWidget';
 
 // Brand Logos
 import sentrLogo from '../assets/logo.webp';
@@ -58,6 +64,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   // Sync initialPlatform if prop changes
   useEffect(() => {
@@ -201,13 +209,22 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
       return;
     }
 
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      setErrorMessage('Please complete the security verification before submitting.');
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch('/api/cloud-enquiries/', {
+      const response = await fetch(apiUrl('/api/cloud-enquiries/'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
+        }),
       });
 
       if (!response.ok) {
@@ -228,6 +245,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
       );
     } finally {
       setIsSubmitting(false);
+      turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   };
 
@@ -235,6 +254,8 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
     setIsSuccess(false);
     setErrorMessage(null);
     setActiveSection(1);
+    turnstileRef.current?.reset();
+    setTurnstileToken('');
     setFormData({
       company: '',
       contact_person: '',
@@ -511,6 +532,12 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                     </div>
                   </div>
 
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    action="cloud_enquiry"
+                    onTokenChange={setTurnstileToken}
+                  />
+
                   <div className="cloud-modal__step-actions">
                     <div />
                     <button
@@ -606,6 +633,12 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                       placeholder="ERP, SAP, Tally, Website, Database, Email Server, File Server, etc."
                     />
                   </div>
+
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    action="cloud_enquiry"
+                    onTokenChange={setTurnstileToken}
+                  />
 
                   <div className="cloud-modal__step-actions">
                     <button
@@ -711,6 +744,12 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                       <option>Not Sure</option>
                     </select>
                   </div>
+
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    action="cloud_enquiry"
+                    onTokenChange={setTurnstileToken}
+                  />
 
                   <div className="cloud-modal__step-actions">
                     <button
@@ -836,6 +875,12 @@ export const CloudRequirementModal: React.FC<CloudRequirementModalProps> = ({
                       placeholder="Please describe any additional requirements, special compliance, or software licenses..."
                     />
                   </div>
+
+                  <TurnstileWidget
+                    ref={turnstileRef}
+                    action="cloud_enquiry"
+                    onTokenChange={setTurnstileToken}
+                  />
 
                   <div className="cloud-modal__step-actions">
                     <button

@@ -203,9 +203,14 @@ class Testimonial(models.Model):
 class SiteSettings(models.Model):
     key = models.CharField(max_length=100, unique=True)
     value = models.JSONField(default=dict)
-    
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.key
+
+
 class SEO(models.Model):
-    target_type = models.CharField(max_length=50) # 'page', 'blog', 'job'
+    target_type = models.CharField(max_length=50) # 'page', 'blog', 'job', etc.
     target_id = models.CharField(max_length=100) # slug or page identifier
     seo_title = models.CharField(max_length=255, blank=True)
     meta_description = models.TextField(blank=True)
@@ -214,6 +219,15 @@ class SEO(models.Model):
     og_description = models.TextField(blank=True)
     og_image = models.ForeignKey(Media, on_delete=models.SET_NULL, null=True, blank=True)
     noindex = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['target_type', 'target_id'], name='unique_seo_target'),
+        ]
+
+    def __str__(self):
+        return f"{self.target_type}:{self.target_id}"
 
 # ==========================================
 # ACTIVITY LOG

@@ -1,1 +1,2 @@
-/* /index.html 200
+# Redirect rules are managed in netlify.toml so /api/* and /media/* proxies
+# run before the /* SPA fallback without being shadowed by _redirects.

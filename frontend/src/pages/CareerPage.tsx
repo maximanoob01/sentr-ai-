@@ -3,6 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from 'lenis/react';
+import { apiUrl } from '../utils/api';
+import {
+  TurnstileWidget,
+  getTurnstileSiteKey,
+  type TurnstileWidgetHandle,
+} from '../components/TurnstileWidget';
 
 gsap.registerPlugin(ScrollTrigger);
 import careerHero from '../assets/career/hero.webp';
@@ -125,6 +131,8 @@ export const CareerPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   const [form, setForm] = useState<FormData>(defaultForm);
   const [jobsList, setJobsList] = useState<JobPosition[]>(openPositions);
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
@@ -146,7 +154,7 @@ export const CareerPage: React.FC = () => {
         .map((line) => line.replace(/^[-•*\d.)\s]+/, '').trim())
         .filter(Boolean);
 
-    fetch('/api/jobs/')
+    fetch(apiUrl('/api/jobs/'))
       .then((res) => (res.ok ? res.json() : []))
       .then((data) => {
         if (!Array.isArray(data) || data.length === 0) return;
@@ -252,6 +260,8 @@ export const CareerPage: React.FC = () => {
     setSubmitted(false);
     setSubmitError('');
     setCurrentStep(1);
+    turnstileRef.current?.reset();
+    setTurnstileToken('');
     setModalOpen(true);
   };
 
@@ -425,6 +435,11 @@ export const CareerPage: React.FC = () => {
       return;
     }
 
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      setSubmitError('Please complete the security verification before submitting.');
+      return;
+    }
+
     setIsSubmitting(true);
     setSubmitError('');
 
@@ -448,8 +463,11 @@ export const CareerPage: React.FC = () => {
       if (form.resume) {
         payload.append('resume', form.resume);
       }
+      if (turnstileToken) {
+        payload.append('cf-turnstile-response', turnstileToken);
+      }
 
-      const res = await fetch('/api/careers/apply/', {
+      const res = await fetch(apiUrl('/api/careers/apply/'), {
         method: 'POST',
         body: payload,
       });
@@ -463,6 +481,8 @@ export const CareerPage: React.FC = () => {
       setSubmitError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
+      turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   };
 
@@ -1053,6 +1073,12 @@ export const CareerPage: React.FC = () => {
                             </span>
                           </label>
                         </div>
+
+                        <TurnstileWidget
+                          ref={turnstileRef}
+                          action="career_apply"
+                          onTokenChange={setTurnstileToken}
+                        />
                       </div>
                     )}
 

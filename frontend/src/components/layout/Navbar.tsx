@@ -148,7 +148,7 @@ const navItems: NavItem[] = [
       {
         title: 'CUSTOMERS & PARTNERS',
         items: [
-          { label: 'Partner Network', description: 'Find a partner or become a partner', href: '/company/contact' },
+          { label: 'Partner Network', description: 'Find a partner or become a partner', href: '/company/partners' },
           { label: 'Customer Ambassadors', description: 'Become a SentrAI ambassador', href: '/company/contact' }
         ]
       },
@@ -177,6 +177,8 @@ export const Navbar: React.FC = () => {
   const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const dropdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const activeDropdownRef = useRef<string | null>(null);
+  const pinnedDropdownRef = useRef<string | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const location = useLocation();
 
@@ -199,6 +201,8 @@ export const Navbar: React.FC = () => {
 
   useEffect(() => {
     setMobileOpen(false);
+    activeDropdownRef.current = null;
+    pinnedDropdownRef.current = null;
     setActiveDropdown(null);
     setPinnedDropdown(null);
   }, [location]);
@@ -206,12 +210,18 @@ export const Navbar: React.FC = () => {
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+        activeDropdownRef.current = null;
+        pinnedDropdownRef.current = null;
         setActiveDropdown(null);
         setPinnedDropdown(null);
       }
     };
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+        activeDropdownRef.current = null;
+        pinnedDropdownRef.current = null;
         setActiveDropdown(null);
         setPinnedDropdown(null);
         setMobileOpen(false);
@@ -222,6 +232,7 @@ export const Navbar: React.FC = () => {
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
       document.removeEventListener('keydown', handleEscape);
+      if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
     };
   }, []);
 
@@ -236,21 +247,37 @@ export const Navbar: React.FC = () => {
 
   const handleMouseEnter = (label: string) => {
     if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    if (pinnedDropdownRef.current !== label) {
+      pinnedDropdownRef.current = null;
+      setPinnedDropdown(null);
+    }
+    activeDropdownRef.current = label;
     setActiveDropdown(label);
   };
 
   const handleMouseLeave = () => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
     dropdownTimer.current = setTimeout(() => {
-      setActiveDropdown((prev) => (pinnedDropdown && prev === pinnedDropdown ? prev : null));
+      if (pinnedDropdownRef.current && activeDropdownRef.current === pinnedDropdownRef.current) {
+        return;
+      }
+      activeDropdownRef.current = null;
+      pinnedDropdownRef.current = null;
+      setActiveDropdown(null);
+      setPinnedDropdown(null);
     }, 120);
   };
 
   const handleDropdownClick = (label: string) => {
     if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
-    if (pinnedDropdown === label) {
+    if (pinnedDropdownRef.current === label) {
+      pinnedDropdownRef.current = null;
+      activeDropdownRef.current = null;
       setPinnedDropdown(null);
       setActiveDropdown(null);
     } else {
+      pinnedDropdownRef.current = label;
+      activeDropdownRef.current = label;
       setPinnedDropdown(label);
       setActiveDropdown(label);
     }
@@ -284,6 +311,7 @@ export const Navbar: React.FC = () => {
                       onClick={() => handleDropdownClick(item.label)}
                       aria-expanded={activeDropdown === item.label}
                       aria-haspopup="true"
+                      data-pinned={pinnedDropdown === item.label ? 'true' : undefined}
                     >
                       {item.label}
                       <svg className="navbar__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">

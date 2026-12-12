@@ -62,9 +62,8 @@ const FAQAccordion: React.FC = () => {
 
 import heroImg from '../assets/aindri/hero.webp';
 import aindriiImg from '../assets/aindri/aindri.webp';
-import aindriDemoVideo from '../assets/aindri/aindri.mp4';
-import ccfVideo from '../assets/aindri/ccf.mp4';
 import girlImg from '../assets/aindri/girl.webp';
+import { getPublicMediaUrl } from '../utils/media';
 import img1 from '../assets/aindri/1.webp';
 import img2 from '../assets/aindri/2.webp';
 import img3 from '../assets/aindri/3.webp';
@@ -120,8 +119,34 @@ const howWorksSteps = [
 export const AindriPage: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
   const pipelineGridRef = useRef<HTMLDivElement>(null);
+  const ccfVideoRef = useRef<HTMLVideoElement>(null);
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
+  const [shouldLoadCcfVideo, setShouldLoadCcfVideo] = useState(false);
+
+  useEffect(() => {
+    const target = ccfVideoRef.current;
+    if (!target || shouldLoadCcfVideo) return;
+
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadCcfVideo(true);
+          videoObserver.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    videoObserver.observe(target);
+    return () => videoObserver.disconnect();
+  }, [shouldLoadCcfVideo]);
+
+  useEffect(() => {
+    if (!shouldLoadCcfVideo || !ccfVideoRef.current) return;
+    ccfVideoRef.current.load();
+    ccfVideoRef.current.play().catch(() => {});
+  }, [shouldLoadCcfVideo]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -266,15 +291,20 @@ export const AindriPage: React.FC = () => {
             {/* Background Uncropped Video Layer */}
             <div className="indri-issues__video-stage">
               <video
+                ref={ccfVideoRef}
                 className="indri-issues__video-frame"
-                src={ccfVideo}
+                poster={cctvHardwareImg}
+                preload="none"
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
                 aria-label="Aindri live camera monitoring"
-              />
+              >
+                {shouldLoadCcfVideo && (
+                  <source src={getPublicMediaUrl('/videos/aindri-ccf.mp4')} type="video/mp4" />
+                )}
+              </video>
             </div>
 
             {/* Foreground Structured HUD Content */}
@@ -841,13 +871,14 @@ export const AindriPage: React.FC = () => {
               </svg>
             </button>
             <video
-              src={aindriDemoVideo}
               className="indri-video-modal__player"
               controls
               autoPlay
               playsInline
               preload="metadata"
-            />
+            >
+              <source src={getPublicMediaUrl('/videos/aindri-demo.mp4')} type="video/mp4" />
+            </video>
           </div>
         </div>
       )}

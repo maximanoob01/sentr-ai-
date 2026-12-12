@@ -18,6 +18,7 @@ import uuid
 
 from .models import DemoRequest, ContactInquiry, CloudEnquiry
 from .serializers import DemoRequestSerializer, ContactInquirySerializer, CloudEnquirySerializer
+from .turnstile import verify_turnstile_token
 from .resend_service import (
     schedule_contact_confirmation_email,
     send_aindri_demo_confirmation_email,
@@ -38,6 +39,10 @@ class DemoRequestView(APIView):
     throttle_scope = 'form_submit'
 
     def post(self, request):
+        is_valid, turnstile_error = verify_turnstile_token(request, expected_action='demo_request')
+        if not is_valid:
+            return Response({'error': turnstile_error}, status=status.HTTP_403_FORBIDDEN)
+
         serializer = DemoRequestSerializer(data=request.data)
 
         if not serializer.is_valid():
@@ -69,7 +74,7 @@ class DemoRequestView(APIView):
                     f"Industry: {demo_request.get_industry_display()}\n\n"
                     f"Requirement:\n{demo_request.requirement or 'Not provided'}\n\n"
                     f"Submitted: {demo_request.created_at.strftime('%d %b %Y, %H:%M IST')}\n"
-                    f"Admin: http://localhost:8000/admin/api/demorequest/{demo_request.id}/change/"
+                    f"Admin: {(getattr(settings, 'BACKEND_BASE_URL', '') or request.build_absolute_uri('/').rstrip('/'))}/admin/api/demorequest/{demo_request.id}/change/"
                 ),
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[settings.NOTIFICATION_EMAIL],
@@ -97,6 +102,10 @@ class ContactInquiryView(APIView):
     throttle_scope = 'form_submit'
 
     def post(self, request):
+        is_valid, turnstile_error = verify_turnstile_token(request, expected_action='contact')
+        if not is_valid:
+            return Response({'error': turnstile_error}, status=status.HTTP_403_FORBIDDEN)
+
         serializer = ContactInquirySerializer(data=request.data)
 
         if not serializer.is_valid():
@@ -155,6 +164,10 @@ class CloudEnquiryView(APIView):
     throttle_classes = [ScopedRateThrottle]
     throttle_scope = 'form_submit'
     def post(self, request):
+        is_valid, turnstile_error = verify_turnstile_token(request, expected_action='cloud_enquiry')
+        if not is_valid:
+            return Response({'error': turnstile_error}, status=status.HTTP_403_FORBIDDEN)
+
         serializer = CloudEnquirySerializer(data=request.data)
         if not serializer.is_valid():
             return Response(
@@ -256,6 +269,10 @@ class CareerApplicationView(APIView):
     parser_classes = [MultiPartParser, FormParser, JSONParser]
 
     def post(self, request):
+        is_valid, turnstile_error = verify_turnstile_token(request, expected_action='career_apply')
+        if not is_valid:
+            return Response({'error': turnstile_error}, status=status.HTTP_403_FORBIDDEN)
+
         full_name = str(request.data.get('full_name', '') or '').strip()
         email = str(request.data.get('email', '') or '').strip().lower()
         phone = str(request.data.get('phone', '') or '').strip()

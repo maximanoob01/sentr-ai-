@@ -1,11 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './AindriIntro.css';
-import aindriVideo from '../../assets/aindri.mp4';
 import aindriLogo from '../../assets/aindri/aindri.webp';
+import aindriPoster from '../../assets/aindri/hero.webp';
+import { getPublicMediaUrl } from '../../utils/media';
 
 export const AindriIntro: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -22,6 +25,30 @@ export const AindriIntro: React.FC = () => {
     elements?.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const target = videoRef.current;
+    if (!target || shouldLoadVideo) return;
+
+    const videoObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadVideo(true);
+          videoObserver.disconnect();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+
+    videoObserver.observe(target);
+    return () => videoObserver.disconnect();
+  }, [shouldLoadVideo]);
+
+  useEffect(() => {
+    if (!shouldLoadVideo || !videoRef.current) return;
+    videoRef.current.load();
+    videoRef.current.play().catch(() => {});
+  }, [shouldLoadVideo]);
 
   return (
     <section className="aindri-hero" ref={sectionRef} aria-label="Aindri Industrial AI Vision">
@@ -70,13 +97,18 @@ export const AindriIntro: React.FC = () => {
           <div className="aindri-hero__video-col fade-in-up" style={{ transitionDelay: '0.15s' }}>
             <div className="aindri-hero__video-wrapper">
               <video
+                ref={videoRef}
                 className="aindri-hero__video"
+                poster={aindriPoster}
+                preload="none"
                 autoPlay
                 loop
                 muted
                 playsInline
               >
-                <source src={aindriVideo} type="video/mp4" />
+                {shouldLoadVideo && (
+                  <source src={getPublicMediaUrl('/videos/aindri-intro.mp4')} type="video/mp4" />
+                )}
               </video>
             </div>
           </div>

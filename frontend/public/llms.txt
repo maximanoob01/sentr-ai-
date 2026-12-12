@@ -3,7 +3,9 @@
 > Sentr AI builds intelligent monitoring and enterprise technology solutions for modern industry. Our flagship platform, Aindri, turns existing CCTV cameras into 24/7 AI-powered monitoring agents for safety, compliance, and operations.
 
 ## Core Products & Platforms
+- [Products Overview](https://sentrai.in/products): Overview of Aindri and Sentr AI industrial intelligence offerings.
 - [Aindri — AI Vision & Intelligent Monitoring](https://sentrai.in/products/aindri): Computer vision platform for PPE compliance, intrusion detection, and real-time operational alerts.
+- [Product Roadmap](https://sentrai.in/products/roadmap): Upcoming capabilities across multi-site AI vision, edge orchestration, and MES integrations.
 
 ## Solutions
 - [All Solutions](https://sentrai.in/solutions)
@@ -11,14 +13,37 @@
 - [Industrial IoT](https://sentrai.in/solutions/iot)
 - [Enterprise IT](https://sentrai.in/solutions/enterprise-it)
 - [Cybersecurity](https://sentrai.in/solutions/cybersecurity)
+- [Enterprise Hardware (Lenovo)](https://sentrai.in/solutions/hardware)
+- [24/7 Managed Services](https://sentrai.in/solutions/managed-services)
+- [Digital Workplace](https://sentrai.in/solutions/digital-workplace)
+- [Operational Data Analytics](https://sentrai.in/solutions/data-analytics)
 - [Cloud Solutions (AWS, Azure, GCP)](https://sentrai.in/cloud-solutions)
 
 ## Industries
 - [Manufacturing & Smart Factories](https://sentrai.in/industries/manufacturing)
 - [Hospitality & Healthcare](https://sentrai.in/industries/hospitality-healthcare)
+- [Industrial Operations](https://sentrai.in/industries/industrial-operations)
+- [Logistics & Warehousing](https://sentrai.in/industries/logistics-warehousing)
+- [Automotive & Precision Component Plants](https://sentrai.in/industries/automotive)
+- [Pharmaceuticals & Serialized Compliance](https://sentrai.in/industries/pharmaceuticals)
+- [Financial Services & Zero Trust Security](https://sentrai.in/industries/financial-services)
 
-## Company & Resources
+## Resources & Briefs
+- [Resources Hub](https://sentrai.in/resources)
+- [Aindri Platform Overview](https://sentrai.in/resources/aindri-platform-overview)
+- [Smart Factory & Manufapp MES Guide](https://sentrai.in/resources/smart-factory-mes-guide)
+- [Enterprise Cloud Migration Checklist](https://sentrai.in/resources/cloud-migration-checklist)
+- [EDR, XDR & Zero Trust Security Guide](https://sentrai.in/resources/edr-xdr-security-guide)
+- [SiliconIndia Feature 2026](https://sentrai.in/resources/siliconindia-feature-2026)
+
+## Company & Insights
 - [About Sentr AI](https://sentrai.in/company/about)
+- [Technology Partners & Alliances](https://sentrai.in/company/partners)
 - [Careers](https://sentrai.in/company/careers)
-- [Blog & Insights](https://sentrai.in/blog)
 - [Contact](https://sentrai.in/company/contact)
+- [Blog & Insights](https://sentrai.in/blog)
+- [Understanding EDR & XDR](https://sentrai.in/blog/understanding-edr-and-xdr)
+- [How AI Is Transforming Cybersecurity in India](https://sentrai.in/blog/how-ai-is-transforming-cybersecurity-in-india)
+- [Understanding Cloud Management](https://sentrai.in/blog/understanding-cloud-management)
+- [How AI Is Impacting the Technology Industry](https://sentrai.in/blog/how-ai-is-impacting-the-technology-industry)
+- [Why Business Email Is Essential for Every Organization](https://sentrai.in/blog/why-business-email-is-essential)

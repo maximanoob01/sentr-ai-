@@ -4,6 +4,7 @@ Django settings for Sentr AI backend.
 
 from pathlib import Path
 import os
+from urllib.parse import urlparse, parse_qs, unquote
 
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -93,12 +94,55 @@ TEMPLATES = [
 WSGI_APPLICATION = 'sentrai.wsgi.application'
 
 # Database
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+_database_url = os.environ.get('DATABASE_URL', '').strip()
+if _database_url:
+    _parsed_db = urlparse(_database_url)
+    _db_scheme = _parsed_db.scheme.lower()
+    if _db_scheme in ('postgres', 'postgresql', 'pgsql'):
+        _db_options = {}
+        _db_query = parse_qs(_parsed_db.query)
+        if 'sslmode' in _db_query and _db_query['sslmode']:
+            _db_options['sslmode'] = _db_query['sslmode'][0]
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.postgresql',
+                'NAME': unquote(_parsed_db.path.lstrip('/')),
+                'USER': unquote(_parsed_db.username or ''),
+                'PASSWORD': unquote(_parsed_db.password or ''),
+                'HOST': _parsed_db.hostname or '',
+                'PORT': str(_parsed_db.port) if _parsed_db.port else '',
+                **({'OPTIONS': _db_options} if _db_options else {}),
+            }
+        }
+    elif _db_scheme == 'sqlite':
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': unquote(_parsed_db.path.lstrip('/')) or (BASE_DIR / 'db.sqlite3'),
+            }
+        }
+    else:
+        raise RuntimeError(f'Unsupported DATABASE_URL scheme: {_parsed_db.scheme}')
+elif os.environ.get('DB_ENGINE') or os.environ.get('DB_NAME'):
+    _db_sslmode = os.environ.get('DB_SSLMODE', '').strip()
+    DATABASES = {
+        'default': {
+            'ENGINE': os.environ.get('DB_ENGINE', 'django.db.backends.postgresql').strip(),
+            'NAME': os.environ.get('DB_NAME', '').strip(),
+            'USER': os.environ.get('DB_USER', '').strip(),
+            'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+            'HOST': os.environ.get('DB_HOST', 'localhost').strip(),
+            'PORT': os.environ.get('DB_PORT', '5432').strip(),
+            **({'OPTIONS': {'sslmode': _db_sslmode}} if _db_sslmode else {}),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -170,15 +214,39 @@ REST_FRAMEWORK = {
     'DEFAULT_THROTTLE_RATES': {
         'anon': '3000/hour',
         'form_submit': '10/hour',
+        'admin_login': os.environ.get('DJANGO_ADMIN_LOGIN_THROTTLE_RATE', '20/hour'),
     },
 }
 
 # ============================================================
-# Email (configure for production — currently console backend)
+# Email (auto-SMTP when EMAIL_HOST is set, else console fallback)
 # ============================================================
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'noreply@sentrai.in'
-NOTIFICATION_EMAIL = 'info@sentrai.in'
+EMAIL_HOST = os.environ.get('EMAIL_HOST', '').strip()
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587') or '587')
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '').strip()
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 'yes')
+EMAIL_USE_SSL = os.environ.get('EMAIL_USE_SSL', 'False').lower() in ('true', '1', 'yes')
+EMAIL_BACKEND = (
+    os.environ.get('DJANGO_EMAIL_BACKEND')
+    or os.environ.get('EMAIL_BACKEND')
+    or (
+        'django.core.mail.backends.smtp.EmailBackend'
+        if EMAIL_HOST
+        else 'django.core.mail.backends.console.EmailBackend'
+    )
+).strip()
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@sentrai.in').strip()
+NOTIFICATION_EMAIL = os.environ.get('NOTIFICATION_EMAIL', 'info@sentrai.in').strip()
+
+# ============================================================
+# Deployment & Cloudflare Turnstile
+# ============================================================
+BACKEND_BASE_URL = os.environ.get('BACKEND_BASE_URL', '').strip().rstrip('/')
+TURNSTILE_SECRET_KEY = os.environ.get('TURNSTILE_SECRET_KEY', '').strip()
+TURNSTILE_ALLOWED_HOSTNAMES = [
+    h.strip() for h in os.environ.get('TURNSTILE_ALLOWED_HOSTNAMES', '').split(',') if h.strip()
+]
 
 # Resend API Configuration (loaded from .env / environment variables)
 RESEND_API_KEY = os.environ.get('RESEND_API_KEY', '')
@@ -196,6 +264,5 @@ RESEND_FROM_EMAIL = 'Sentr AI <noreply@sentrai.in>'
 RESEND_CAREERS_FROM_EMAIL = 'Sentr AI Careers <careers@sentrai.in>'
 RESEND_AINDRI_FROM_EMAIL = 'Aindri by Sentr AI <aindri@sentrai.in>'
 
-import os
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')

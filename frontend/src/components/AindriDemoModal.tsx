@@ -1,6 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './AindriDemoModal.css';
 import logoImg from '../assets/logo.webp';
+import { apiUrl } from '../utils/api';
+import {
+  TurnstileWidget,
+  getTurnstileSiteKey,
+  type TurnstileWidgetHandle,
+} from './TurnstileWidget';
 
 interface AindriDemoModalProps {
   isOpen: boolean;
@@ -19,6 +25,8 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
 
   // Close on Escape key press
   useEffect(() => {
@@ -48,11 +56,16 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (getTurnstileSiteKey() && !turnstileToken) {
+      setErrorMessage('Please complete the security verification before submitting.');
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
     try {
-      const response = await fetch('/api/demo-request/', {
+      const response = await fetch(apiUrl('/api/demo-request/'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -64,6 +77,7 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
           email: formData.email.trim(),
           industry: 'manufacturing',
           requirement: formData.requirement.trim(),
+          ...(turnstileToken ? { 'cf-turnstile-response': turnstileToken } : {}),
         }),
       });
 
@@ -82,12 +96,16 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
       setErrorMessage(err.message || 'Unable to submit demo request. Please try again.');
     } finally {
       setIsSubmitting(false);
+      turnstileRef.current?.reset();
+      setTurnstileToken('');
     }
   };
 
   const handleResetAndClose = () => {
     setIsSuccess(false);
     setErrorMessage(null);
+    turnstileRef.current?.reset();
+    setTurnstileToken('');
     setFormData({
       fullName: '',
       company: '',
@@ -239,6 +257,12 @@ export const AindriDemoModal: React.FC<AindriDemoModalProps> = ({ isOpen, onClos
                   className="demo-modal-textarea"
                 />
               </div>
+
+              <TurnstileWidget
+                ref={turnstileRef}
+                action="demo_request"
+                onTokenChange={setTurnstileToken}
+              />
 
               <button
                 type="submit"
