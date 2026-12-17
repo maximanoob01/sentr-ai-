@@ -2,9 +2,16 @@
 Django settings for Sentr AI backend.
 """
 
+import importlib.util
 from pathlib import Path
 import os
 from urllib.parse import urlparse, parse_qs, unquote
+
+try:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+except ImportError:
+    pass
 
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -65,6 +72,11 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    *(
+        ['whitenoise.middleware.WhiteNoiseMiddleware']
+        if importlib.util.find_spec('whitenoise') is not None
+        else []
+    ),
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
