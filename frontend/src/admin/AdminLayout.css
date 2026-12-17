@@ -227,11 +227,20 @@
 
 /* Responsive Mobile Layout */
 @media (max-width: 768px) {
+  .admin-layout {
+    height: 100dvh;
+  }
+
+  .admin-main {
+    min-width: 0;
+  }
+
   .admin-sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
+    max-width: 85vw;
     transform: translateX(-100%);
   }
 
@@ -249,23 +258,65 @@
   }
 
   .admin-close-btn {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .admin-menu-toggle {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .admin-nav-link {
+    min-height: 44px;
+  }
+
+  .admin-logout-btn {
+    min-height: 44px;
   }
 
   .admin-header {
     padding: 0 1rem;
     justify-content: flex-start;
+    gap: 0.5rem;
   }
 
   .admin-header-right {
     margin-left: auto;
+    gap: 1rem;
+  }
+
+  .admin-header-link {
+    min-height: 40px;
   }
 
   .admin-content-area {
     padding: 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header {
+    padding: 0 0.75rem;
+    height: 56px;
+  }
+
+  .admin-header-right {
+    gap: 0.65rem;
+  }
+
+  .admin-header-link {
+    font-size: 0.82rem;
+  }
+
+  .admin-content-area {
+    padding: 0.75rem;
   }
 }

@@ -487,3 +487,108 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .partners-alliances__grid,
+  .partners-tracks__grid,
+  .partners-recognition__box,
+  .partners-recognition__media,
+  .partners-logo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partners-hero {
+    padding-top: calc(var(--nav-height, 68px) + 2.5rem);
+    padding-bottom: 3.25rem;
+  }
+
+  .partners-alliances,
+  .partners-tracks {
+    padding: 3.5rem 0;
+  }
+
+  .partners-ecosystem {
+    padding: 3.25rem 0;
+  }
+
+  .partners-recognition {
+    padding: 3.25rem 0 2rem;
+  }
+
+  .partners-cta {
+    padding: 2rem 0 4rem;
+  }
+
+  .partners-hero__actions,
+  .partners-recognition__actions,
+  .partners-cta__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .partners-hero__actions .partners-btn,
+  .partners-recognition__actions .partners-btn,
+  .partners-cta__actions .partners-btn {
+    width: 100%;
+  }
+
+  .partners-cta__banner {
+    padding: 1.75rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .partners-container {
+    padding: 0 1rem;
+  }
+
+  .partners-hero {
+    padding-top: calc(var(--nav-height, 68px) + 2rem);
+    padding-bottom: 2.75rem;
+  }
+
+  .partners-hero__subtitle,
+  .partners-section-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+
+  .partners-section-header {
+    margin-bottom: 2rem;
+  }
+
+  .partners-alliances,
+  .partners-tracks {
+    padding: 2.75rem 0;
+  }
+
+  .partners-ecosystem {
+    padding: 2.5rem 0;
+  }
+
+  .partners-recognition {
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .partners-cta {
+    padding: 1.5rem 0 3.25rem;
+  }
+
+  .alliance-card,
+  .partner-track-card,
+  .partners-recognition__box,
+  .partners-cta__banner {
+    padding: 1.35rem;
+  }
+
+  .alliance-card__logos {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 60px;
+  }
+
+  .partners-recognition__media img {
+    height: 170px;
+  }
+}

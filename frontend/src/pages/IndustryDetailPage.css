@@ -415,3 +415,97 @@
     padding-bottom: 1rem;
   }
 }
+
+@media (max-width: 768px) {
+  .ind-detail-hero {
+    padding-top: calc(var(--nav-height, 68px) + 2.25rem);
+    padding-bottom: 3rem;
+  }
+
+  .ind-detail-overview,
+  .ind-detail-stack {
+    padding: 3.25rem 0;
+  }
+
+  .ind-detail-footer-band {
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  .ind-detail-overview__grid,
+  .ind-detail-stack-row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .ind-detail-stack-row {
+    padding: 1.35rem;
+  }
+
+  .ind-detail-cta-card {
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ind-detail-page,
+  .ind-detail-container,
+  .ind-detail-stack-row,
+  .ind-detail-cta-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ind-detail-container {
+    padding: 0 1rem;
+  }
+
+  .ind-detail-hero {
+    padding-top: calc(var(--nav-height, 68px) + 1.75rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .ind-detail-hero__title {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+
+  .ind-detail-hero__subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ind-detail-heading {
+    font-size: clamp(1.4rem, 5.8vw, 1.75rem);
+  }
+
+  .ind-detail-cta-card h2 {
+    font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+  }
+
+  .ind-detail-outcomes,
+  .ind-detail-challenge-item,
+  .ind-detail-stack-row {
+    padding: 1.15rem;
+  }
+
+  .ind-detail-cta-card {
+    padding: 1.25rem;
+  }
+
+  .ind-detail-hero__actions,
+  .ind-detail-cta-card__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .ind-detail-hero__actions .ind-detail-btn,
+  .ind-detail-cta-card__actions .ind-detail-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .ind-detail-sector-links a {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.8rem;
+  }
+}

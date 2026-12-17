@@ -332,3 +332,97 @@
     padding-bottom: 1rem;
   }
 }
+
+@media (max-width: 768px) {
+  .roadmap-hero {
+    padding-top: calc(var(--nav-height, 68px) + 2.25rem);
+    padding-bottom: 3rem;
+  }
+
+  .roadmap-timeline-section {
+    padding: 3rem 0;
+  }
+
+  .roadmap-cta-section {
+    padding: 3rem 0 3.75rem;
+  }
+
+  .roadmap-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .roadmap-item {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .roadmap-cta-box {
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .roadmap-page,
+  .roadmap-container,
+  .roadmap-item,
+  .roadmap-cta-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .roadmap-container {
+    padding: 0 1rem;
+  }
+
+  .roadmap-hero {
+    padding-top: calc(var(--nav-height, 68px) + 1.75rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .roadmap-hero__title {
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+  }
+
+  .roadmap-hero__subtitle {
+    font-size: 0.98rem;
+  }
+
+  .roadmap-filters {
+    width: 100%;
+    gap: 0.45rem;
+  }
+
+  .roadmap-filter-btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  .roadmap-item {
+    padding: 1.15rem;
+  }
+
+  .roadmap-item__title {
+    font-size: 1.18rem;
+  }
+
+  .roadmap-cta-box {
+    padding: 1.25rem;
+  }
+
+  .roadmap-cta-box h2 {
+    font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+  }
+
+  .roadmap-cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .roadmap-cta-actions .roadmap-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

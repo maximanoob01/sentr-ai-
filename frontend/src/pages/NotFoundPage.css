@@ -143,3 +143,44 @@
     margin-bottom: 1.5rem;
   }
 }
+
+@media (max-width: 768px) {
+  .notfound-page {
+    overflow-x: hidden;
+  }
+
+  .notfound-center {
+    width: 100%;
+  }
+
+  .notfound-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notfound-page {
+    padding: calc(var(--nav-height, 64px) + 2rem) 1rem 3rem;
+  }
+
+  .notfound-code {
+    font-size: clamp(3.75rem, 18vw, 5rem);
+  }
+
+  .notfound-title {
+    font-size: 1.4rem;
+  }
+
+  .notfound-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .notfound-btn {
+    width: 100%;
+    max-width: none;
+    padding: 0.85rem 1.25rem;
+  }
+}

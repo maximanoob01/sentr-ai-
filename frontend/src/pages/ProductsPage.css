@@ -430,3 +430,122 @@
     height: 260px;
   }
 }
+
+@media (max-width: 768px) {
+  .products-hero__grid,
+  .products-showcase-row,
+  .products-arch-grid,
+  .products-arch-pillars {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .products-hero {
+    padding-top: calc(var(--nav-height, 68px) + 2.25rem);
+    padding-bottom: 3rem;
+  }
+
+  .products-suite-section,
+  .products-arch-section {
+    padding: 3.5rem 0;
+  }
+
+  .products-roadmap-callout {
+    padding: 3rem 0 3.75rem;
+  }
+
+  .products-showcase-row {
+    padding: 1.5rem;
+  }
+
+  .products-showcase-row__media img {
+    height: 240px;
+  }
+
+  .products-callout-card {
+    padding: 1.75rem;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-page,
+  .products-container,
+  .products-showcase-row,
+  .products-callout-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .products-container {
+    padding: 0 1rem;
+  }
+
+  .products-hero {
+    padding-top: calc(var(--nav-height, 68px) + 1.75rem);
+    padding-bottom: 2.5rem;
+  }
+
+  .products-hero__brand-row {
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .products-hero__title {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+  }
+
+  .products-hero__subtitle {
+    font-size: 0.98rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .products-section-title {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+
+  .products-arch-title {
+    font-size: clamp(1.4rem, 6vw, 1.75rem);
+  }
+
+  .products-callout-card__title {
+    font-size: clamp(1.3rem, 5.5vw, 1.6rem);
+  }
+
+  .products-showcase-row {
+    padding: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .products-showcase-row__media img {
+    height: 200px;
+  }
+
+  .products-hero__visual-img {
+    height: 210px;
+  }
+
+  .products-arch-item {
+    padding: 1.1rem;
+  }
+
+  .products-callout-card {
+    padding: 1.25rem;
+  }
+
+  .products-hero__actions,
+  .products-showcase-row__actions,
+  .products-callout-card__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .products-hero__actions .products-btn,
+  .products-showcase-row__actions .products-btn,
+  .products-callout-card__actions .products-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

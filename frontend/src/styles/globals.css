@@ -21,6 +21,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -31,7 +32,7 @@ body {
   line-height: 1.7; /* comfortable line spacing */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 p {
@@ -224,6 +225,11 @@ ul, ol {
 @media (max-width: 768px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .container { padding-inline: var(--space-4); }
+}
+
+@media (max-width: 480px) {
+  .container { padding-inline: 1rem; }
+  .grid-2, .grid-3, .grid-4 { gap: var(--space-4); }
 }
 
 /* =================== FLEX UTILITIES =================== */
