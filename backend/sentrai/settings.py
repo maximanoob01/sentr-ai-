@@ -9,6 +9,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 
 try:
     import pymysql
+    pymysql.version_info = (2, 2, 1, 'final', 0)
     pymysql.install_as_MySQLdb()
 except ImportError:
     pass
@@ -136,15 +137,17 @@ if _database_url:
     else:
         raise RuntimeError(f'Unsupported DATABASE_URL scheme: {_parsed_db.scheme}')
 elif os.environ.get('DB_ENGINE') or os.environ.get('DB_NAME'):
+    _db_engine = os.environ.get('DB_ENGINE', 'django.db.backends.postgresql').strip()
+    _default_port = '3306' if 'mysql' in _db_engine.lower() else '5432'
     _db_sslmode = os.environ.get('DB_SSLMODE', '').strip()
     DATABASES = {
         'default': {
-            'ENGINE': os.environ.get('DB_ENGINE', 'django.db.backends.postgresql').strip(),
+            'ENGINE': _db_engine,
             'NAME': os.environ.get('DB_NAME', '').strip(),
             'USER': os.environ.get('DB_USER', '').strip(),
             'PASSWORD': os.environ.get('DB_PASSWORD', ''),
             'HOST': os.environ.get('DB_HOST', 'localhost').strip(),
-            'PORT': os.environ.get('DB_PORT', '5432').strip(),
+            'PORT': os.environ.get('DB_PORT', _default_port).strip(),
             **({'OPTIONS': {'sslmode': _db_sslmode}} if _db_sslmode else {}),
         }
     }

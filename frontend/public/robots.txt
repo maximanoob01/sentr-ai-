@@ -38,5 +38,5 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Host: https://sentrai.in
+Host: sentrai.in
 Sitemap: https://sentrai.in/sitemap.xml

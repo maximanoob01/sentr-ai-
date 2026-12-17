@@ -14,9 +14,11 @@ export const BlogPage: React.FC = () => {
   const lenis = useLenis();
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [selectedBlog, setSelectedBlog] = useState<Blog | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [blogs, setBlogs] = useState<Blog[]>(FALLBACK_BLOGS);
+  const [selectedBlog, setSelectedBlog] = useState<Blog | null>(() =>
+    slug ? FALLBACK_BLOGS.find((b) => b.slug === slug) || null : null
+  );
+  const [loading, setLoading] = useState(false);
   const [displayedLength, setDisplayedLength] = useState(0);
   const [isTypingDone, setIsTypingDone] = useState(false);
 

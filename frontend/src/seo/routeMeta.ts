@@ -41,13 +41,38 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       'Aindri turns existing CCTV cameras into 24/7 intelligent monitoring agents for safety, PPE compliance, intrusion detection, and operational analytics.',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Aindri',
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'Web, Linux, Edge',
-      description:
-        'AI-powered computer vision and intelligent monitoring platform for industrial safety, security, and operational visibility.',
-      publisher: { '@type': 'Organization', name: 'Sentr AI', url: SITE_URL },
+      '@graph': [
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Aindri',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Web, Linux, Edge',
+          description:
+            'AI-powered computer vision and intelligent monitoring platform for industrial safety, security, and operational visibility.',
+          publisher: { '@type': 'Organization', name: 'Sentr AI', url: SITE_URL },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Does Aindri work with existing CCTV cameras?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Aindri connects to standard IP and RTSP CCTV cameras without replacing existing camera hardware.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Can Aindri run on-premise or in the cloud?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Aindri supports edge/on-premise processing, private cloud, and hybrid deployments with real-time alerting.',
+              },
+            },
+          ],
+        },
+      ],
     },
   },
   '/products/roadmap': {
@@ -280,6 +305,8 @@ export function resolveRouteMeta(
           headline: matched.title,
           description,
           url: canonical,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+          ...(matched.featured_image ? { image: matched.featured_image } : {}),
           datePublished: matched.created_at,
           author: { '@type': 'Organization', name: 'Sentr AI', url: SITE_URL },
           publisher: { '@type': 'Organization', name: 'Sentr AI', url: SITE_URL },

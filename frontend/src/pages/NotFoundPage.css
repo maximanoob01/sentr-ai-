@@ -122,6 +122,21 @@
   }
 }
 
+@media (max-width: 768px) {
+  .notfound-page {
+    overflow-x: hidden;
+  }
+
+  .notfound-center {
+    width: 100%;
+  }
+
+  .notfound-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
 @media (max-width: 520px) {
   .notfound-page {
     padding: calc(var(--nav-height, 64px) + 2.5rem) 1.25rem 3.5rem;
@@ -141,21 +156,6 @@
   .notfound-desc {
     font-size: 0.86rem;
     margin-bottom: 1.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .notfound-page {
-    overflow-x: hidden;
-  }
-
-  .notfound-center {
-    width: 100%;
-  }
-
-  .notfound-btn {
-    width: 100%;
-    max-width: 320px;
   }
 }
 

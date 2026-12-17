@@ -241,10 +241,12 @@
     left: 0;
     bottom: 0;
     max-width: 85vw;
+    visibility: hidden;
     transform: translateX(-100%);
   }
 
   .admin-sidebar.open {
+    visibility: visible;
     transform: translateX(0);
   }
 

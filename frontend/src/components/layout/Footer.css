@@ -279,7 +279,8 @@ a.footer-contact-item:hover svg {
   border-color: #0f172a transparent transparent transparent;
 }
 
-.footer-credit__link:hover .footer-tooltip {
+.footer-credit__link:hover .footer-tooltip,
+.footer-credit__link:focus-visible .footer-tooltip {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
@@ -566,7 +567,7 @@ a.footer-contact-item:hover svg {
   }
   .footer-main__legal a,
   .footer-main__legal button {
-    min-height: 36px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
   }

@@ -10,7 +10,7 @@
   width: 98%;
   max-width: 1440px;
   border-radius: 9999px;
-  z-index: 1000;
+  z-index: 999;
   height: var(--nav-height);
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -456,6 +456,7 @@
   position: fixed;
   top: 0;
   right: -100%;
+  visibility: hidden;
   width: min(380px, 100vw);
   height: 100dvh;
   background: #ffffff; /* White background */
@@ -471,6 +472,7 @@
 
 .mobile-menu--open {
   right: 0;
+  visibility: visible;
 }
 
 .mobile-menu__overlay {
@@ -489,8 +491,8 @@
 }
 
 .mobile-menu__close {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -649,7 +651,11 @@
 
   .navbar__hamburger {
     display: flex;
-    padding: 4px;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
   }
 }
 

@@ -314,7 +314,7 @@ export const Navbar: React.FC = () => {
                       data-pinned={pinnedDropdown === item.label ? 'true' : undefined}
                     >
                       {item.label}
-                      <svg className="navbar__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <svg className="navbar__chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                         <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                     </button>
@@ -418,7 +418,13 @@ export const Navbar: React.FC = () => {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <div className={`mobile-menu ${mobileOpen ? 'mobile-menu--open' : ''}`} aria-hidden={!mobileOpen}>
+      <div
+        className={`mobile-menu ${mobileOpen ? 'mobile-menu--open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileOpen}
+      >
         <div className="mobile-menu__header">
           <Link to="/" className="navbar__logo" onClick={() => setMobileOpen(false)}>
             <img src={logoImg} alt="Sentr AI" className="navbar__logo-img" style={{ height: '32px', width: 'auto' }} />
@@ -440,19 +446,22 @@ export const Navbar: React.FC = () => {
               {item.children || item.megaMenu ? (
                 <>
                   <button
+                    type="button"
                     className="mobile-menu__section-title"
+                    aria-expanded={mobileExpanded === item.label}
+                    aria-controls={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                     onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
                   >
                     {item.label}
                     <svg
                       className={`mobile-menu__chevron ${mobileExpanded === item.label ? 'mobile-menu__chevron--open' : ''}`}
-                      width="14" height="14" viewBox="0 0 14 14" fill="none"
+                      width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"
                     >
                       <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </button>
                   {mobileExpanded === item.label && (
-                    <div className="mobile-menu__children">
+                    <div id={`mobile-nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`} className="mobile-menu__children">
                       {item.megaMenu ? (
                         item.columns?.map((col) => (
                           <div key={col.title} style={{ marginBottom: '16px' }}>

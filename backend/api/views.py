@@ -310,18 +310,17 @@ class CareerApplicationView(APIView):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-        job = Job.objects.filter(title__iexact=position).first()
+        job = Job.objects.filter(title__iexact=position, status='PUBLISHED').first()
         if not job:
-            base_slug = slugify(position)[:45] or 'general-application'
             job, _ = Job.objects.get_or_create(
-                slug=base_slug,
+                slug='general-application',
                 defaults={
-                    'title': position[:255],
-                    'department': area_of_interest[:100] or 'General',
-                    'location': work_location[:100] or 'Noida / Hybrid',
+                    'title': 'General Application',
+                    'department': 'General',
+                    'location': 'Noida / Hybrid',
                     'work_mode': 'Hybrid',
                     'employment_type': 'Full-time',
-                    'description': f'Applications submitted for {position}.',
+                    'description': 'General talent pool applications.',
                     'responsibilities': 'As per role requirements.',
                     'requirements': 'As per role requirements.',
                     'status': 'DRAFT',
