@@ -5,14 +5,14 @@
 /* ── Hero ── */
 .blog-page__hero {
   position: relative;
-  padding-top: calc(var(--nav-height) + 6rem);
-  padding-bottom: 6rem;
+  padding-top: calc(var(--nav-height) + 2rem);
+  padding-bottom: 2.5rem;
   background-size: cover;
   background-position: center;
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: 45vh;
+  min-height: 240px;
 }
 
 .blog-page__hero-overlay {
@@ -50,12 +50,12 @@
 }
 
 .blog-page__hero-title {
-  font-size: clamp(1.85rem, 4vw, 3rem);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   color: #ffffff;
   line-height: 1.15;
-  margin-bottom: 1rem;
+  margin-bottom: 0.6rem;
 }
 
 .blog-page__hero-accent {
@@ -63,11 +63,11 @@
 }
 
 .blog-page__hero-sub {
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
   color: rgba(255, 255, 255, 0.75);
-  line-height: 1.7;
+  line-height: 1.6;
   max-width: 560px;
-  min-height: 3.4em;
+  min-height: 2.8em;
 }
 
 /* Typing Cursor */

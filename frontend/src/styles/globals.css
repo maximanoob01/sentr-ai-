@@ -22,12 +22,13 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
+  background-color: #ffffff;
 }
 
 body {
   font-family: var(--font-sans);
   font-weight: 400;
-  background-color: var(--bg-base);
+  background-color: #ffffff;
   color: var(--text-primary);
   line-height: 1.7; /* comfortable line spacing */
   -webkit-font-smoothing: antialiased;

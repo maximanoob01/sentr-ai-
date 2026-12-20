@@ -1,12 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ManufacturingPage.css';
+import './HospitalityHealthcarePage.css';
 import aavImg from '../assets/cloud solutions/aav.webp';
 import slateImg from '../assets/manfuapp/slate.webp';
 import img2 from '../assets/manfuapp/2.webp';
 import warehouseImg from '../assets/aindri/warehouse.webp';
 import iotImg from '../assets/solution/iot.webp';
 import cctvImg from '../assets/cctv.webp';
+import ereImg from '../assets/people/ere.png';
+import ere1Img from '../assets/people/ere1.png';
 
 // Stylized step numbers matching reference image
 import step01Gray from '../assets/manfuapp/step-01-gray.webp';
@@ -207,8 +210,101 @@ export const ManufacturingPage: React.FC = () => {
   const [statOeeMax, setStatOeeMax] = useState(0);
   const [statVisibility, setStatVisibility] = useState(0);
 
+  // "What is an MES?" scroll-triggered animation
+  const mesOverviewRef = useRef<HTMLElement>(null);
+  const [mesOverviewInView, setMesOverviewInView] = useState(false);
+
+  // "Our modules" scroll-triggered number-wise drop-down animation
+  const modulesRef = useRef<HTMLDivElement>(null);
+  const [modulesInView, setModulesInView] = useState(false);
+
+  // "Explore Sentr AI" bento scroll-triggered minimal animation
+  const exploreRef = useRef<HTMLDivElement>(null);
+  const [exploreInView, setExploreInView] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // IntersectionObserver for "What is an MES?" section
+  useEffect(() => {
+    const el = mesOverviewRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setMesOverviewInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setMesOverviewInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // IntersectionObserver for "Our modules" number-wise drop-down animation
+  useEffect(() => {
+    const el = modulesRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setModulesInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setModulesInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.02, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // IntersectionObserver for "Explore Sentr AI" bento minimal fade-up
+  useEffect(() => {
+    const el = exploreRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setExploreInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setExploreInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // IntersectionObserver to trigger counting animation on scroll
@@ -375,7 +471,11 @@ export const ManufacturingPage: React.FC = () => {
       </section>
 
       {/* ── 2. WHAT IS AN MES? SECTION (WHITE THEME WITH SIDE-BY-SIDE SLATE ARCHITECTURE IMAGE) ── */}
-      <section className="mfg-mes-overview" aria-label="What is an MES">
+      <section
+        ref={mesOverviewRef}
+        className={`mfg-mes-overview ${mesOverviewInView ? 'mfg-mes-overview--animate' : ''}`}
+        aria-label="What is an MES"
+      >
         <div className="mfg-container">
           <div className="mfg-mes-overview__grid">
             {/* Left Content: Text & 4 Pillars */}
@@ -475,7 +575,10 @@ export const ManufacturingPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="mfg-bento-grid">
+          <div
+            ref={modulesRef}
+            className={`mfg-bento-grid ${modulesInView ? 'mfg-bento-grid--drop' : ''}`}
+          >
             {/* ── LEFT BENTO COLUMN: Badge + 2x2 Grid (01-04) + Wide Featured Dark Card (05) ── */}
             <div className="mfg-bento-col mfg-bento-col--left">
               <div className="mfg-bento-pill-badge">
@@ -483,8 +586,12 @@ export const ManufacturingPage: React.FC = () => {
               </div>
 
               <div className="mfg-bento-2x2">
-                {factoryModules.slice(0, 4).map((mod) => (
-                  <article key={mod.id} className="mfg-bento-card">
+                {factoryModules.slice(0, 4).map((mod, idx) => (
+                  <article
+                    key={mod.id}
+                    className="mfg-bento-card"
+                    style={{ '--mod-seq': idx } as React.CSSProperties}
+                  >
                     <div className="mfg-bento-card__header">
                       <div className="mfg-bento-card__stat-wrap">
                         <span className="mfg-bento-card__num">{mod.number}</span>
@@ -522,7 +629,10 @@ export const ManufacturingPage: React.FC = () => {
               </div>
 
               {/* Module 05: Quality & Inspection (Featured Wide Dark Card spanning the bottom of left column) */}
-              <article className="mfg-bento-dark-card mfg-bento-dark-card--wide">
+              <article
+                className="mfg-bento-dark-card mfg-bento-dark-card--wide"
+                style={{ '--mod-seq': 4 } as React.CSSProperties}
+              >
                 <div className="mfg-bento-dark-card__header">
                   <div className="mfg-bento-card__stat-wrap">
                     <span className="mfg-bento-dark-card__num">{factoryModules[4].number}</span>
@@ -566,7 +676,10 @@ export const ManufacturingPage: React.FC = () => {
               </div>
 
               {/* Top Banner with 2.png */}
-              <div className="mfg-bento-banner">
+              <div
+                className="mfg-bento-banner"
+                style={{ '--mod-seq': 4.5 } as React.CSSProperties}
+              >
                 <img src={img2} alt="Real-time plant operator and supervisor mobile interface" className="mfg-bento-banner__img" />
                 <div className="mfg-bento-banner__overlay">
                   <div className="mfg-bento-banner__caption">
@@ -579,7 +692,10 @@ export const ManufacturingPage: React.FC = () => {
               {/* 2x2 Grid of Modules 06, 07, 08, 09 */}
               <div className="mfg-bento-2x2">
                 {/* Module 06: Tool Management */}
-                <article className="mfg-bento-card">
+                <article
+                  className="mfg-bento-card"
+                  style={{ '--mod-seq': 5 } as React.CSSProperties}
+                >
                   <div className="mfg-bento-card__header">
                     <span className="mfg-bento-card__num">{factoryModules[5].number}</span>
                     <div className="mfg-bento-card__circle-btn" aria-hidden="true">
@@ -608,7 +724,10 @@ export const ManufacturingPage: React.FC = () => {
                 </article>
 
                 {/* Module 07: Purchase (Accent Sentr AI Blue) */}
-                <article className="mfg-bento-accent-card mfg-bento-accent-card--blue">
+                <article
+                  className="mfg-bento-accent-card mfg-bento-accent-card--blue"
+                  style={{ '--mod-seq': 6 } as React.CSSProperties}
+                >
                   <div className="mfg-bento-accent-card__top">
                     <span className="mfg-bento-accent-card__num">{factoryModules[6].number}</span>
                     <div className="mfg-bento-accent-card__circle" aria-hidden="true">
@@ -635,7 +754,10 @@ export const ManufacturingPage: React.FC = () => {
                 </article>
 
                 {/* Module 08: Maintenance (Accent Sky/Cyan) */}
-                <article className="mfg-bento-accent-card mfg-bento-accent-card--cyan">
+                <article
+                  className="mfg-bento-accent-card mfg-bento-accent-card--cyan"
+                  style={{ '--mod-seq': 7 } as React.CSSProperties}
+                >
                   <div className="mfg-bento-accent-card__top">
                     <span className="mfg-bento-accent-card__num">{factoryModules[7].number}</span>
                     <div className="mfg-bento-accent-card__circle" aria-hidden="true">
@@ -662,7 +784,10 @@ export const ManufacturingPage: React.FC = () => {
                 </article>
 
                 {/* Module 09: Subcontracting (Accent Indigo) */}
-                <article className="mfg-bento-accent-card mfg-bento-accent-card--indigo">
+                <article
+                  className="mfg-bento-accent-card mfg-bento-accent-card--indigo"
+                  style={{ '--mod-seq': 8 } as React.CSSProperties}
+                >
                   <div className="mfg-bento-accent-card__top">
                     <span className="mfg-bento-accent-card__num">{factoryModules[8].number}</span>
                     <div className="mfg-bento-accent-card__circle" aria-hidden="true">
@@ -880,6 +1005,99 @@ export const ManufacturingPage: React.FC = () => {
                 <h3 className="mfg-pipeline-step__title">{step.title}</h3>
                 <p className="mfg-pipeline-step__desc">{step.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 5. EXPLORE SENTR AI BENTO GRID ── */}
+      <section className="hh-explore-section" aria-label="Explore More from Sentr AI">
+        <div className="hh-container">
+          <div className="hh-explore-header">
+            <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
+              EXPLORE SENTR AI
+            </span>
+            <h2 className="hh-explore-title">Discover More Across Our Platform</h2>
+          </div>
+
+          <div
+            ref={exploreRef}
+            className={`hh-explore-bento ${exploreInView ? 'hh-explore-bento--in' : ''}`}
+          >
+            {[
+              {
+                tag: 'Cloud',
+                title: 'Cloud Solutions',
+                desc: 'Scalable Azure & AWS infrastructure built for enterprise uptime.',
+                cta: 'Explore Cloud Solutions',
+                href: '/cloud-solutions',
+                variant: 'dark',
+                image: ereImg,
+              },
+              {
+                tag: 'Security',
+                title: 'Cybersecurity',
+                desc: 'Proactive 24/7 threat monitoring, identity, and endpoint protection.',
+                cta: 'Explore Security',
+                href: '/solutions/cybersecurity',
+                variant: 'light',
+              },
+              {
+                tag: 'Industry',
+                title: 'Manufacturing MES',
+                desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
+                cta: 'Explore Manufacturing',
+                href: '/industries/manufacturing',
+                variant: 'light',
+              },
+              {
+                tag: 'Team',
+                title: 'Careers at Sentr AI',
+                desc: 'Join engineers building practical AI, IoT, and security products.',
+                cta: 'Explore Careers',
+                href: '/company/careers',
+                variant: 'tint',
+              },
+              {
+                tag: 'Company',
+                title: 'About Sentr AI',
+                desc: 'Our mission, vision, technology alliances, and client stories.',
+                cta: 'About Us',
+                href: '/company/about',
+                variant: 'blue',
+                image: ere1Img,
+              },
+            ].map((item, idx) => (
+              <Link
+                key={item.title}
+                to={item.href}
+                className={`hh-explore-card hh-explore-card--${item.variant}`}
+                style={{ '--explore-idx': idx } as React.CSSProperties}
+              >
+                <div className="hh-explore-card__top">
+                  <span className="hh-explore-card__tag">{item.tag}</span>
+                  <span className="hh-explore-card__arrow" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+                <div>
+                  <h3 className="hh-explore-card__title">{item.title}</h3>
+                  <p className="hh-explore-card__desc">{item.desc}</p>
+                </div>
+                <span className="hh-explore-card__cta">{item.cta} &rarr;</span>
+                {'image' in item && item.image && (
+                  <img
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="hh-explore-card__corner-img"
+                    loading="lazy"
+                  />
+                )}
+              </Link>
             ))}
           </div>
         </div>

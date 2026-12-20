@@ -244,11 +244,18 @@
 
 .career-hero__cta {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
   margin-top: 0.5rem;
   animation: careerSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+.career-hero__cta .career-btn {
+  padding: 0.58rem 1.2rem;
+  font-size: 0.85rem;
+  gap: 0.4rem;
+  border-width: 1.5px;
 }
 
 @keyframes careerSlideUp {
@@ -327,6 +334,46 @@
   padding-left: 1.25rem;
   border-left: 4px solid #2563eb;
   margin: 0;
+}
+
+.career-intro .career-intro__text > * {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+.career-intro--drop .career-intro__text > * {
+  animation: careerIntroDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.career-intro--drop .career-intro__text > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.career-intro--drop .career-intro__text > *:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.career-intro--drop .career-intro__text > *:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes careerIntroDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-intro .career-intro__text > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 /* RIGHT — image */
@@ -535,6 +582,42 @@
   margin: 0;
 }
 
+.career-why__grid .career-why-card__title,
+.career-why__grid .career-why-card__desc {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.career-why__grid--drop .career-why-card__title {
+  animation: careerWhyTextDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--why-idx, 0) * 0.2s + 0.08s);
+}
+
+.career-why__grid--drop .career-why-card__desc {
+  animation: careerWhyTextDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--why-idx, 0) * 0.2s + 0.2s);
+}
+
+@keyframes careerWhyTextDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-why__grid .career-why-card__title,
+  .career-why__grid .career-why-card__desc {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 .career-why__swipe-hint {
   display: none;
 }
@@ -695,6 +778,42 @@
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: 160px 40px 160px; /* Explicit row sizes for Masonry interlock */
   gap: 1rem;
+}
+
+.career-lifestyle-grid .career-lifestyle-card {
+  opacity: 0;
+  transform: translateY(20px) scale(0.94);
+}
+
+.career-lifestyle-grid--reveal .career-lifestyle-card {
+  animation: careerLifestylePop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Random slow staggered order */
+.career-lifestyle-grid--reveal .card-4 { animation-delay: 0.08s; }
+.career-lifestyle-grid--reveal .card-1 { animation-delay: 0.38s; }
+.career-lifestyle-grid--reveal .card-6 { animation-delay: 0.68s; }
+.career-lifestyle-grid--reveal .card-2 { animation-delay: 0.98s; }
+.career-lifestyle-grid--reveal .card-5 { animation-delay: 1.28s; }
+.career-lifestyle-grid--reveal .card-3 { animation-delay: 1.58s; }
+
+@keyframes careerLifestylePop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-lifestyle-grid .career-lifestyle-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .career-lifestyle-card {
@@ -1044,15 +1163,50 @@
 
 .career-openings-top {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .career-openings-header {
   margin-bottom: 0;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.career-openings-header .career-section__desc {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.career-openings-top .career-openings-header > *,
+.career-openings-top .career-openings-count {
+  opacity: 0;
+  transform: translateY(-22px);
+}
+
+.career-openings-top--drop .career-openings-header > *,
+.career-openings-top--drop .career-openings-count {
+  animation: careerIntroDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.career-openings-top--drop .career-openings-header > *:nth-child(1) { animation-delay: 0.05s; }
+.career-openings-top--drop .career-openings-header > *:nth-child(2) { animation-delay: 0.18s; }
+.career-openings-top--drop .career-openings-header > *:nth-child(3) { animation-delay: 0.32s; }
+.career-openings-top--drop .career-openings-count { animation-delay: 0.46s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .career-openings-top .career-openings-header > *,
+  .career-openings-top .career-openings-count {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .career-openings-count {

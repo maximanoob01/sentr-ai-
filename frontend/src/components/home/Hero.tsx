@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
-import newBg from '../../assets/newbg.webp';
+import hero1Bg from '../../assets/hero1.png';
 import ConstellationGrid from '../ui/constellation-grid';
 import person1 from '../../assets/people/1.webp';
 import person2 from '../../assets/people/2.webp';
@@ -76,7 +76,7 @@ export const Hero: React.FC = () => {
       {/* Background elements */}
       <div className="hero__bg" aria-hidden="true">
         <img
-          src={newBg}
+          src={hero1Bg}
           alt=""
           fetchPriority="high"
           decoding="async"
@@ -84,7 +84,7 @@ export const Hero: React.FC = () => {
         />
         <div
           className="hero__bg-overlay"
-          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0)' }}
+          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0.42)' }}
         />
         <ConstellationGrid
           showDefaultOverlay={false}

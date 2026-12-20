@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HospitalityHealthcarePage.css';
 import wewImg from '../assets/solution/wew.webp';
@@ -9,10 +9,11 @@ import girlImg from '../assets/aindri/girl.webp';
 import rerImg from '../assets/solution/rer.webp';
 import guestImg from '../assets/manfuapp/guest.webp';
 import buildingImg from '../assets/solution/building.webp';
-import aindriHeroImg from '../assets/aindri/hero.webp';
-import spaceImg from '../assets/solution/space.webp';
+import oceanImg from '../assets/ocean.webp';
 import warehouseBg from '../assets/aindri/warehouse.webp';
 import mountainBg from '../assets/mountain.webp';
+import ereImg from '../assets/people/ere.png';
+import ere1Img from '../assets/people/ere1.png';
 
 interface HospitalityPillar {
   id: string;
@@ -170,11 +171,164 @@ const PLATFORM_FEATURES = [
   },
 ];
 
+const SHOWCASE_TITLE = 'Smarter Hospitality Starts with Intelligent Video Analytics';
+
 export const HospitalityHealthcarePage: React.FC = () => {
   const [activePillarId, setActivePillarId] = useState<string>(HOSPITALITY_PILLARS[0].id);
+  const showcaseRef = useRef<HTMLElement | null>(null);
+  const [showcaseInView, setShowcaseInView] = useState(false);
+  const [typedCount, setTypedCount] = useState(SHOWCASE_TITLE.length);
+  const overviewRef = useRef<HTMLElement | null>(null);
+  const [overviewInView, setOverviewInView] = useState(false);
+  const platformRef = useRef<HTMLDivElement | null>(null);
+  const [platformInView, setPlatformInView] = useState(false);
+  const exploreRef = useRef<HTMLDivElement | null>(null);
+  const [exploreInView, setExploreInView] = useState(false);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+  const [bottomInView, setBottomInView] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const el = showcaseRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setShowcaseInView(true);
+      setTypedCount(SHOWCASE_TITLE.length);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShowcaseInView(true);
+          setTypedCount(0);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!showcaseInView || typedCount >= SHOWCASE_TITLE.length) return;
+    const timer = window.setTimeout(() => {
+      setTypedCount((prev) => prev + 1);
+    }, 38);
+    return () => window.clearTimeout(timer);
+  }, [showcaseInView, typedCount]);
+
+  useEffect(() => {
+    const el = overviewRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setOverviewInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setOverviewInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = platformRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setPlatformInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setPlatformInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = exploreRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setExploreInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setExploreInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = bottomRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setBottomInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setBottomInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const activePillar =
@@ -206,28 +360,30 @@ export const HospitalityHealthcarePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Dual Pill + Circle Visual Composition */}
+            {/* Right 3-Image Monitoring & Hospitality Grid */}
             <div className="hh-hero__visual">
-              <div className="hh-hero__annotation" aria-hidden="true">
-                <span>Vision Intelligence</span>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 4c-5 2-9 6-10 13" />
-                  <path d="m4 14 3 3 3-3" />
-                </svg>
-              </div>
-              <div className="hh-hero__pill-frame">
-                <img
-                  src={wewImg}
-                  alt="AI-Powered Hospitality Intelligence"
-                  className="hh-hero__pill-img"
-                />
-              </div>
-              <div className="hh-hero__circle-frame">
-                <img
-                  src={officeImg}
-                  alt="Smart Hospitality Operations"
-                  className="hh-hero__circle-img"
-                />
+              <div className="hh-hero__grid-3">
+                <div className="hh-hero__grid-card hh-hero__grid-card--tall">
+                  <img
+                    src={wewImg}
+                    alt="AI Video Monitoring and Guest Detection"
+                    className="hh-hero__grid-img"
+                  />
+                </div>
+                <div className="hh-hero__grid-card">
+                  <img
+                    src={guestImg}
+                    alt="Hospitality Guest Experience Intelligence"
+                    className="hh-hero__grid-img"
+                  />
+                </div>
+                <div className="hh-hero__grid-card">
+                  <img
+                    src={officeImg}
+                    alt="Real-Time Hospitality Operations Monitoring"
+                    className="hh-hero__grid-img"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -236,6 +392,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
 
       {/* ── 2. SMARTER HOSPITALITY 4-CARD PHOTO SHOWCASE ── */}
       <section
+        ref={showcaseRef}
         className="hh-showcase hh-showcase--bg"
         aria-label="Smarter Hospitality Video Analytics"
         style={{ backgroundImage: `url(${mountainBg})` }}
@@ -245,13 +402,19 @@ export const HospitalityHealthcarePage: React.FC = () => {
           <div className="hh-showcase__header">
             <div>
               <span className="hh-eyebrow">SMARTER HOSPITALITY</span>
-              <h2 className="hh-showcase__title">
-                Smarter Hospitality Starts with Intelligent Video Analytics
+              <h2 className="hh-showcase__title hh-showcase__title--typing" aria-label={SHOWCASE_TITLE}>
+                <span className="hh-typing-spacer" aria-hidden="true">{SHOWCASE_TITLE}</span>
+                <span className="hh-typing-live" aria-hidden="true">
+                  {SHOWCASE_TITLE.slice(0, typedCount)}
+                  {typedCount < SHOWCASE_TITLE.length && (
+                    <span className="hh-typing-cursor">|</span>
+                  )}
+                </span>
               </h2>
             </div>
           </div>
 
-          <div className="hh-photo-grid-4">
+          <div className={`hh-photo-grid-4 ${showcaseInView ? 'hh-photo-grid-4--wave' : ''}`}>
             {HOSPITALITY_PILLARS.map((pillar) => {
               const isActive = pillar.id === activePillar.id;
               return (
@@ -313,7 +476,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
       </section>
 
       {/* ── 3. HOSPITALITY VISION OVERVIEW SECTION ── */}
-      <section className="hh-overview" aria-label="Hospitality Vision Overview">
+      <section ref={overviewRef} className="hh-overview" aria-label="Hospitality Vision Overview">
         <div className="hh-container">
           <div className="hh-overview__grid">
             <div className="hh-overview__media">
@@ -324,7 +487,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
                 loading="lazy"
               />
             </div>
-            <div className="hh-overview__copy">
+            <div className={`hh-overview__copy ${overviewInView ? 'hh-overview__copy--wave' : ''}`}>
               <div>
                 <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
                   END-TO-END PROPERTY INTELLIGENCE
@@ -371,9 +534,16 @@ export const HospitalityHealthcarePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="hh-platform__grid">
-            {PLATFORM_FEATURES.map((feat) => (
-              <article key={feat.title} className="hh-feature-card">
+          <div
+            ref={platformRef}
+            className={`hh-platform__grid ${platformInView ? 'hh-platform__grid--drop' : ''}`}
+          >
+            {PLATFORM_FEATURES.map((feat, idx) => (
+              <article
+                key={feat.title}
+                className="hh-feature-card"
+                style={{ '--card-idx': idx } as React.CSSProperties}
+              >
                 <div className="hh-feature-card__icon" aria-hidden="true">
                   {feat.icon}
                 </div>
@@ -390,7 +560,10 @@ export const HospitalityHealthcarePage: React.FC = () => {
       {/* ── 4. BOTTOM 3-CARD VISUAL BENTO + CTA ── */}
       <section className="hh-bottom" aria-label="Mission and Next Steps">
         <div className="hh-container">
-          <div className="hh-bottom-grid-3">
+          <div
+            ref={bottomRef}
+            className={`hh-bottom-grid-3 ${bottomInView ? 'hh-bottom-grid-3--drop' : ''}`}
+          >
             {/* Card 1 */}
             <article className="hh-bottom-card">
               <img
@@ -415,7 +588,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
             {/* Card 2 */}
             <article className="hh-bottom-card">
               <img
-                src={aindriHeroImg}
+                src={oceanImg}
                 alt="Our Mission"
                 className="hh-bottom-card__img"
                 loading="lazy"
@@ -434,13 +607,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
             </article>
 
             {/* Card 3: Final CTA */}
-            <article className="hh-bottom-card">
-              <img
-                src={spaceImg}
-                alt="Transform Your Hospitality Operations"
-                className="hh-bottom-card__img"
-                loading="lazy"
-              />
+            <article className="hh-bottom-card hh-bottom-card--blue-gradient">
               <div className="hh-bottom-card__overlay">
                 <span className="hh-bottom-card__pill">Get Started</span>
                 <div>
@@ -481,7 +648,10 @@ export const HospitalityHealthcarePage: React.FC = () => {
             <h2 className="hh-explore-title">Discover More Across Our Platform</h2>
           </div>
 
-          <div className="hh-explore-bento">
+          <div
+            ref={exploreRef}
+            className={`hh-explore-bento ${exploreInView ? 'hh-explore-bento--in' : ''}`}
+          >
             {[
               {
                 tag: 'Cloud',
@@ -490,6 +660,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
                 cta: 'Explore Cloud Solutions',
                 href: '/cloud-solutions',
                 variant: 'dark',
+                image: ereImg,
               },
               {
                 tag: 'Security',
@@ -522,12 +693,14 @@ export const HospitalityHealthcarePage: React.FC = () => {
                 cta: 'About Us',
                 href: '/company/about',
                 variant: 'blue',
+                image: ere1Img,
               },
-            ].map((item) => (
+            ].map((item, idx) => (
               <Link
                 key={item.title}
                 to={item.href}
                 className={`hh-explore-card hh-explore-card--${item.variant}`}
+                style={{ '--explore-idx': idx } as React.CSSProperties}
               >
                 <div className="hh-explore-card__top">
                   <span className="hh-explore-card__tag">{item.tag}</span>
@@ -543,6 +716,15 @@ export const HospitalityHealthcarePage: React.FC = () => {
                   <p className="hh-explore-card__desc">{item.desc}</p>
                 </div>
                 <span className="hh-explore-card__cta">{item.cta} &rarr;</span>
+                {'image' in item && item.image && (
+                  <img
+                    src={item.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="hh-explore-card__corner-img"
+                    loading="lazy"
+                  />
+                )}
               </Link>
             ))}
           </div>

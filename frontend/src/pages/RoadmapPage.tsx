@@ -124,10 +124,8 @@ export const RoadmapPage: React.FC = () => {
           style={{ backgroundImage: `url(${spaceImg})` }}
           aria-hidden="true"
         />
-        <div className="roadmap-hero__overlay" aria-hidden="true" />
         <div className="roadmap-container">
           <div className="roadmap-hero__content">
-            <span className="roadmap-status-pill">Directional Engineering Roadmap</span>
             <h1 className="roadmap-hero__title">
               Where Sentr AI &amp; Aindri Are Heading Next
             </h1>

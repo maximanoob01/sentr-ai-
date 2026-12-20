@@ -17,9 +17,8 @@
 
 .roadmap-hero {
   position: relative;
-  padding-top: calc(var(--nav-height, 68px) + 3.5rem);
-  padding-bottom: 4rem;
-  background-color: #070b14;
+  padding-top: calc(var(--nav-height, 68px) + 2.25rem);
+  padding-bottom: 2.5rem;
   color: #ffffff;
   overflow: hidden;
 }
@@ -29,58 +28,57 @@
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.roadmap-hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(7, 11, 20, 0.84) 0%, rgba(7, 11, 20, 0.96) 100%);
+  filter: brightness(0.45);
   pointer-events: none;
 }
 
 .roadmap-hero__content {
-  max-width: 780px;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .roadmap-status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.9rem;
+  padding: 0.28rem 0.8rem;
   border-radius: 9999px;
   background: rgba(0, 196, 161, 0.14);
   border: 1px solid rgba(0, 196, 161, 0.35);
   color: #5eead4;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.9rem;
 }
 
 .roadmap-hero__title {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  margin-bottom: 1rem;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.7rem;
 }
 
 .roadmap-hero__subtitle {
-  font-size: 1.08rem;
-  color: #cbd5e1;
-  line-height: 1.7;
-  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
 }
 
 .roadmap-hero__notice {
-  font-size: 0.88rem;
-  color: #94a3b8;
-  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  padding: 0.55rem 0.9rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 620px;
 }
 
 /* ── Timeline ── */

@@ -15,6 +15,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
     id: 'products',
     title: 'Products',
     links: [
+      { label: 'All Products', to: '/products' },
       { label: 'Aindri IMS', to: '/products/aindri' },
       { label: 'Roadmap', to: '/products/roadmap' },
       { label: 'Cloud Services', to: '/cloud-solutions' },
@@ -24,6 +25,7 @@ const FOOTER_SECTIONS: FooterSection[] = [
     id: 'solutions',
     title: 'Solutions',
     links: [
+      { label: 'All Solutions', to: '/solutions' },
       { label: 'Intelligent Monitoring', to: '/products/aindri' },
       { label: 'AI Solutions', to: '/solutions/ai' },
       { label: 'IoT & Industrial Tech', to: '/solutions/iot' },
@@ -45,7 +47,10 @@ const FOOTER_SECTIONS: FooterSection[] = [
     id: 'company',
     title: 'Company',
     links: [
+      { label: 'Home', to: '/' },
       { label: 'About Us', to: '/company/about' },
+      { label: 'Resources', to: '/resources' },
+      { label: 'Blog', to: '/blog' },
       { label: 'Careers', to: '/company/careers' },
       { label: 'Partners', to: '/company/partners' },
       { label: 'Contact Us', to: '/company/contact' },

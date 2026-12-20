@@ -136,6 +136,118 @@ export const CareerPage: React.FC = () => {
   const [form, setForm] = useState<FormData>(defaultForm);
   const [jobsList, setJobsList] = useState<JobPosition[]>(openPositions);
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
+  const introRef = useRef<HTMLElement>(null);
+  const [introInView, setIntroInView] = useState(false);
+  const whyRef = useRef<HTMLDivElement>(null);
+  const [whyInView, setWhyInView] = useState(false);
+  const lifestyleRef = useRef<HTMLDivElement>(null);
+  const [lifestyleInView, setLifestyleInView] = useState(false);
+  const openingsHeaderRef = useRef<HTMLDivElement>(null);
+  const [openingsHeaderInView, setOpeningsHeaderInView] = useState(false);
+
+  useEffect(() => {
+    const el = introRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setIntroInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIntroInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = whyRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setWhyInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setWhyInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = lifestyleRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setLifestyleInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setLifestyleInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = openingsHeaderRef.current;
+    if (!el) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      setOpeningsHeaderInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setOpeningsHeaderInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const [shareModalJob, setShareModalJob] = useState<JobPosition | null>(null);
   const [copiedJobSlug, setCopiedJobSlug] = useState<string | null>(null);
   const location = useLocation();
@@ -516,7 +628,10 @@ export const CareerPage: React.FC = () => {
       </section>
 
       {/* INTRO BAND */}
-      <section className="career-intro">
+      <section
+        ref={introRef}
+        className={`career-intro ${introInView ? 'career-intro--drop' : ''}`}
+      >
         {/* dotted pattern top-right */}
         <div className="career-intro__dots" aria-hidden="true" />
         <div className="container career-intro__inner">
@@ -554,9 +669,16 @@ export const CareerPage: React.FC = () => {
             </div>
           </div>
           {/* Cards grid */}
-          <div className="career-why__grid">
+          <div
+            ref={whyRef}
+            className={`career-why__grid ${whyInView ? 'career-why__grid--drop' : ''}`}
+          >
             {whyJoinItems.map((item, i) => (
-              <div key={i} className="career-why-card">
+              <div
+                key={i}
+                className="career-why-card"
+                style={{ '--why-idx': i } as React.CSSProperties}
+              >
                 <div className="career-why-card__icon">{item.icon}</div>
                 <h3 className="career-why-card__title">{item.title}</h3>
                 <p className="career-why-card__desc">{item.desc}</p>
@@ -577,7 +699,10 @@ export const CareerPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="career-lifestyle-grid">
+          <div
+            ref={lifestyleRef}
+            className={`career-lifestyle-grid ${lifestyleInView ? 'career-lifestyle-grid--reveal' : ''}`}
+          >
             {/* Card 1: Wide Top Left */}
             <div className="career-lifestyle-card card-1">
               <img src={careerHandshake} alt="Culture" className="career-lifestyle-card__bg" />
@@ -648,7 +773,10 @@ export const CareerPage: React.FC = () => {
       {/* OPEN POSITIONS */}
       <section id="open-positions" className="career-section career-section--light career-openings-section">
         <div className="container">
-          <div className="career-openings-top">
+          <div
+            ref={openingsHeaderRef}
+            className={`career-openings-top ${openingsHeaderInView ? 'career-openings-top--drop' : ''}`}
+          >
             <div className="career-section__header career-openings-header">
               <span className="career-label">Current Open Positions</span>
               <h2 className="career-section__title">Find Your Next Opportunity.</h2>

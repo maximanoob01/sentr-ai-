@@ -995,11 +995,7 @@ export const SolutionsPage: React.FC = () => {
         <div className="solutions-hw-toast__top-accent" aria-hidden="true" />
 
         <div className="solutions-hw-toast__inner">
-          <div className="solutions-hw-toast__header">
-            <div className="solutions-hw-toast__badge">
-              <span className="solutions-hw-toast__badge-dot" aria-hidden="true" />
-              <span>Hardware Partnership</span>
-            </div>
+          <div className="solutions-hw-toast__header" style={{ justifyContent: 'flex-end' }}>
             <button
               type="button"
               className="solutions-hw-toast__close"

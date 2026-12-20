@@ -3,6 +3,9 @@ import { Link, useParams } from 'react-router-dom';
 import { getIndustryBySlug } from '../data/industriesData';
 import { NotFoundPage } from './NotFoundPage';
 import './IndustryDetailPage.css';
+import cctvImg from '../assets/aindri/cctv.webp';
+import iotImg from '../assets/solution/iot.webp';
+import secuImg from '../assets/solution/secu.webp';
 
 const OTHER_INDUSTRIES = [
   { label: 'Manufacturing & MES', to: '/industries/manufacturing' },
@@ -34,7 +37,6 @@ export const IndustryDetailPage: React.FC = () => {
         <div className="ind-detail-hero__overlay" aria-hidden="true" />
         <div className="ind-detail-container">
           <div className="ind-detail-hero__inner">
-            <span className="ind-detail-tag">{industry.sectorTag}</span>
             <h1 className="ind-detail-hero__title">
               {industry.title}{' '}
               <span className="ind-detail-hero__highlight">{industry.headlineHighlight}</span>
@@ -56,31 +58,93 @@ export const IndustryDetailPage: React.FC = () => {
       <section className="ind-detail-overview">
         <div className="ind-detail-container">
           <div className="ind-detail-overview__grid">
-            <div>
+            <div className="ind-detail-overview__left">
               <h2 className="ind-detail-heading">{industry.overviewHeading}</h2>
-              {industry.overviewParagraphs.map((para) => (
-                <p key={para} className="ind-detail-paragraph">
-                  {para}
-                </p>
-              ))}
-              <div className="ind-detail-outcomes">
-                <h3>Key Operational Priorities</h3>
-                <ul>
-                  {industry.operationalOutcomes.map((outcome) => (
-                    <li key={outcome}>{outcome}</li>
-                  ))}
-                </ul>
+              <div className="ind-detail-overview__copy">
+                {industry.overviewParagraphs.map((para) => (
+                  <p key={para} className="ind-detail-paragraph">
+                    {para}
+                  </p>
+                ))}
+              </div>
+
+              <div className="ind-detail-priorities">
+                <span className="ind-detail-priorities__label">Key Operational Priorities</span>
+                <div className="ind-detail-priorities__viewport">
+                  <div className="ind-detail-priorities__grid">
+                    {[...industry.operationalOutcomes, ...industry.operationalOutcomes].map((outcome, idx) => {
+                      const isClone = idx >= industry.operationalOutcomes.length;
+                      const iconIdx = idx % industry.operationalOutcomes.length;
+                      const priorityIcons = [
+                        (
+                          <svg key="cam" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                            <circle cx="12" cy="13" r="3" />
+                          </svg>
+                        ),
+                        (
+                          <svg key="bolt" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                          </svg>
+                        ),
+                        (
+                          <svg key="file" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="m9 15 2 2 4-4" />
+                          </svg>
+                        ),
+                        (
+                          <svg key="shield" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                          </svg>
+                        ),
+                      ];
+                      return (
+                        <div
+                          key={`${isClone ? 'clone-' : ''}${outcome}`}
+                          className={`ind-detail-priority-item${isClone ? ' ind-detail-priority-item--clone' : ''}`}
+                          aria-hidden={isClone || undefined}
+                        >
+                          <span className="ind-detail-priority-item__icon" aria-hidden="true">
+                            {priorityIcons[iconIdx % priorityIcons.length]}
+                          </span>
+                          <p className="ind-detail-priority-item__text">{outcome}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="ind-detail-challenges">
-              <h3>Common Operational Friction</h3>
-              {industry.challenges.map((ch) => (
-                <div key={ch.title} className="ind-detail-challenge-item">
-                  <h4>{ch.title}</h4>
-                  <p>{ch.detail}</p>
-                </div>
-              ))}
+              <span className="ind-detail-challenges__label">Common Operational Friction</span>
+              {industry.challenges.map((ch, idx) => {
+                const challengeImages = [
+                  { src: cctvImg, alt: ch.title },
+                  { src: iotImg, alt: ch.title },
+                  { src: secuImg, alt: ch.title },
+                ];
+                const media = challengeImages[idx % challengeImages.length];
+                return (
+                  <article key={ch.title} className="ind-detail-challenge-card">
+                    <div className="ind-detail-challenge-card__icon">
+                      <img
+                        src={media.src}
+                        alt={media.alt}
+                        className="ind-detail-challenge-card__img"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="ind-detail-challenge-card__body">
+                      <h4>{ch.title}</h4>
+                      <p>{ch.detail}</p>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>

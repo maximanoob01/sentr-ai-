@@ -19,6 +19,7 @@ import {
 import heroImg from './assets/contact us/hero.webp';
 import magzineImg from './assets/magzine.webp';
 import siliconImg from './assets/alliance logo/silicon.webp';
+import featureBg from './assets/solution/backk.webp';
 import './styles/globals.css';
 import './styles/components.css';
 import './pages/ContactPage.css';
@@ -405,7 +406,12 @@ const ContactPage: React.FC = () => {
 
       {/* SiliconIndia Feature Section */}
       <section className="contact-feature-section">
-        <div className="container">
+        <div
+          className="contact-feature__bg"
+          style={{ backgroundImage: `url(${featureBg})` }}
+          aria-hidden="true"
+        />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="contact-feature__grid">
             <div className="fade-in-up contact-feature__text">
               <h2 className="contact-feature__title">
@@ -594,7 +600,7 @@ export const AppContent: React.FC = () => {
         </ReactLenis>
       )}
       {!isAdminRoute && location.pathname !== '/products/indri' && location.pathname !== '/products/aindri' && <Navbar />}
-      <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+      <Suspense fallback={<div style={{ minHeight: '60vh', background: '#ffffff' }} />}>
         <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/" element={<HomePage />} />

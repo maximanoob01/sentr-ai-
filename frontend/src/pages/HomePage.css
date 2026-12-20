@@ -180,12 +180,26 @@
     font-size: 0.825rem;
     font-weight: 600;
   }
+  .why-sentrai__track-container {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+  .why-sentrai__track {
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    gap: 1rem;
+    padding: 0;
+  }
   .why-sentrai__card {
-    min-width: 78vw;
-    max-width: 280px;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
     min-height: auto;
     border-radius: 16px;
-    scroll-snap-align: center;
+    scroll-snap-align: none;
   }
   .why-sentrai__card-img-wrap {
     height: 145px !important;

@@ -22,23 +22,6 @@ import whyImg5 from '../assets/why us/5.webp';
 
 // Inline Why Sentr AI section
 const WhySentrAI: React.FC = () => {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      if (window.innerWidth <= 768 && trackRef.current) {
-        const track = trackRef.current;
-        const scrollAmount = track.clientWidth;
-        if (track.scrollLeft + scrollAmount >= track.scrollWidth - 10) {
-          track.scrollTo({ left: 0, behavior: 'smooth' });
-        } else {
-          track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        }
-      }
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   const pillars = [
     {
       num: '01',
@@ -93,7 +76,7 @@ const WhySentrAI: React.FC = () => {
         </div>
 
         <div className="why-sentrai__track-container fade-in-up" style={{ transitionDelay: '0.1s' }}>
-          <div className="why-sentrai__track" ref={trackRef}>
+          <div className="why-sentrai__track">
             {pillars.map((p) => (
               <div key={p.num} className="why-sentrai__card">
                 <div className="why-sentrai__card-img-wrap">
