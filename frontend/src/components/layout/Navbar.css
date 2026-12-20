@@ -19,11 +19,11 @@
   padding: 0 var(--space-4);
 }
 
-/* Transparent ONLY on home page when NOT scrolled */
+/* Keep the home navigation legible against the hero from page load. */
 .navbar--home:not(.navbar--scrolled) {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: none;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .navbar--scrolled {

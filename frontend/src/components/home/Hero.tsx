@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
 import hero1Bg from '../../assets/hero1.png';
-import ConstellationGrid from '../ui/constellation-grid';
 import person1 from '../../assets/people/1.webp';
 import person2 from '../../assets/people/2.webp';
 import person4 from '../../assets/people/4.webp';
@@ -33,6 +32,14 @@ const SLIDES = [
     headline: 'One Technology Partner. Multiple Business Solutions.',
     sub: 'Simplify technology management with enterprise IT, cybersecurity, cloud infrastructure, managed services, and ongoing operational support.',
   },
+];
+
+const HERO_CARDS = [
+  { label: 'Aindri IMS', title: 'Live Monitoring', detail: 'Camera activity and events', tone: 'blue' },
+  { label: 'Operations', title: 'Production Overview', detail: 'Lines, shifts, and workflows', tone: 'cyan' },
+  { label: 'Safety', title: 'Workplace Insights', detail: 'People and site activity', tone: 'violet' },
+  { label: 'Infrastructure', title: 'Asset Health', detail: 'Connected systems at a glance', tone: 'teal' },
+  { label: 'Intelligence', title: 'Real-Time Alerts', detail: 'Signals for faster response', tone: 'amber' },
 ];
 
 export const Hero: React.FC = () => {
@@ -81,17 +88,6 @@ export const Hero: React.FC = () => {
           fetchPriority="high"
           decoding="async"
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
-        />
-        <div
-          className="hero__bg-overlay"
-          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255,255,255,0.42)' }}
-        />
-        <ConstellationGrid
-          showDefaultOverlay={false}
-          transparentBg={true}
-          nodeColor="15, 23, 42"
-          accentColor="0, 196, 161"
-          className="hero__constellation"
         />
         <div className="hero__glow hero__glow--1" />
         <div className="hero__glow hero__glow--2" />
@@ -163,6 +159,35 @@ export const Hero: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="hero__dashboard-carousel" aria-hidden="true">
+        <div className="hero__dashboard-track">
+          {[...HERO_CARDS, ...HERO_CARDS].map((card, index) => (
+            <div
+              key={`${card.title}-${index}`}
+              className={`hero-dashboard-card hero-dashboard-card--${card.tone}`}
+            >
+              <div className="hero-dashboard-card__topline">
+                <span className="hero-dashboard-card__brand">SENTR AI <i /></span>
+                <span className="hero-dashboard-card__menu">•••</span>
+              </div>
+              <div className="hero-dashboard-card__heading">
+                <span>{card.label}</span>
+                <strong>{card.title}</strong>
+              </div>
+              <div className="hero-dashboard-card__visual">
+                <span className="hero-dashboard-card__signal" />
+                <div className="hero-dashboard-card__bars">
+                  {[34, 55, 42, 72, 50, 84, 62, 95, 68, 79, 56, 88].map((height, barIndex) => (
+                    <i key={barIndex} style={{ height: `${height}%` }} />
+                  ))}
+                </div>
+                <span className="hero-dashboard-card__status">{card.detail}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
