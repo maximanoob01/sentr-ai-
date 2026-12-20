@@ -6,6 +6,8 @@ import './IndustryDetailPage.css';
 import cctvImg from '../assets/aindri/cctv.webp';
 import iotImg from '../assets/solution/iot.webp';
 import secuImg from '../assets/solution/secu.webp';
+import explorePersonImg from '../assets/people/ere.png';
+import exploreTeamImg from '../assets/people/ere1.png';
 
 const OTHER_INDUSTRIES = [
   { label: 'Manufacturing & MES', to: '/industries/manufacturing' },
@@ -223,6 +225,86 @@ export const IndustryDetailPage: React.FC = () => {
           </nav>
         </div>
       </section>
+
+      {industry.slug === 'industrial-operations' && (
+        <section className="ind-detail-explore" aria-label="Explore more across Sentr AI">
+          <div className="ind-detail-container">
+            <header className="ind-detail-explore__header">
+              <span className="ind-detail-explore__eyebrow">EXPLORE SENTR AI</span>
+              <h2>Discover More Across Our Platform</h2>
+            </header>
+            <div className="ind-detail-explore__bento">
+              {[
+                {
+                  tag: 'Cloud',
+                  title: 'Cloud Solutions',
+                  desc: 'Scalable Azure & AWS infrastructure built for enterprise uptime.',
+                  cta: 'Explore Cloud Solutions',
+                  href: '/cloud-solutions',
+                  variant: 'dark',
+                  image: explorePersonImg,
+                },
+                {
+                  tag: 'Security',
+                  title: 'Cybersecurity',
+                  desc: 'Proactive 24/7 threat monitoring, identity, and endpoint protection.',
+                  cta: 'Explore Security',
+                  href: '/solutions/cybersecurity',
+                  variant: 'light',
+                },
+                {
+                  tag: 'Industry',
+                  title: 'Manufacturing MES',
+                  desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
+                  cta: 'Explore Manufacturing',
+                  href: '/industries/manufacturing',
+                  variant: 'light',
+                },
+                {
+                  tag: 'Team',
+                  title: 'Careers at Sentr AI',
+                  desc: 'Join engineers building practical AI, IoT, and security products.',
+                  cta: 'Explore Careers',
+                  href: '/company/careers',
+                  variant: 'tint',
+                },
+                {
+                  tag: 'Company',
+                  title: 'About Sentr AI',
+                  desc: 'Our mission, vision, technology alliances, and client stories.',
+                  cta: 'About Us',
+                  href: '/company/about',
+                  variant: 'blue',
+                  image: exploreTeamImg,
+                },
+              ].map((item, index) => (
+                <Link
+                  key={item.title}
+                  to={item.href}
+                  className={`ind-detail-explore-card ind-detail-explore-card--${item.variant}`}
+                  style={{ '--ind-explore-index': index } as React.CSSProperties}
+                >
+                  <div className="ind-detail-explore-card__top">
+                    <span className="ind-detail-explore-card__tag">{item.tag}</span>
+                    <span className="ind-detail-explore-card__arrow" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                  <div className="ind-detail-explore-card__copy">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                  <span className="ind-detail-explore-card__cta">{item.cta} <span aria-hidden="true">→</span></span>
+                  {item.image && <img src={item.image} alt="" aria-hidden="true" className="ind-detail-explore-card__person" loading="lazy" />}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 };

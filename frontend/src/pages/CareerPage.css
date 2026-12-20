@@ -407,6 +407,7 @@
   .career-intro__inner {
     grid-template-columns: 1fr;
     padding: 2rem 0;
+    padding-inline: 1.35rem;
     gap: 1.25rem;
   }
   .career-intro .career-label {
@@ -444,6 +445,7 @@
 @media (max-width: 480px) {
   .career-intro__inner {
     padding: 1.6rem 0;
+    padding-inline: 1.25rem;
     gap: 1rem;
   }
   .career-intro .career-label {
@@ -631,6 +633,7 @@
 @media (max-width: 768px) {
   .career-why__inner {
     padding: 2.25rem 0 2.5rem;
+    padding-inline: 1.35rem;
   }
 
   .career-why__header {
@@ -669,8 +672,8 @@
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     gap: 0.85rem;
-    padding: 0.4rem 1rem 1rem;
-    margin: 0 -1rem;
+    padding: 0.4rem 0 1rem;
+    margin: 0;
     scrollbar-width: none;
   }
 
@@ -722,6 +725,7 @@
 @media (max-width: 480px) {
   .career-why__inner {
     padding: 2rem 0 2.25rem;
+    padding-inline: 1.25rem;
   }
 
   .career-why__desc {
