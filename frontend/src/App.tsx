@@ -39,7 +39,6 @@ const EnterpriseITPage = lazy(() => import('./pages/EnterpriseITPage').then((m) 
 const CybersecurityPage = lazy(() => import('./pages/CybersecurityPage').then((m) => ({ default: m.CybersecurityPage })));
 const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage })));
 const SolutionDetailPage = lazy(() => import('./pages/SolutionDetailPage').then((m) => ({ default: m.SolutionDetailPage })));
-const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
 const RoadmapPage = lazy(() => import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage })));
 const ManufacturingPage = lazy(() => import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage })));
 const HospitalityHealthcarePage = lazy(() => import('./pages/HospitalityHealthcarePage').then((m) => ({ default: m.HospitalityHealthcarePage })));
@@ -604,7 +603,6 @@ export const AppContent: React.FC = () => {
         <Routes>
         <Route path="/admin/*" element={<AdminApp />} />
         <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage />} />
         <Route path="/products/indri" element={<IndriRedirect />} />
         <Route path="/products/aindri" element={<AindriPage />} />
         <Route path="/products/roadmap" element={<RoadmapPage />} />

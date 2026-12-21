@@ -207,8 +207,8 @@ export const RoadmapPage: React.FC = () => {
               <Link to="/products/aindri#demo" className="roadmap-btn roadmap-btn--primary">
                 Book Engineering Walkthrough
               </Link>
-              <Link to="/products" className="roadmap-btn roadmap-btn--secondary">
-                Back to Products
+              <Link to="/products/aindri" className="roadmap-btn roadmap-btn--secondary">
+                Explore Aindri
               </Link>
             </div>
           </div>

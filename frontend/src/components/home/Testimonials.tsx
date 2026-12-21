@@ -4,6 +4,9 @@ import manImg from '../../assets/blogs/man.webp';
 import person1 from '../../assets/people/1.webp';
 import person2 from '../../assets/people/2.webp';
 import person4 from '../../assets/people/4.webp';
+import person3 from '../../assets/people/3.webp';
+import vikramAvatar from '../../assets/people/vikram-avatar.jpg';
+import bgImg from '../../assets/why us/bg.webp';
 
 const testimonials = [
   {
@@ -26,6 +29,20 @@ const testimonials = [
     name: "Priya Nair",
     title: "Technology & Digital Transformation Lead · Logistics",
     avatar: person4
+  },
+  {
+    id: 4,
+    quote: "“Aindri gave our supervisors live visibility across the shop floor without replacing our existing cameras. Response times to safety and line-stop events improved significantly.”",
+    name: "Vikram Desai",
+    title: "VP of Plant Engineering · Automotive",
+    avatar: vikramAvatar
+  },
+  {
+    id: 5,
+    quote: "“Migrating our workloads to the cloud with Sentr AI was smooth and well-governed. Their team kept security, uptime, and cost visibility front and center throughout.”",
+    name: "Daniel Brooks",
+    title: "Head of IT Infrastructure · Enterprise Cloud",
+    avatar: person3
   }
 ];
 
@@ -49,8 +66,12 @@ export const Testimonials: React.FC = () => {
   }, []);
 
   return (
-    <section className="testimonials-section section-y">
-      <div className="container">
+    <section
+      className="testimonials-section section-y"
+      style={{ backgroundImage: `url(${bgImg})` }}
+    >
+      <div className="testimonials__bg-overlay" aria-hidden="true" />
+      <div className="container testimonials__container">
         <div className="testimonials__header">
           <h2 className="testimonials__heading">WHAT OUR CLIENTS SAY</h2>
           <div className="testimonials__header-right">

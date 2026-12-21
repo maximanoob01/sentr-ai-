@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './Navbar.css';
 import logoImg from '../../assets/logo.webp';
+import logoLightImg from '../../assets/logo1.webp';
 import siliconImg from '../../assets/alliance logo/silicon.webp';
 import lenovoImg from '../../assets/lenvo.webp';
 
@@ -64,7 +65,7 @@ const navItems: NavItem[] = [
   { label: 'Cloud Services', href: '/cloud-solutions' },
   {
     label: 'Products',
-    href: '/products',
+    href: '/products/aindri',
     megaMenu: true,
     columns: [
       {
@@ -291,7 +292,7 @@ export const Navbar: React.FC = () => {
         <div className="navbar__inner">
           {/* Logo */}
           <Link to="/" className="navbar__logo" aria-label="Sentr AI — Home">
-            <img src={logoImg} alt="Sentr AI" className="navbar__logo-img" style={{ height: '40px', width: 'auto' }} />
+            <img src={isHomePage && !scrolled ? logoLightImg : logoImg} alt="Sentr AI" className="navbar__logo-img" />
           </Link>
 
           {/* Desktop Nav */}

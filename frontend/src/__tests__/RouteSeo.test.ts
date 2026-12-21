@@ -68,7 +68,6 @@ describe('RouteSeo and resolveRouteMeta', () => {
   });
 
   it.each([
-    '/products',
     '/products/roadmap',
     '/solutions/hardware',
     '/industries/industrial-operations',

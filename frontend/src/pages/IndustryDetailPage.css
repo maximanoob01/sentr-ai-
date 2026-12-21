@@ -106,7 +106,7 @@
 }
 
 .ind-detail-explore .ind-detail-container {
-  max-width: 1500px;
+  max-width: 1120px;
 }
 
 .ind-detail-explore__header {
@@ -258,7 +258,7 @@
   .ind-detail-explore-card { min-height: 122px; padding: 0.85rem 0.78rem; border-radius: 14px; gap: 0.55rem; }
   .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(1) { grid-column: 1 / -1; grid-row: auto; min-height: auto; padding: 1rem 0.95rem; }
   .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(1) h3 { font-size: 0.98rem; margin-bottom: 0.25rem; }
-  .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(1) p { font-size: 0.74rem; line-height: 1.45; }
+  .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(1) p { display: none; }
   .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(2) { grid-column: 1 / 2; }
   .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(3) { grid-column: 2 / 3; }
   .ind-detail-explore__bento > .ind-detail-explore-card:nth-child(4) { grid-column: 1 / 2; }
@@ -266,7 +266,7 @@
   .ind-detail-explore-card__tag { font-size: 0.56rem; padding: 0.18rem 0.48rem; }
   .ind-detail-explore-card__arrow { width: 22px; height: 22px; }
   .ind-detail-explore-card h3 { font-size: 0.86rem; margin-bottom: 0.22rem; }
-  .ind-detail-explore-card p { font-size: 0.69rem; line-height: 1.38; }
+  .ind-detail-explore-card p { display: none; }
   .ind-detail-explore-card__cta { font-size: 0.69rem; }
 }
 

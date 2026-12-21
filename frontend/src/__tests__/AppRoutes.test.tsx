@@ -61,7 +61,6 @@ describe('AppRoutes (R1 non-placeholder public routes)', () => {
   });
 
   it.each([
-    ['/products', /aindri|products/i],
     ['/products/roadmap', /roadmap/i],
     ['/solutions/hardware', /hardware|lenovo/i],
     ['/industries/industrial-operations', /industrial operations/i],

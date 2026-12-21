@@ -61,7 +61,6 @@ const TARGET_TYPES: Array<{ value: SeoTargetType; label: string }> = [
 const QUICK_PICKS: Record<SeoTargetType, string[]> = {
   page: [
     '/',
-    '/products',
     '/products/aindri',
     '/products/roadmap',
     '/solutions',

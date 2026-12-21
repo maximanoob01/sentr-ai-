@@ -3000,8 +3000,7 @@
     margin-bottom: 0.25rem;
   }
   .sol-explore-bento > .sol-explore-card:nth-child(1) .sol-explore-card__desc {
-    font-size: 0.74rem;
-    line-height: 1.45;
+    display: none;
   }
   .sol-explore-bento > .sol-explore-card:nth-child(2) {
     grid-column: 1 / 7;
@@ -3032,8 +3031,7 @@
     margin-bottom: 0.22rem;
   }
   .sol-explore-card__desc {
-    font-size: 0.69rem;
-    line-height: 1.38;
+    display: none;
   }
   .sol-explore-card__cta {
     font-size: 0.69rem;

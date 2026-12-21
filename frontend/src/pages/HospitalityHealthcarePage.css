@@ -1723,8 +1723,7 @@
   }
 
   .hh-explore-bento > .hh-explore-card:nth-child(1) .hh-explore-card__desc {
-    font-size: 0.74rem;
-    line-height: 1.45;
+    display: none;
   }
 
   .hh-explore-bento > .hh-explore-card:nth-child(2) {
@@ -1763,8 +1762,7 @@
   }
 
   .hh-explore-card__desc {
-    font-size: 0.69rem;
-    line-height: 1.38;
+    display: none;
   }
 
   .hh-explore-card__cta {

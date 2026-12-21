@@ -15,7 +15,6 @@ const FOOTER_SECTIONS: FooterSection[] = [
     id: 'products',
     title: 'Products',
     links: [
-      { label: 'All Products', to: '/products' },
       { label: 'Aindri IMS', to: '/products/aindri' },
       { label: 'Roadmap', to: '/products/roadmap' },
       { label: 'Cloud Services', to: '/cloud-solutions' },

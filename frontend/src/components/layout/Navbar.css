@@ -19,11 +19,48 @@
   padding: 0 var(--space-4);
 }
 
-/* Keep the home navigation legible against the hero from page load. */
+/* Transparent navbar over the dimmed home hero, turning white on scroll. */
 .navbar--home:not(.navbar--scrolled) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__link {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__link--active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__link--active::after {
+  background-color: #ffffff;
+}
+
+.navbar--home:not(.navbar--scrolled) .btn-secondary {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar--home:not(.navbar--scrolled) .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__logo-img {
+  height: 52px;
+}
+
+.navbar--home:not(.navbar--scrolled) .navbar__hamburger span {
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .navbar--scrolled {
@@ -57,7 +94,7 @@
   height: 40px;
   width: auto;
   object-fit: contain;
-  transition: transform 0.2s ease;
+  transition: height 0.3s ease, transform 0.2s ease;
 }
 
 .navbar__logo-mark {

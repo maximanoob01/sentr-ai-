@@ -30,11 +30,6 @@ export const DEFAULT_META: RouteMeta = {
 
 export const ROUTE_META: Record<string, RouteMeta> = {
   '/': DEFAULT_META,
-  '/products': {
-    title: 'Products & Platforms — Aindri & Industrial Intelligence | Sentr AI',
-    description:
-      'Explore Sentr AI products led by Aindri, our real-time AI computer vision monitoring platform, and upcoming industrial intelligence modules.',
-  },
   '/products/aindri': {
     title: 'Aindri — AI Computer Vision & Industrial Monitoring | Sentr AI',
     description:
@@ -236,7 +231,6 @@ export const ROUTE_META: Record<string, RouteMeta> = {
 
 export const PRERENDER_ROUTES: string[] = [
   '/',
-  '/products',
   '/products/aindri',
   '/products/roadmap',
   '/solutions',

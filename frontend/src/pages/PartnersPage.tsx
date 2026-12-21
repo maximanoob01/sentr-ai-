@@ -311,7 +311,7 @@ export const PartnersPage: React.FC = () => {
               <span className="partners-hero__accent">Partner Ecosystem</span>
             </h1>
             <p className="partners-hero__subtitle">
-              Sentr AI collaborates with global cloud hyperscalers, enterprise hardware leaders, and industrial software innovators to deliver reliable, end-to-end infrastructure and AI monitoring deployments.
+              Sentr AI partners with leading cloud, hardware, and industrial software providers to deliver end-to-end infrastructure and AI monitoring.
             </p>
           </div>
         </div>
@@ -595,10 +595,6 @@ export const PartnersPage: React.FC = () => {
       {/* Explore Pages & Blog Showcase */}
       <section className="partners-explore" aria-label="Explore Sentr AI and Blog">
         <div className="partners-container">
-          <div className="partners-explore__topbar">
-            <span className="partners-explore__eyebrow">EXPLORE SENTR AI</span>
-          </div>
-
           <div className="partners-explore__layout">
             {/* Left: Horizontally scrollable photo cards */}
             <div className="partners-explore__track">
