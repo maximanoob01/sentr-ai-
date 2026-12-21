@@ -24,6 +24,11 @@ import ind4 from '../assets/cloud solutions/4.webp';
 import buildingBg from '../assets/cloud solutions/building.webp';
 import oracleImg from '../assets/alliance logo/oracle.webp';
 import googleCloudImg from '../assets/alliance logo/googlecloud.webp';
+import privateCloud3d from '../assets/cloud/private-cloud-3d.jpg';
+import managedHosting3d from '../assets/cloud/managed-hosting-3d.jpg';
+import publicCloud3d from '../assets/cloud/public-cloud-3d.jpg';
+import automation3d from '../assets/cloud/automation-3d.jpg';
+import network3d from '../assets/cloud/network-3d.jpg';
 
 const FULL_CLOUD_SUBTITLE =
   'Modernize infrastructure, migrate workloads, strengthen cloud security, and build scalable solutions with Microsoft and Azure technologies.';
@@ -190,6 +195,8 @@ const cloudDeliveryModels = [
     num: '01',
     title: 'Private Cloud',
     desc: 'Get the control and security of your own cloud environment. We help you decide which applications to move, when to move them and how to manage everything easily.',
+    art: privateCloud3d,
+    artTone: 'light',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2a7 7 0 0 0-6.9 6A5 5 0 0 0 2 13a5 5 0 0 0 5 5h1" />
@@ -202,6 +209,8 @@ const cloudDeliveryModels = [
     num: '02',
     title: 'Managed Hosting',
     desc: 'Already have servers and systems? We manage them for you, with clear monitoring, faster issue fixing and strong security. We also help you move toward a modern setup over time.',
+    art: managedHosting3d,
+    artTone: 'dark',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
@@ -215,6 +224,8 @@ const cloudDeliveryModels = [
     num: '03',
     title: 'Public Cloud',
     desc: 'We help you plan, move and manage your workloads on major cloud platforms. From first advice to daily operations, one team looks after it.',
+    art: publicCloud3d,
+    artTone: 'blue',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
@@ -225,6 +236,8 @@ const cloudDeliveryModels = [
     num: '04',
     title: 'Cloud Platforms and Automation',
     desc: 'Deploy applications faster using containers and automation. We set up your platform so it runs smoothly with less manual work.',
+    art: automation3d,
+    artTone: 'light',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
@@ -237,6 +250,8 @@ const cloudDeliveryModels = [
     num: '05',
     title: 'Network Services',
     desc: 'A strong network keeps your business connected. We design, upgrade and support networks that are reliable, fast and secure.',
+    art: network3d,
+    artTone: 'dark',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="16" y="16" width="6" height="6" rx="1" />
@@ -747,6 +762,13 @@ export const CloudSolutionsPage: React.FC = () => {
                   <span className="cs-delivery-card__link-text">Know More</span>
                   <IconArrow />
                 </Link>
+                <img
+                  src={item.art}
+                  alt=""
+                  aria-hidden="true"
+                  className={`cs-delivery-card__art cs-delivery-card__art--${item.artTone}`}
+                  loading="lazy"
+                />
               </article>
             ))}
           </div>

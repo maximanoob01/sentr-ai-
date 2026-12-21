@@ -7,6 +7,7 @@ import { Hero } from '../components/home/Hero';
 gsap.registerPlugin(ScrollTrigger);
 import { AindriIntro } from '../components/home/AindriIntro';
 import { MagazineFeature } from '../components/home/MagazineFeature';
+import { IndustriesShowcase } from '../components/home/IndustriesShowcase';
 import { HowAindriWorks } from '../components/home/HowAindriWorks';
 import { SecondaryServices } from '../components/home/SecondaryServices';
 import { FinalCTA } from '../components/home/FinalCTA';
@@ -568,6 +569,7 @@ export const HomePage: React.FC = () => {
       <Hero />
       <AindriIntro />
       <MagazineFeature />
+      <IndustriesShowcase />
       <HowAindriWorks />
       <MarqueeBanner />
       <WhySentrAI />

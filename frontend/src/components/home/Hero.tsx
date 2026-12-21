@@ -7,6 +7,7 @@ import person2 from '../../assets/people/2.webp';
 import person4 from '../../assets/people/4.webp';
 import cctvImg from '../../assets/aindri/cctv.webp';
 import warehouseImg from '../../assets/aindri/warehouse.webp';
+import team21Img from '../../assets/21.png';
 
 const SLIDES = [
   {
@@ -45,7 +46,7 @@ const ARC_CARDS = [
   { id: 'bars-1', kind: 'bars', title: 'Live Production Output' },
   { id: 'tags-1', kind: 'tags', stat: '100+', label: 'Deployments' },
   { id: 'alert-1', kind: 'alert', title: '24/7 Zero Trust', value: '98.4%', sub: 'Endpoints Protected' },
-  { id: 'area-2', kind: 'area', title: 'Predictive Analytics' },
+  { id: 'photo-3', kind: 'photo', image: team21Img, stat1Label: 'Clients', stat1: '100+', stat2Label: 'Support', stat2: '24/7' },
   { id: 'photo-2', kind: 'photo', image: warehouseImg, stat1Label: 'Plants', stat1: '40+', stat2Label: 'Cameras', stat2: '2.4k' },
   { id: 'glass-2', kind: 'glass', title: 'Cloud Ops', sub: 'Azure & AWS Managed' },
   { id: 'metrics-2', kind: 'metrics', title: 'Aindri IMS', value: '24/7', sub: 'Real-Time AI' },

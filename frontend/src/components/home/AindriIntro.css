@@ -179,18 +179,18 @@
 }
 
 .aindri-hero__btn--primary {
-  background: #ffffff;
-  color: #0f172a;
-  border: 1.5px solid rgba(15, 23, 42, 0.15);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  background: #2563eb;
+  color: #ffffff;
+  border: 1.5px solid #2563eb;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
 }
 
 .aindri-hero__btn--primary:hover {
-  background: #0f172a;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #0f172a;
+  border-color: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42);
 }
 
 .aindri-hero__btn--primary svg {

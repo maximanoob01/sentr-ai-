@@ -59,7 +59,6 @@ export const SecondaryServices: React.FC = () => {
             <div className="secondary-services__action">
               <Link to="/solutions/enterprise-it" className="secondary-services__btn">
                 Find out more
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
               </Link>
 
               <div className="secondary-services__trusted-badge">

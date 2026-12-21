@@ -99,6 +99,20 @@
   .partnerships-section {
     padding-block: var(--space-6); /* Very compact padding */
   }
+  .partnerships__dots {
+    width: 160px;
+    height: 160px;
+    background-size: 14px 14px;
+    opacity: 0.32;
+  }
+  .partnerships__dots--tr {
+    top: -35px;
+    right: -35px;
+  }
+  .partnerships__dots--bl {
+    bottom: -35px;
+    left: -35px;
+  }
   .partnerships__header {
     margin-bottom: var(--space-4); /* Very compact margin */
     text-align: center;
@@ -111,20 +125,19 @@
     font-size: 1.25rem; /* Smaller heading for compactness */
   }
   .partnerships__grid {
-    display: flex;
-    overflow: visible; /* Let marquee slide outside container bounds */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-3);
+    width: 100%;
     padding-bottom: 0;
-    width: max-content;
-    animation: marquee 20s linear infinite;
+    animation: none;
   }
   .partnerships__card {
-    flex: 0 0 120px; /* Even smaller cards */
-    height: 55px;
-    padding: var(--space-2);
+    height: 60px;
+    padding: var(--space-2) var(--space-3);
   }
   .partnerships__card--dup {
-    display: flex;
+    display: none;
   }
 }
 

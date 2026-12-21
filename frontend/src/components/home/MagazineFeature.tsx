@@ -3,6 +3,7 @@ import './MagazineFeature.css';
 import magzineImg from '../../assets/magzine.webp';
 import certificateImg from '../../assets/certificate.webp';
 import siliconLogo from '../../assets/alliance logo/silicon.webp';
+import kkkBg from '../../assets/kkk.png';
 
 interface ModalImageState {
   src: string;
@@ -52,8 +53,13 @@ export const MagazineFeature: React.FC = () => {
   }, [modalData]);
 
   return (
-    <section className="magazine-feature" ref={sectionRef}>
-      <div className="container">
+    <section
+      className="magazine-feature"
+      ref={sectionRef}
+      style={{ backgroundImage: `url(${kkkBg})` }}
+    >
+      <div className="magazine-feature__bg-overlay" aria-hidden="true" />
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         
         {/* Top Section */}
         <div className="magazine-feature__top">

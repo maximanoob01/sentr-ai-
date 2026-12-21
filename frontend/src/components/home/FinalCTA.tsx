@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import '../../pages/HospitalityHealthcarePage.css';
 import './FinalCTA.css';
-import logoDark from '../../assets/logo.webp';
+import logoLight from '../../assets/logo1.webp';
 import ereImg from '../../assets/people/ere.png';
 import ere1Img from '../../assets/people/ere1.png';
 
@@ -25,16 +25,17 @@ const EXPLORE_CARDS = [
     variant: 'light',
   },
   {
-    tag: 'Industry',
-    title: 'Manufacturing MES',
-    desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
-    cta: 'Explore Manufacturing',
-    href: '/industries/manufacturing',
+    tag: 'IT Services',
+    title: 'Enterprise IT Services',
+    desc: 'Managed infrastructure, digital workplace, hardware, and IT support.',
+    cta: 'Explore Enterprise IT',
+    href: '/solutions/enterprise-it',
     variant: 'light',
   },
   {
     tag: 'Team',
     title: 'Careers at Sentr AI',
+    mobileTitle: 'Careers',
     desc: 'Join engineers building practical AI, IoT, and security products.',
     cta: 'Explore Careers',
     href: '/company/careers',
@@ -95,8 +96,16 @@ export const FinalCTA: React.FC = () => {
                     </span>
                   </div>
                   <div>
-                    <h3 className="hh-explore-card__title">{item.title}</h3>
-                    <p className="hh-explore-card__desc">{item.desc}</p>
+                    <h3 className="hh-explore-card__title">
+                      {'mobileTitle' in item && item.mobileTitle ? (
+                        <>
+                          <span className="final-cta__title-desktop">{item.title}</span>
+                          <span className="final-cta__title-mobile">{item.mobileTitle}</span>
+                        </>
+                      ) : (
+                        item.title
+                      )}
+                    </h3>
                   </div>
                   <span className="hh-explore-card__cta">{item.cta} &rarr;</span>
                   {'image' in item && item.image && (
@@ -118,7 +127,7 @@ export const FinalCTA: React.FC = () => {
             <div className="final-cta__bg-accent" aria-hidden="true" />
 
             {/* Top-left corner logo */}
-            <img src={logoDark} alt="Sentr AI" className="final-cta__corner-logo" />
+            <img src={logoLight} alt="Sentr AI" className="final-cta__corner-logo" />
 
             <div className="final-cta__content">
               <span className="final-cta__badge">Get Started</span>
