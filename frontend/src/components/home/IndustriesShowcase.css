@@ -347,11 +347,33 @@
 
   .ind-minimal__grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .ind-min-card {
-    min-height: 235px;
-    padding: 1.35rem 1.25rem;
+    min-height: 170px;
+    padding: 1.05rem 1rem;
+    border-radius: 18px;
+    gap: 0.9rem;
+  }
+
+  .ind-min-card__index {
+    font-size: 0.66rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ind-min-card__title {
+    font-size: 1.15rem;
+  }
+
+  .ind-min-card__desc {
+    font-size: 0.78rem;
+    line-height: 1.42;
+    margin-bottom: 0.55rem;
+  }
+
+  .ind-min-card__link {
+    font-size: 0.76rem;
   }
 
   .ind-min-card--wide .ind-min-card__bottom {
@@ -359,12 +381,12 @@
   }
 
   .ind-min-card__art--light {
-    width: 40%;
-    max-width: 170px;
+    width: 34%;
+    max-width: 125px;
   }
 
   .ind-min-card__art--dark {
-    width: 96px;
-    height: 96px;
+    width: 74px;
+    height: 74px;
   }
 }
