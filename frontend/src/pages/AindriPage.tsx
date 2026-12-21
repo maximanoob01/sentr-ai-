@@ -202,6 +202,15 @@ export const AindriPage: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  const [navScrolled, setNavScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setNavScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleCloseModal = () => {
     setIsDemoModalOpen(false);
     if (window.location.hash === '#demo') {
@@ -212,7 +221,7 @@ export const AindriPage: React.FC = () => {
   return (
     <main className="indri-page">
 
-      <nav className="indri-custom-nav">
+      <nav className={`indri-custom-nav${navScrolled ? ' indri-custom-nav--scrolled' : ''}`}>
         <div className="container indri-custom-nav__inner">
           <Link to="/" className="indri-custom-nav__logo">
             <img src={aindriiImg} alt="Aindri by Sentr AI" className="indri-custom-nav__logo-img" />
