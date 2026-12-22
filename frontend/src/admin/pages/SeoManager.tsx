@@ -65,7 +65,6 @@ const QUICK_PICKS: Record<SeoTargetType, string[]> = {
     '/products/roadmap',
     '/solutions',
     '/cloud-solutions',
-    '/resources',
     '/company/about',
     '/company/partners',
     '/company/careers',
@@ -93,9 +92,6 @@ const QUICK_PICKS: Record<SeoTargetType, string[]> = {
     'financial-services',
   ],
   resource: [
-    'aindri-platform-overview',
-    'smart-factory-mes-guide',
-    'cloud-migration-checklist',
     'edr-xdr-security-guide',
     'siliconindia-feature-2026',
   ],

@@ -646,10 +646,6 @@ export const PartnersPage: React.FC = () => {
                   </Link>
                 </div>
                 <div className="partners-blog-card__meta">
-                  <Link to="/resources" className="partners-blog-card__meta-link">
-                    Browse Knowledge Hub
-                  </Link>
-                  <span aria-hidden="true">&bull;</span>
                   <Link to="/company/about" className="partners-blog-card__meta-link">
                     About Sentr AI
                   </Link>

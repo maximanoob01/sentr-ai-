@@ -64,8 +64,7 @@ describe('AppRoutes (R1 non-placeholder public routes)', () => {
     ['/products/roadmap', /roadmap/i],
     ['/solutions/hardware', /hardware|lenovo/i],
     ['/industries/industrial-operations', /industrial operations/i],
-    ['/resources', /resources|briefs/i],
-    ['/resources/aindri-platform-overview', /aindri/i],
+    ['/resources/edr-xdr-security-guide', /edr|xdr|security/i],
     ['/company', /about|sentr ai/i],
     ['/company/partners', /partner/i],
   ])('renders %s without PlaceholderPage, Coming Soon copy, or noindex meta', async (routePath, expectedHeading) => {

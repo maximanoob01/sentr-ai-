@@ -28,7 +28,7 @@ export const ResourceDetailPage: React.FC = () => {
         <div className="res-detail-container">
           <div className="res-detail-hero__inner">
             <nav className="res-detail-breadcrumb" aria-label="Breadcrumb">
-              <Link to="/resources">Resources</Link>
+              <Link to="/blog">Blog</Link>
               <span aria-hidden="true">/</span>
               <span>{resource.category}</span>
             </nav>
@@ -47,8 +47,8 @@ export const ResourceDetailPage: React.FC = () => {
               <Link to={resource.relatedRoute.to} className="res-detail-btn res-detail-btn--primary">
                 {resource.relatedRoute.label} →
               </Link>
-              <Link to="/resources" className="res-detail-btn res-detail-btn--outline">
-                All Resources
+              <Link to="/blog" className="res-detail-btn res-detail-btn--outline">
+                Visit Blog
               </Link>
             </div>
           </div>

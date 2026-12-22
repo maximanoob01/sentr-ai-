@@ -160,26 +160,6 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description:
       'Protect financial operations with Zero Trust IAM/PAM, EDR/XDR, DLP, VAPT, 24/7 SOC monitoring, and compliant cloud hosting.',
   },
-  '/resources': {
-    title: 'Resources, Briefs & Architecture Guides | Sentr AI',
-    description:
-      'Technical briefs, smart factory MES guides, cloud migration playbooks, EDR/XDR security guides, and press recognition from Sentr AI.',
-  },
-  '/resources/aindri-platform-overview': {
-    title: 'Aindri Platform Overview — Technical Brief | Sentr AI',
-    description:
-      'How Aindri connects to existing IP/CCTV cameras to detect anomalies, monitor PPE and product handling, and trigger snapshot-backed alerts.',
-  },
-  '/resources/smart-factory-mes-guide': {
-    title: 'Smart Factory & Manufapp MES Implementation Guide | Sentr AI',
-    description:
-      'Practical guide to connecting shop-floor PLCs, energy meters, quality gates, and ERP systems into a unified manufacturing view.',
-  },
-  '/resources/cloud-migration-checklist': {
-    title: 'Enterprise Cloud Migration & Multi-Cloud Checklist | Sentr AI',
-    description:
-      'Assess workloads, choose between Azure, AWS, and GCP, structure Backup & DR, and govern multi-cloud spend cleanly.',
-  },
   '/resources/edr-xdr-security-guide': {
     title: 'EDR, XDR & Zero Trust Security Guide | Sentr AI',
     description:
@@ -250,10 +230,6 @@ export const PRERENDER_ROUTES: string[] = [
   '/industries/automotive',
   '/industries/pharmaceuticals',
   '/industries/financial-services',
-  '/resources',
-  '/resources/aindri-platform-overview',
-  '/resources/smart-factory-mes-guide',
-  '/resources/cloud-migration-checklist',
   '/resources/edr-xdr-security-guide',
   '/resources/siliconindia-feature-2026',
   '/company/about',

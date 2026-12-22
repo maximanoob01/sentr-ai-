@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { setAdminToken } from '../adminApi';
+import logoImg from '../../assets/logo.webp';
+import bgImg from '../../assets/why us/bg.webp';
+import './AdminLogin.css';
 
 export const AdminLogin: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -35,58 +38,70 @@ export const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', width: '100%', background: '#f8fafc', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-sans)', padding: '1rem', boxSizing: 'border-box' }}>
-      <div style={{ width: '100%', maxWidth: '400px', background: 'white', padding: '2.5rem', borderRadius: '12px', boxShadow: '0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>
-            Sentr AI <span style={{ color: '#2563eb' }}>Admin</span>
-          </div>
-          <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Sign in to manage your website</p>
+    <div className="admin-login">
+      <div
+        className="admin-login__bg"
+        style={{ backgroundImage: `url(${bgImg})` }}
+        aria-hidden="true"
+      />
+      <div className="admin-login__overlay" aria-hidden="true" />
+
+      <div className="admin-login__card">
+        <div className="admin-login__header">
+          <img src={logoImg} alt="Sentr AI" className="admin-login__logo" />
+          <h1 className="admin-login__title">
+            Sentr AI <span className="admin-login__badge">Admin</span>
+          </h1>
+          <p className="admin-login__subtitle">Sign in to manage your website</p>
         </div>
 
-        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-          {error && (
-            <div style={{ padding: '0.75rem', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', fontSize: '0.85rem' }}>
-              {error}
-            </div>
-          )}
-          <div>
-            <label htmlFor="admin-login-email" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '0.5rem' }}>Email</label>
-            <input 
+        <form onSubmit={handleLogin} className="admin-login__form">
+          {error && <div className="admin-login__error">{error}</div>}
+
+          <div className="admin-login__field">
+            <label htmlFor="admin-login-email" className="admin-login__label">
+              Email
+            </label>
+            <input
               id="admin-login-email"
-              type="email" 
+              type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem', outline: 'none', boxSizing: 'border-box' }}
+              className="admin-login__input"
               placeholder="admin@sentrai.in"
             />
           </div>
-          <div>
-            <label htmlFor="admin-login-password" style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '0.5rem' }}>Password</label>
-            <input 
+
+          <div className="admin-login__field">
+            <label htmlFor="admin-login-password" className="admin-login__label">
+              Password
+            </label>
+            <input
               id="admin-login-password"
-              type="password" 
+              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              style={{ width: '100%', padding: '0.75rem 1rem', borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '1rem', outline: 'none', boxSizing: 'border-box' }}
+              className="admin-login__input"
               placeholder="••••••••"
             />
           </div>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Contact Super Admin to reset password</span>
+
+          <div className="admin-login__hint">
+            <span>Contact Super Admin to reset password</span>
           </div>
-          <button 
-            type="submit" 
-            disabled={loading}
-            style={{ 
-              width: '100%', padding: '0.875rem', background: '#2563eb', color: 'white', border: 'none', borderRadius: '8px', fontSize: '1rem', fontWeight: 600, cursor: loading ? 'not-allowed' : 'pointer', marginTop: '0.5rem', transition: 'background 0.2s', opacity: loading ? 0.7 : 1
-            }}
-          >
+
+          <button type="submit" disabled={loading} className="admin-login__submit">
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div className="admin-login__footer">
+          <Link to="/" className="admin-login__back">
+            ← Back to Website
+          </Link>
+        </div>
       </div>
     </div>
   );

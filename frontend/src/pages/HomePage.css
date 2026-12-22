@@ -338,7 +338,7 @@
   gap: 0.4rem;
   font-size: 0.85rem;
   font-weight: 800;
-  color: #FACC15; /* Yellow */
+  color: #FFFFFF; /* Bright white */
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -346,7 +346,7 @@
 }
 
 .why-sentrai__card-btn:hover {
-  color: #FEF08A; /* Lighter yellow */
+  color: #E2E8F0; /* Soft white on hover */
   gap: 0.6rem; /* Arrow smoothly pushes right */
 }
 

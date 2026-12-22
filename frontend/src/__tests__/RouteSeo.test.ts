@@ -71,8 +71,7 @@ describe('RouteSeo and resolveRouteMeta', () => {
     '/products/roadmap',
     '/solutions/hardware',
     '/industries/industrial-operations',
-    '/resources',
-    '/resources/aindri-platform-overview',
+    '/resources/edr-xdr-security-guide',
     '/company/partners',
   ])('sets route-specific metadata and canonical for %s', async (routePath) => {
     const resolved = resolveRouteMeta(routePath);

@@ -43,7 +43,6 @@ const RoadmapPage = lazy(() => import('./pages/RoadmapPage').then((m) => ({ defa
 const ManufacturingPage = lazy(() => import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage })));
 const HospitalityHealthcarePage = lazy(() => import('./pages/HospitalityHealthcarePage').then((m) => ({ default: m.HospitalityHealthcarePage })));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage').then((m) => ({ default: m.IndustryDetailPage })));
-const ResourcesPage = lazy(() => import('./pages/ResourcesPage').then((m) => ({ default: m.ResourcesPage })));
 const ResourceDetailPage = lazy(() => import('./pages/ResourceDetailPage').then((m) => ({ default: m.ResourceDetailPage })));
 const PartnersPage = lazy(() => import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage })));
 const AdminApp = lazy(() => import('./admin/AdminApp').then((m) => ({ default: m.AdminApp })));
@@ -624,7 +623,6 @@ export const AppContent: React.FC = () => {
         <Route path="/cloud-solutions" element={<CloudSolutionsPage />} />
         <Route path="/microsoft-azure-solutions" element={<Navigate to="/cloud-solutions?openModal=true&provider=azure" replace />} />
         <Route path="/aws-cloud-solutions" element={<Navigate to="/cloud-solutions?openModal=true&provider=aws" replace />} />
-        <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/resources/:slug" element={<ResourceDetailPage />} />
         <Route path="/company" element={<Navigate to="/company/about" replace />} />
         <Route path="/company/about" element={<AboutPage />} />

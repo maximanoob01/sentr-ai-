@@ -51,7 +51,6 @@ const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       { label: 'Home', to: '/' },
       { label: 'About Us', to: '/company/about' },
-      { label: 'Resources', to: '/resources' },
       { label: 'Blog', to: '/blog' },
       { label: 'Careers', to: '/company/careers' },
       { label: 'Partners', to: '/company/partners' },
