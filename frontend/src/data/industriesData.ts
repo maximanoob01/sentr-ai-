@@ -119,8 +119,8 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     heroAlt: 'Modern warehouse operations with automated scanning and camera intelligence',
     overviewHeading: 'Accurate Inventory Flow From Receiving Dock to Outbound Dispatch',
     overviewParagraphs: [
-      'High-throughput warehouses and distribution hubs depend on speed and accuracy across receiving, put-away, picking, and dock loading. When items are misrouted or tampered with in transit, manual footage scrubbing wastes hours.',
-      'Sentr AI combines Aindri’s computer vision activity verification with industrial 1D/2D scanning and real-time WMS/ERP synchronization so teams verify every shipment and spot anomalies immediately.',
+      'Busy warehouses need fast, accurate handling from receiving to loading. Checking camera footage by hand after a mistake wastes hours.',
+      'Sentr AI pairs smart cameras with barcode scanning and live inventory sync so your team can verify every shipment and catch issues right away.',
     ],
     challenges: [
       {

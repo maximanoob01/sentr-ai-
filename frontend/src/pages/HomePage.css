@@ -350,6 +350,64 @@
   gap: 0.6rem; /* Arrow smoothly pushes right */
 }
 
+/* ---- WhySentrAI staggered text drop-down animation ---- */
+@keyframes whyCardTextDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.why-sentrai__track .why-sentrai__card-tag,
+.why-sentrai__track .why-sentrai__card-title,
+.why-sentrai__track .why-sentrai__card-desc,
+.why-sentrai__track .why-sentrai__card-btn {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+.why-sentrai__track--drop .why-sentrai__card-tag,
+.why-sentrai__track--drop .why-sentrai__card-title,
+.why-sentrai__track--drop .why-sentrai__card-desc,
+.why-sentrai__track--drop .why-sentrai__card-btn {
+  animation: whyCardTextDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.why-sentrai__track--drop .why-sentrai__card:nth-child(1) .why-sentrai__card-tag   { animation-delay: 0.08s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(1) .why-sentrai__card-title { animation-delay: 0.18s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(1) .why-sentrai__card-desc  { animation-delay: 0.28s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(1) .why-sentrai__card-btn   { animation-delay: 0.38s; }
+
+.why-sentrai__track--drop .why-sentrai__card:nth-child(2) .why-sentrai__card-tag   { animation-delay: 0.28s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(2) .why-sentrai__card-title { animation-delay: 0.38s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(2) .why-sentrai__card-desc  { animation-delay: 0.48s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(2) .why-sentrai__card-btn   { animation-delay: 0.58s; }
+
+.why-sentrai__track--drop .why-sentrai__card:nth-child(3) .why-sentrai__card-tag   { animation-delay: 0.48s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(3) .why-sentrai__card-title { animation-delay: 0.58s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(3) .why-sentrai__card-desc  { animation-delay: 0.68s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(3) .why-sentrai__card-btn   { animation-delay: 0.78s; }
+
+.why-sentrai__track--drop .why-sentrai__card:nth-child(4) .why-sentrai__card-tag   { animation-delay: 0.68s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(4) .why-sentrai__card-title { animation-delay: 0.78s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(4) .why-sentrai__card-desc  { animation-delay: 0.88s; }
+.why-sentrai__track--drop .why-sentrai__card:nth-child(4) .why-sentrai__card-btn   { animation-delay: 0.98s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-sentrai__track .why-sentrai__card-tag,
+  .why-sentrai__track .why-sentrai__card-title,
+  .why-sentrai__track .why-sentrai__card-desc,
+  .why-sentrai__track .why-sentrai__card-btn {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 /* ---- Marquee Banner (Pro Max Styling) ---- */
 .marquee-banner {
   background: #F1F5F9; /* Light Grey */

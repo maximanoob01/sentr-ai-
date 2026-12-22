@@ -3,8 +3,8 @@
    ============================================ */
 
 .footer-main {
-  background: linear-gradient(160deg, #2563eb 0%, #1e40af 22%, #172554 48%, #0f172a 78%, #080b12 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(165deg, #172554 0%, #0f172a 42%, #070b14 78%, #000000 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: clamp(2.5rem, 5vw, 4rem);
   position: relative;
   overflow: hidden;
@@ -125,8 +125,37 @@ a.footer-contact-item:hover svg {
 
 .footer-main__links-grid {
   display: flex;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
   flex-wrap: wrap;
+}
+
+.footer-main__links-grid--left,
+.footer-main__links-grid--even {
+  flex: 1;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.footer-main__right {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+@media (min-width: 961px) {
+  .footer-main__top {
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 960px) {
+  .footer-main__right {
+    justify-content: flex-start;
+    width: 100%;
+  }
 }
 
 .footer-main__col h3,

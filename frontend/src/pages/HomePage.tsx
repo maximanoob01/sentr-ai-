@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -23,6 +23,29 @@ import whyImg5 from '../assets/why us/5.webp';
 
 // Inline Why Sentr AI section
 const WhySentrAI: React.FC = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const pillars = [
     {
       num: '01',
@@ -77,7 +100,10 @@ const WhySentrAI: React.FC = () => {
         </div>
 
         <div className="why-sentrai__track-container fade-in-up" style={{ transitionDelay: '0.1s' }}>
-          <div className="why-sentrai__track">
+          <div
+            ref={trackRef}
+            className={`why-sentrai__track${inView ? ' why-sentrai__track--drop' : ''}`}
+          >
             {pillars.map((p) => (
               <div key={p.num} className="why-sentrai__card">
                 <div className="why-sentrai__card-img-wrap">

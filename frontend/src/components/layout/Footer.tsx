@@ -39,7 +39,10 @@ const FOOTER_SECTIONS: FooterSection[] = [
     links: [
       { label: 'Manufacturing', to: '/industries/manufacturing' },
       { label: 'Industrial Operations', to: '/industries/industrial-operations' },
+      { label: 'Logistics & Warehousing', to: '/industries/logistics-warehousing' },
+      { label: 'Automotive', to: '/industries/automotive' },
       { label: 'Hospitality & Healthcare', to: '/industries/hospitality-healthcare' },
+      { label: 'Pharmaceuticals', to: '/industries/pharmaceuticals' },
     ],
   },
   {
@@ -65,6 +68,52 @@ export const Footer: React.FC = () => {
       ...prev,
       [sectionId]: !prev[sectionId],
     }));
+  };
+
+  const orderedSections = ['solutions', 'company', 'products', 'industries']
+    .map((id) => FOOTER_SECTIONS.find((s) => s.id === id))
+    .filter((s): s is FooterSection => Boolean(s));
+
+  const renderSection = (section: FooterSection) => {
+    const isOpen = Boolean(openSections[section.id]);
+    return (
+      <div key={section.id} className={`footer-main__col ${isOpen ? 'footer-main__col--open' : ''}`}>
+        <button
+          type="button"
+          className="footer-main__heading"
+          onClick={() => toggleSection(section.id)}
+          aria-expanded={isOpen}
+          aria-controls={`footer-menu-${section.id}`}
+        >
+          <span>{section.title}</span>
+          <svg
+            className={`footer-main__chevron ${isOpen ? 'footer-main__chevron--open' : ''}`}
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        <ul
+          id={`footer-menu-${section.id}`}
+          className={`footer-main__list ${isOpen ? 'footer-main__list--open' : ''}`}
+        >
+          {section.links.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to}>{link.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
   };
 
   return (
@@ -93,49 +142,9 @@ export const Footer: React.FC = () => {
               </div>
             </div>
           </div>
-          
-          <div className="footer-main__links-grid">
-            {FOOTER_SECTIONS.map((section) => {
-              const isOpen = Boolean(openSections[section.id]);
-              return (
-                <div key={section.id} className={`footer-main__col ${isOpen ? 'footer-main__col--open' : ''}`}>
-                  <button
-                    type="button"
-                    className="footer-main__heading"
-                    onClick={() => toggleSection(section.id)}
-                    aria-expanded={isOpen}
-                    aria-controls={`footer-menu-${section.id}`}
-                  >
-                    <span>{section.title}</span>
-                    <svg
-                      className={`footer-main__chevron ${isOpen ? 'footer-main__chevron--open' : ''}`}
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </button>
 
-                  <ul
-                    id={`footer-menu-${section.id}`}
-                    className={`footer-main__list ${isOpen ? 'footer-main__list--open' : ''}`}
-                  >
-                    {section.links.map((link) => (
-                      <li key={link.to}>
-                        <Link to={link.to}>{link.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
+          <div className="footer-main__links-grid footer-main__links-grid--even">
+            {orderedSections.map(renderSection)}
           </div>
         </div>
         

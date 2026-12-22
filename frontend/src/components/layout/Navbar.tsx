@@ -98,7 +98,9 @@ const navItems: NavItem[] = [
         title: 'SECTORS',
         items: [
           { label: 'Manufacturing', href: '/industries/manufacturing', description: 'Factory & production monitoring' },
-          { label: 'Industrial Operations', href: '/industries/industrial-operations', description: 'Plant-wide visibility' }
+          { label: 'Industrial Operations', href: '/industries/industrial-operations', description: 'Plant-wide visibility' },
+          { label: 'Logistics & Warehousing', href: '/industries/logistics-warehousing', description: 'Dispatch accuracy & dock visibility' },
+          { label: 'Automotive', href: '/industries/automotive', description: 'Assembly traceability & line safety' }
         ]
       },
       {
@@ -108,6 +110,11 @@ const navItems: NavItem[] = [
             label: 'Hospitality & Healthcare',
             href: '/industries/hospitality-healthcare',
             description: 'Guest experience & clinical operations'
+          },
+          {
+            label: 'Pharmaceuticals',
+            href: '/industries/pharmaceuticals',
+            description: 'Packaging QA & batch serialization'
           }
         ]
       }
@@ -329,22 +336,28 @@ export const Navbar: React.FC = () => {
                         {item.megaMenu ? (
                           <div className="navbar__mega-inner">
                             <div className="navbar__mega-columns">
-                              {item.columns?.map((col) => (
-                                <div key={col.title} className="navbar__mega-col">
-                                  <h4 className="navbar__mega-col-title">{col.title}</h4>
-                                  <div className="navbar__mega-items">
-                                    {col.items.map((child) => (
-                                      <Link key={child.label} to={child.href} className="navbar__mega-item" role="menuitem">
-                                        <span className="navbar__mega-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                          {child.icon && <span className="navbar__mega-icon" style={{ opacity: 0.7, display: 'flex', alignItems: 'center' }}>{child.icon}</span>}
-                                          {child.label}
-                                        </span>
-                                        {child.description && <span className="navbar__mega-desc">{child.description}</span>}
-                                      </Link>
-                                    ))}
+                              {item.columns?.map((col) => {
+                                const isWide = col.items.length >= 4;
+                                return (
+                                  <div
+                                    key={col.title}
+                                    className={`navbar__mega-col${isWide ? ' navbar__mega-col--wide' : ''}`}
+                                  >
+                                    <h4 className="navbar__mega-col-title">{col.title}</h4>
+                                    <div className="navbar__mega-items">
+                                      {col.items.map((child) => (
+                                        <Link key={child.label} to={child.href} className="navbar__mega-item" role="menuitem">
+                                          <span className="navbar__mega-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                            {child.icon && <span className="navbar__mega-icon" style={{ opacity: 0.7, display: 'flex', alignItems: 'center' }}>{child.icon}</span>}
+                                            {child.label}
+                                          </span>
+                                          {child.description && <span className="navbar__mega-desc">{child.description}</span>}
+                                        </Link>
+                                      ))}
+                                    </div>
                                   </div>
-                                </div>
-                              ))}
+                                );
+                              })}
                             </div>
                             {item.sideCard && (
                               <div className="navbar__mega-sidecard">

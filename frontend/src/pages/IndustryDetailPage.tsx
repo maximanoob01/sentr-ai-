@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getIndustryBySlug } from '../data/industriesData';
 import { NotFoundPage } from './NotFoundPage';
@@ -6,8 +6,21 @@ import './IndustryDetailPage.css';
 import cctvImg from '../assets/aindri/cctv.webp';
 import iotImg from '../assets/solution/iot.webp';
 import secuImg from '../assets/solution/secu.webp';
+import dispatchDiscrepanciesImg from '../assets/industries/dispatch-discrepancies.png';
+import safetyHazardsImg from '../assets/industries/safety-hazards.png';
+import stockCountsImg from '../assets/industries/stock-counts.png';
+import blindSpotsImg from '../assets/industries/blind-spots.png';
+import fragmentedSystemsImg from '../assets/industries/fragmented-systems.png';
+import attackSurfacesImg from '../assets/industries/attack-surfaces.png';
+import pharmaLabelImg from '../assets/industries/pharma-label.png';
+import pharmaCounterfeitImg from '../assets/industries/pharma-counterfeit.png';
+import pharmaIntegrityImg from '../assets/industries/pharma-integrity.png';
+import autoBottlenecksImg from '../assets/industries/auto-bottlenecks.png';
+import autoTraceabilityImg from '../assets/industries/auto-traceability.png';
+import autoPpeImg from '../assets/industries/auto-ppe.png';
 import explorePersonImg from '../assets/people/ere.png';
 import exploreTeamImg from '../assets/people/ere1.png';
+import stackBgImg from '../assets/why us/bg.webp';
 
 const OTHER_INDUSTRIES = [
   { label: 'Manufacturing & MES', to: '/industries/manufacturing' },
@@ -22,6 +35,33 @@ const OTHER_INDUSTRIES = [
 export const IndustryDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const industry = getIndustryBySlug(slug);
+  const [mobilePriorityIdx, setMobilePriorityIdx] = useState(0);
+
+  const outcomeCount = industry?.operationalOutcomes.length ?? 0;
+
+  useEffect(() => {
+    setMobilePriorityIdx(0);
+    if (outcomeCount <= 1 || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const mq = window.matchMedia('(max-width: 768px)');
+    let timer: number | undefined;
+
+    const start = () => {
+      if (timer) window.clearInterval(timer);
+      if (!mq.matches) return;
+      timer = window.setInterval(() => {
+        setMobilePriorityIdx((prev) => (prev + 1) % outcomeCount);
+      }, 2000);
+    };
+
+    start();
+    mq.addEventListener('change', start);
+    return () => {
+      if (timer) window.clearInterval(timer);
+      mq.removeEventListener('change', start);
+    };
+  }, [slug, outcomeCount]);
 
   if (!industry) {
     return <NotFoundPage />;
@@ -73,7 +113,10 @@ export const IndustryDetailPage: React.FC = () => {
               <div className="ind-detail-priorities">
                 <span className="ind-detail-priorities__label">Key Operational Priorities</span>
                 <div className="ind-detail-priorities__viewport">
-                  <div className="ind-detail-priorities__grid">
+                  <div
+                    className="ind-detail-priorities__grid"
+                    style={{ '--mobile-priority-idx': mobilePriorityIdx } as React.CSSProperties}
+                  >
                     {[...industry.operationalOutcomes, ...industry.operationalOutcomes].map((outcome, idx) => {
                       const isClone = idx >= industry.operationalOutcomes.length;
                       const iconIdx = idx % industry.operationalOutcomes.length;
@@ -124,15 +167,46 @@ export const IndustryDetailPage: React.FC = () => {
             <div className="ind-detail-challenges">
               <span className="ind-detail-challenges__label">Common Operational Friction</span>
               {industry.challenges.map((ch, idx) => {
-                const challengeImages = [
-                  { src: cctvImg, alt: ch.title },
-                  { src: iotImg, alt: ch.title },
-                  { src: secuImg, alt: ch.title },
-                ];
+                const isLogistics = industry.slug === 'logistics-warehousing';
+                const isIndustrial = industry.slug === 'industrial-operations';
+                const isPharma = industry.slug === 'pharmaceuticals';
+                const isAutomotive = industry.slug === 'automotive';
+                const hasTransparentIcons = isLogistics || isIndustrial || isPharma || isAutomotive;
+                const challengeImages = isLogistics
+                  ? [
+                      { src: dispatchDiscrepanciesImg, alt: ch.title },
+                      { src: safetyHazardsImg, alt: ch.title },
+                      { src: stockCountsImg, alt: ch.title },
+                    ]
+                  : isIndustrial
+                    ? [
+                        { src: blindSpotsImg, alt: ch.title },
+                        { src: fragmentedSystemsImg, alt: ch.title },
+                        { src: attackSurfacesImg, alt: ch.title },
+                      ]
+                    : isPharma
+                      ? [
+                          { src: pharmaLabelImg, alt: ch.title },
+                          { src: pharmaCounterfeitImg, alt: ch.title },
+                          { src: pharmaIntegrityImg, alt: ch.title },
+                        ]
+                      : isAutomotive
+                        ? [
+                            { src: autoBottlenecksImg, alt: ch.title },
+                            { src: autoTraceabilityImg, alt: ch.title },
+                            { src: autoPpeImg, alt: ch.title },
+                          ]
+                        : [
+                            { src: cctvImg, alt: ch.title },
+                            { src: iotImg, alt: ch.title },
+                            { src: secuImg, alt: ch.title },
+                          ];
                 const media = challengeImages[idx % challengeImages.length];
                 return (
                   <article key={ch.title} className="ind-detail-challenge-card">
-                    <div className="ind-detail-challenge-card__icon">
+                    <div
+                      className={`ind-detail-challenge-card__icon${hasTransparentIcons ? ' ind-detail-challenge-card__icon--transparent' : ''}`}
+                    >
                       <img
                         src={media.src}
                         alt={media.alt}
@@ -154,39 +228,58 @@ export const IndustryDetailPage: React.FC = () => {
 
       {/* Solution Stack Mapping */}
       <section className="ind-detail-stack" aria-label="Sentr AI Sector Stack">
+        <div
+          className="ind-detail-stack__bg"
+          style={{ backgroundImage: `url(${stackBgImg})` }}
+          aria-hidden="true"
+        />
+        <div className="ind-detail-stack__overlay" aria-hidden="true" />
         <div className="ind-detail-container">
-          <div className="ind-detail-stack__header">
-            <div>
-              <h2 className="ind-detail-heading">How Sentr AI Fits Your Environment</h2>
-              <p className="ind-detail-paragraph">
-                Modular capabilities engineered to integrate with existing cameras, line controllers, and enterprise IT systems.
-              </p>
+          <div
+            className={`ind-detail-stack__layout${industry.solutionStack.length === 3 ? ' ind-detail-stack__layout--three' : ''}`}
+          >
+            <div className="ind-detail-stack__header">
+              <div>
+                <h2 className="ind-detail-heading">How Sentr AI Fits Your Environment</h2>
+                <p className="ind-detail-paragraph">
+                  Modular capabilities engineered to integrate with existing cameras, line controllers, and enterprise IT systems.
+                </p>
+              </div>
+              <div className="ind-detail-stack__people">
+                <div className="ind-detail-stack__circle" aria-hidden="true" />
+                <img
+                  src={explorePersonImg}
+                  alt="Sentr AI engineer gesturing toward platform modules"
+                  className="ind-detail-stack__person ind-detail-stack__person--left"
+                  loading="lazy"
+                />
+                <img
+                  src={exploreTeamImg}
+                  alt="Sentr AI solutions specialist pointing to platform modules"
+                  className="ind-detail-stack__person ind-detail-stack__person--right"
+                  loading="lazy"
+                />
+              </div>
             </div>
-            <img
-              src={industry.featureImage}
-              alt={industry.featureImageAlt}
-              className="ind-detail-stack__thumb"
-              loading="lazy"
-            />
-          </div>
 
-          <div className="ind-detail-stack__list">
-            {industry.solutionStack.map((item) => (
-              <article key={item.module} className="ind-detail-stack-row">
-                <div className="ind-detail-stack-row__meta">
-                  <span className="ind-detail-stack-row__module">{item.module}</span>
-                  <h3>{item.role}</h3>
+            <div className="ind-detail-stack__list">
+              {industry.solutionStack.map((item) => (
+                <article key={item.module} className="ind-detail-stack-row">
+                  <div className="ind-detail-stack-row__meta">
+                    <span className="ind-detail-stack-row__module">{item.module}</span>
+                    <h3>{item.role}</h3>
+                  </div>
+                  <ul className="ind-detail-stack-row__list">
+                    {item.capabilities.map((cap) => (
+                      <li key={cap}>{cap}</li>
+                    ))}
+                  </ul>
                   <Link to={item.linkTo} className="ind-detail-stack-row__link">
                     {item.linkLabel} →
                   </Link>
-                </div>
-                <ul className="ind-detail-stack-row__list">
-                  {item.capabilities.map((cap) => (
-                    <li key={cap}>{cap}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
