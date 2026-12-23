@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import robotGif from '../../assets/Ai Robot Vector Art.gif';
 import { apiUrl } from '../../utils/api';
 import {
   INITIAL_SUGGESTIONS,
+  getRouteTeaser,
+  getSectionTeaser,
   matchKnowledge,
   type SuggestedAction,
 } from './chatbotKnowledge';
@@ -69,11 +71,16 @@ function parsePhoneAndCompany(raw: string): { phone: string; company: string } {
 }
 
 export const LeadChatbot: React.FC = () => {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [corner, setCorner] = useState<Corner>('bottom-right');
   const [isDragging, setIsDragging] = useState(false);
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   const [hoverCorner, setHoverCorner] = useState<Corner>('bottom-right');
+
+  const [teaserText, setTeaserText] = useState<string>(() => getRouteTeaser(location.pathname));
+  const [teaserVisible, setTeaserVisible] = useState(false);
+  const [teaserKey, setTeaserKey] = useState(0);
 
   const [mode, setMode] = useState<ChatMode>('qa');
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -96,6 +103,52 @@ export const LeadChatbot: React.FC = () => {
       inputRef.current?.focus();
     }
   }, [isOpen, mode]);
+
+  // Show contextual popup bubble when route changes
+  useEffect(() => {
+    const msg = getRouteTeaser(location.pathname);
+    setTeaserText(msg);
+    setTeaserKey((k) => k + 1);
+    setTeaserVisible(false);
+    const t = window.setTimeout(() => setTeaserVisible(true), 700);
+    return () => window.clearTimeout(t);
+  }, [location.pathname]);
+
+  // Update popup bubble as the user scrolls across sections on the page
+  useEffect(() => {
+    if (typeof window === 'undefined' || isOpen) return;
+    let lastMsg = getRouteTeaser(location.pathname);
+    let ticking = false;
+
+    const checkSection = () => {
+      ticking = false;
+      const sections = document.querySelectorAll('main section, section, footer');
+      const probeY = window.innerHeight * 0.45;
+      for (const el of sections) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          const sectionMsg = getSectionTeaser(el) || getRouteTeaser(location.pathname);
+          if (sectionMsg && sectionMsg !== lastMsg) {
+            lastMsg = sectionMsg;
+            setTeaserText(sectionMsg);
+            setTeaserKey((k) => k + 1);
+            setTeaserVisible(true);
+          }
+          break;
+        }
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(checkSection);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname, isOpen]);
 
   const appendMessage = (
     sender: 'bot' | 'user',
@@ -472,6 +525,26 @@ export const LeadChatbot: React.FC = () => {
           </section>
         )}
 
+        {!isOpen && !isDragging && teaserVisible && teaserText && (
+          <div key={teaserKey} className="lead-bot-bubble" role="status">
+            <button
+              type="button"
+              className="lead-bot-bubble__text"
+              onClick={() => setIsOpen(true)}
+            >
+              {teaserText}
+            </button>
+            <button
+              type="button"
+              className="lead-bot-bubble__close"
+              onClick={() => setTeaserVisible(false)}
+              aria-label="Dismiss tip"
+            >
+              ×
+            </button>
+          </div>
+        )}
+
         <button
           type="button"
           className="lead-bot-launcher"
@@ -481,9 +554,6 @@ export const LeadChatbot: React.FC = () => {
           onPointerCancel={onPointerUp}
           aria-label={isOpen ? 'Close Ray (drag to move corners)' : 'Chat with Ray (drag to move corners)'}
         >
-          <span className="lead-bot-launcher__tooltip">
-            {isOpen ? 'Drag to corners' : 'Ask Ray'}
-          </span>
           <img src={robotGif} alt="Ray — Sentr AI Assistant" className="lead-bot-launcher__gif" />
           <span className="lead-bot-launcher__status" aria-hidden="true" />
         </button>

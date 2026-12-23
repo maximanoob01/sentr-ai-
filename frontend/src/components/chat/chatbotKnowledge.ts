@@ -221,6 +221,69 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
   },
 ];
 
+export function getRouteTeaser(pathname: string): string {
+  const path = pathname.toLowerCase();
+  if (path === '/') return "Hi! I'm Ray — ask me anything!";
+  if (path.startsWith('/products/aindri')) return 'Works with your existing CCTV?';
+  if (path.startsWith('/cloud-solutions')) return 'Comparing Azure, AWS, or GCP?';
+  if (path.startsWith('/solutions/cybersecurity')) return 'Need SOC, VAPT, or Zero Trust?';
+  if (path.startsWith('/solutions/enterprise-it')) return 'Need IT support or Lenovo hardware?';
+  if (path.startsWith('/solutions/iot')) return 'Connecting PLCs or scanners?';
+  if (path.startsWith('/solutions/ai')) return 'Exploring AI for your operations?';
+  if (path.startsWith('/industries/manufacturing')) return 'Looking at Manufapp MES?';
+  if (path.startsWith('/industries/logistics-warehousing')) return 'Want faster dock verification?';
+  if (path.startsWith('/industries/automotive')) return 'Tracking bottlenecks or PPE?';
+  if (path.startsWith('/industries/pharmaceuticals')) return 'Need label QA or serialization?';
+  if (path.startsWith('/industries/industrial-operations')) return 'Unifying OT & IT visibility?';
+  if (path.startsWith('/industries/hospitality-healthcare')) return 'Smarter guest & clinical ops?';
+  if (path.startsWith('/industries/financial-services')) return 'Questions on IAM, SOC, or DR?';
+  if (path.startsWith('/company/partners')) return 'Interested in partnering?';
+  if (path.startsWith('/company/careers')) return 'Looking for open roles?';
+  if (path.startsWith('/company/contact')) return 'Want a quick reply from Ray?';
+  if (path.startsWith('/company/about')) return 'Want to know about Sentr AI?';
+  if (path.startsWith('/blog')) return 'Looking for a topic? Ask Ray!';
+  return 'Need help? Ask Ray!';
+}
+
+export function getSectionTeaser(el: Element): string | null {
+  const text = `${el.className || ''} ${el.getAttribute('aria-label') || ''} ${el.id || ''}`.toLowerCase();
+  if (text.includes('ind-detail-challenges') || text.includes('common operational friction')) {
+    return 'Solving these friction points?';
+  }
+  if (text.includes('ind-detail-stack') || text.includes('sector stack')) {
+    return 'Want this tailored to your site?';
+  }
+  if (text.includes('hero')) return null; // keep route default on hero
+  if (text.includes('aindri-intro') || text.includes('indri-intro')) {
+    return 'Turn CCTV into AI alerts?';
+  }
+  if (text.includes('how-aindri') || text.includes('how-it-works')) {
+    return 'See how Aindri deploys fast?';
+  }
+  if (text.includes('secondary-services')) {
+    return 'Need IT, Cloud, or Security?';
+  }
+  if (text.includes('industries-showcase') || text.includes('industries we serve')) {
+    return 'Which industry are you in?';
+  }
+  if (text.includes('why-sentrai') || text.includes('why choose')) {
+    return 'Want to talk to our experts?';
+  }
+  if (text.includes('testimonial')) {
+    return 'See why 100+ teams trust us!';
+  }
+  if (text.includes('final-cta')) {
+    return 'Ready for a quick demo?';
+  }
+  if (text.includes('partner')) {
+    return 'Want to join our partner network?';
+  }
+  if (text.includes('faq')) {
+    return 'Still have a question? Ask Ray!';
+  }
+  return null;
+}
+
 export function matchKnowledge(userText: string): KnowledgeMatch {
   const lower = userText.toLowerCase().trim();
   let bestEntry: KnowledgeEntry | null = null;
