@@ -5,6 +5,7 @@ import './FinalCTA.css';
 import logoLight from '../../assets/logo1.webp';
 import ereImg from '../../assets/people/ere.png';
 import ere1Img from '../../assets/people/ere1.png';
+import cloudCardBg from '../../assets/cloud solutions/server.webp';
 
 const EXPLORE_CARDS = [
   {
@@ -15,6 +16,7 @@ const EXPLORE_CARDS = [
     href: '/cloud-solutions',
     variant: 'dark',
     image: ereImg,
+    bgImage: cloudCardBg,
   },
   {
     tag: 'Security',
@@ -86,6 +88,13 @@ export const FinalCTA: React.FC = () => {
                   className={`hh-explore-card hh-explore-card--${item.variant}`}
                   style={{ '--explore-idx': idx } as React.CSSProperties}
                 >
+                  {'bgImage' in item && item.bgImage && (
+                    <span
+                      className="final-cta__bento-bg"
+                      style={{ backgroundImage: `url(${item.bgImage})` }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="hh-explore-card__top">
                     <span className="hh-explore-card__tag">{item.tag}</span>
                     <span className="hh-explore-card__arrow" aria-hidden="true">

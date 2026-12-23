@@ -39,6 +39,35 @@
 
 .final-cta__bento > .hh-explore-card:nth-child(1) {
   padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  background: #070b14;
+}
+
+.final-cta__bento-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.32) contrast(1.08);
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.final-cta__bento > .hh-explore-card:nth-child(1):hover .final-cta__bento-bg {
+  transform: scale(1.05);
+  filter: brightness(0.38) contrast(1.1);
+}
+
+.final-cta__bento > .hh-explore-card:nth-child(1) > *:not(.final-cta__bento-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+.final-cta__bento > .hh-explore-card:nth-child(1) > .hh-explore-card__corner-img {
+  position: absolute;
+  z-index: 1;
 }
 
 .final-cta__bento .hh-explore-card__title {

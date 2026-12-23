@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './Hero.css';
 import hero2Bg from '../../assets/hero2.png';
+import heroVideo from '../../assets/hero.mp4';
 import person1 from '../../assets/people/1.webp';
 import person2 from '../../assets/people/2.webp';
 import person4 from '../../assets/people/4.webp';
@@ -103,12 +104,15 @@ export const Hero: React.FC = () => {
     <section className="hero" ref={heroRef} aria-label="Sentr AI hero">
       {/* Background elements */}
       <div className="hero__bg" aria-hidden="true">
-        <img
-          src={hero2Bg}
-          alt=""
+        <video
           className="hero__bg-img"
-          fetchPriority="high"
-          decoding="async"
+          src={heroVideo}
+          poster={hero2Bg}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
         />
         <div className="hero__glow hero__glow--1" />
         <div className="hero__glow hero__glow--2" />
