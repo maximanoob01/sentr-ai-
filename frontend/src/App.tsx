@@ -10,6 +10,7 @@ import { Footer } from './components/layout/Footer';
 import { RouteSeo } from './components/RouteSeo';
 import { useScrollAnimation } from './hooks/useScrollAnimation';
 import { CookieConsent } from './components/CookieConsent';
+import { LeadChatbot } from './components/chat/LeadChatbot';
 import { apiUrl } from './utils/api';
 import {
   TurnstileWidget,
@@ -638,6 +639,7 @@ export const AppContent: React.FC = () => {
       </Suspense>
       {!location.pathname.startsWith('/admin') && <Footer />}
       {!location.pathname.startsWith('/admin') && <CookieConsent />}
+      {!location.pathname.startsWith('/admin') && <LeadChatbot />}
     </>
   );
 };
