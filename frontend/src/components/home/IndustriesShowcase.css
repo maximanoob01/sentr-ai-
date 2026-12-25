@@ -191,11 +191,11 @@
   color: #1d4ed8;
 }
 
-/* Variant 2 & 3: Matte Black Cards */
+/* Variant 2 & 3: Dark Blue Cards */
 .ind-min-card--navy,
 .ind-min-card--midnight {
-  background: #0a0a0c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(155deg, #172554 0%, #0f1e45 55%, #09132d 100%);
+  border: 1px solid rgba(147, 197, 253, 0.18);
   color: #f8fafc;
 }
 
