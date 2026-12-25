@@ -12,16 +12,16 @@
 .partners-page h3,
 .partners-page h4 {
   font-family: var(--font-sans);
-  font-weight: var(--font-weight-heading, 600);
-  letter-spacing: var(--letter-spacing-tight, -0.025em);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .partners-page .alliance-card__category,
 .partners-page .partners-recognition__eyebrow,
 .partners-page .partners-explore__eyebrow,
 .partners-page .partners-explore-card__tag {
-  font-family: var(--font-mono);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 
@@ -35,7 +35,7 @@
 .partners-page .partners-explore-card__title,
 .partners-page .partners-blog-card__title {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.025em;
 }
 
@@ -1425,9 +1425,9 @@
 
 .partners-apply__eyebrow {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #1d4ed8;
@@ -1441,7 +1441,7 @@
 .partners-apply__title {
   font-family: var(--font-sans);
   font-size: clamp(1.65rem, 2.8vw, 2.25rem);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
   color: #0f172a;

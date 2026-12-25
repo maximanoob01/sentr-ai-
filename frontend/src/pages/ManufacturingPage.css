@@ -1588,11 +1588,37 @@
   }
 
   .mfg-mes-overview {
-    padding: 3.5rem 0;
+    padding: 2.6rem 0;
+  }
+
+  .mfg-mes-overview__title {
+    font-size: 1.48rem;
+    line-height: 1.22;
+    margin-bottom: 0.7rem;
+  }
+
+  .mfg-mes-overview__desc,
+  .mfg-mes-overview__lead {
+    font-size: 0.86rem;
+    line-height: 1.55;
   }
 
   .mfg-mes-pillars {
     grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .mfg-mes-pillar {
+    padding: 1.05rem;
+  }
+
+  .mfg-mes-pillar__title {
+    font-size: 0.96rem;
+  }
+
+  .mfg-mes-pillar__desc {
+    font-size: 0.82rem;
+    line-height: 1.48;
   }
 
   .mfg-dash-showcase-section {
@@ -1775,18 +1801,86 @@
   }
 
   .mfg-pipeline-section {
-    padding: 3.75rem 0 4.25rem;
+    padding: 2.75rem 0 3.25rem;
+  }
+
+  .mfg-pipeline-section .mfg-section-header__title {
+    font-size: 1.5rem;
+    line-height: 1.22;
+  }
+
+  .mfg-pipeline-section .mfg-section-header__desc {
+    font-size: 0.86rem;
+    line-height: 1.52;
   }
 
   .mfg-pipeline-grid {
     grid-template-columns: 1fr;
     max-width: 380px;
     margin: 0 auto;
-    row-gap: 2.75rem;
+    row-gap: 2.1rem;
   }
 }
 
 @media (max-width: 480px) {
+  .mfg-container {
+    padding-inline: 1rem;
+  }
+
+  .mfg-page {
+    overflow-x: hidden;
+  }
+
+  .mfg-hero {
+    padding-top: calc(var(--nav-height, 64px) + 1rem);
+    padding-bottom: 2.1rem;
+  }
+
+  .mfg-mes-overview__title {
+    font-size: 1.32rem;
+  }
+
+  .mfg-mes-overview__desc,
+  .mfg-mes-overview__lead {
+    font-size: 0.82rem;
+  }
+
+  .mfg-modules-header__title {
+    font-size: 1.38rem;
+  }
+
+  .mfg-modules-header__desc {
+    font-size: 0.82rem;
+  }
+
+  .mfg-bento-card,
+  .mfg-bento-dark-card,
+  .mfg-bento-accent-card {
+    padding: 1rem 0.95rem;
+  }
+
+  .mfg-bento-card__title,
+  .mfg-bento-dark-card__title,
+  .mfg-bento-accent-card__title {
+    font-size: 0.94rem;
+  }
+
+  .mfg-bento-card__desc,
+  .mfg-bento-dark-card__desc,
+  .mfg-bento-accent-card__desc {
+    font-size: 0.8rem;
+  }
+
+  .mfg-bento-card__num,
+  .mfg-bento-dark-card__num,
+  .mfg-bento-accent-card__num {
+    font-size: 1.4rem;
+  }
+
+  .mfg-pipeline-section .mfg-section-header__title {
+    font-size: 1.32rem;
+  }
+
   .mfg-dash-showcase-section {
     padding: 2rem 0 2.5rem;
   }
@@ -1830,31 +1924,38 @@
   }
 
   .mfg-hero__title {
-    font-size: 1.55rem;
+    font-size: 1.4rem;
     line-height: 1.22;
   }
 
   .mfg-hero__subtitle {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     line-height: 1.5;
-    min-height: 4.1rem;
+    min-height: 3.4rem;
+  }
+
+  .mfg-btn-primary,
+  .mfg-btn-secondary {
+    font-size: 0.84rem;
+    padding: 0.7rem 1rem;
   }
 
   .mfg-pipeline-step__num-wrap {
-    height: 64px;
-    margin-bottom: 1.25rem;
+    height: 56px;
+    margin-bottom: 1rem;
   }
 
   .mfg-pipeline-step__num-img {
-    height: 60px;
+    height: 52px;
   }
 
   .mfg-pipeline-step__title {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
   }
 
   .mfg-pipeline-step__desc {
-    font-size: 0.88rem;
+    font-size: 0.8rem;
+    line-height: 1.48;
   }
 }
 
