@@ -317,6 +317,19 @@
   gap: var(--space-2) var(--space-4);
 }
 
+/* Compact ShinyButton sizing for header Request Demo CTA */
+.shiny-cta.navbar__demo-btn {
+  padding: 0.52rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.navbar--scrolled .shiny-cta.navbar__demo-btn {
+  padding: 0.44rem 1.1rem;
+  font-size: 0.82rem;
+}
+
 .navbar__mega-col-title {
   font-size: 12px;
   font-weight: 700;
@@ -693,7 +706,26 @@
   }
 
   .navbar__actions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 0.35rem;
+    gap: 0;
+  }
+
+  .navbar__actions .btn-secondary {
     display: none;
+  }
+
+  .shiny-cta.navbar__demo-btn {
+    padding: 0.44rem 0.92rem;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .navbar--scrolled .shiny-cta.navbar__demo-btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.74rem;
   }
 
   .navbar__hamburger {
@@ -703,6 +735,7 @@
     min-width: 44px;
     min-height: 44px;
     padding: 8px;
+    flex-shrink: 0;
   }
 }
 

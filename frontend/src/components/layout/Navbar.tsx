@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ShinyButton } from '../ui/ShinyButton';
 import './Navbar.css';
 import logoImg from '../../assets/logo.webp';
 import logoLightImg from '../../assets/logo1.webp';
@@ -412,9 +413,9 @@ export const Navbar: React.FC = () => {
             <Link to="/company/contact" className="btn btn-secondary btn-sm">
               Contact
             </Link>
-            <Link to="/products/aindri#demo" className="btn btn-primary btn-sm">
+            <ShinyButton to="/products/aindri#demo" className="navbar__demo-btn">
               Request Demo
-            </Link>
+            </ShinyButton>
           </div>
 
           {/* Mobile hamburger */}

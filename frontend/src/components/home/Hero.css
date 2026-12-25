@@ -412,6 +412,37 @@
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
 }
 
+/* Preserve ShinyButton conic-gradient shine animation on Hero CTA */
+.shiny-cta.hero__btn-primary {
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+      rgba(29, 78, 216, 0.55),
+      var(--shiny-cta-highlight) var(--gradient-percent),
+      var(--shiny-cta-highlight-subtle) calc(var(--gradient-percent) * 2),
+      var(--shiny-cta-highlight) calc(var(--gradient-percent) * 3),
+      rgba(29, 78, 216, 0.55) calc(var(--gradient-percent) * 4)
+    ) border-box;
+  animation:
+    heroDropIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both,
+    shiny-gradient-angle 3s linear infinite;
+}
+
+.shiny-cta.hero__btn-primary:is(:hover, :focus-visible) {
+  --shiny-cta-bg: #1d4ed8;
+  background:
+    linear-gradient(var(--shiny-cta-bg), var(--shiny-cta-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+      rgba(29, 78, 216, 0.6),
+      #93c5fd var(--gradient-percent),
+      #ffffff calc(var(--gradient-percent) * 2),
+      #93c5fd calc(var(--gradient-percent) * 3),
+      rgba(29, 78, 216, 0.6) calc(var(--gradient-percent) * 4)
+    ) border-box;
+}
+
 .hero__btn-outline {
   display: inline-flex;
   align-items: center;

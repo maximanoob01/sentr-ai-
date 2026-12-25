@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { ShinyButton } from '../ui/ShinyButton';
 import './Hero.css';
 import hero2Bg from '../../assets/hero2.png';
-import heroVideo from '../../assets/hero.mp4';
 import person1 from '../../assets/people/1.webp';
 import person2 from '../../assets/people/2.webp';
 import person4 from '../../assets/people/4.webp';
@@ -104,15 +103,12 @@ export const Hero: React.FC = () => {
     <section className="hero" ref={heroRef} aria-label="Sentr AI hero">
       {/* Background elements */}
       <div className="hero__bg" aria-hidden="true">
-        <video
+        <img
+          src={hero2Bg}
+          alt=""
           className="hero__bg-img"
-          src={heroVideo}
-          poster={hero2Bg}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="hero__glow hero__glow--1" />
         <div className="hero__glow hero__glow--2" />
@@ -148,9 +144,9 @@ export const Hero: React.FC = () => {
           </div>
 
           <div className="hero__cta-row">
-            <Link to="/solutions" className="hero__btn-primary">
+            <ShinyButton to="/solutions" className="hero__btn-primary">
               Explore Our Solutions
-            </Link>
+            </ShinyButton>
 
             {/* Social Proof Avatar Trust Badge moved to right of buttons */}
             <div className="hero__trust-badge">
