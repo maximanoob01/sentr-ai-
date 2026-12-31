@@ -71,7 +71,7 @@ const QUICK_PICKS: Record<SeoTargetType, string[]> = {
     '/company/contact',
     '/blog',
   ],
-  product: ['aindri', 'manufapp'],
+  product: ['aindri'],
   solution: [
     'ai',
     'iot',

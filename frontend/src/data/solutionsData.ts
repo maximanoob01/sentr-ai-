@@ -92,7 +92,7 @@ const HARDWARE_SOLUTION: SolutionDetailEntry = {
     {
       title: 'Vision Cameras & Industrial Scanners',
       summary:
-        'Optical capture hardware vetted for Aindri video intelligence, Manufapp quality gates, and automated warehouse traceability.',
+        'Optical capture hardware vetted for Aindri video intelligence, automated quality checks, and warehouse traceability.',
       items: [
         'Commercial and industrial IP CCTV cameras',
         '1D/2D industrial barcode and DPM scanners',
@@ -357,17 +357,17 @@ const SOLUTIONS_MAP: Record<string, SolutionDetailEntry> = {
     title: 'Operational Data Analytics &',
     headlineHighlight: 'Predictive Intelligence',
     subtitle:
-      'Unify CCTV vision events, PLC/SCADA sensor telemetry, MES production logs, and enterprise data into real-time dashboards that drive faster decisions.',
+      'Unify CCTV vision events, PLC/SCADA sensor telemetry, and enterprise data into real-time dashboards that drive faster decisions.',
     heroImage: card1Img,
     heroAlt: 'Operational data analytics and predictive intelligence models',
     overviewTitle: 'Turn Fragmented Plant & Enterprise Telemetry Into Actionable Decisions',
     overviewParagraphs: [
       'Most operations already generate high volumes of data—across CCTV feeds, PLCs, barcode scanners, ERP tables, and cloud logs—yet supervisors still piece together shift reports manually. Sentr AI bridges operational technology (OT) and enterprise data systems so leaders see bottlenecks as they happen.',
-      'By combining Aindri computer vision events, Industrial IoT telemetry, and Manufapp MES integration, organizations move from reactive post-shift reporting to real-time anomaly detection and predictive maintenance.',
+      'By combining Aindri computer vision events with Industrial IoT telemetry, organizations move from reactive post-shift reporting to real-time anomaly detection and predictive maintenance.',
     ],
     keyHighlights: [
       'Real-time OEE, downtime, and production line visibility',
-      'Computer vision event correlation with MES & ERP records',
+      'Computer vision event correlation with ERP & operational records',
       'Predictive maintenance signals and defect trend analysis',
       'Role-based executive, plant manager, and line-supervisor views',
     ],
@@ -390,7 +390,7 @@ const SOLUTIONS_MAP: Record<string, SolutionDetailEntry> = {
         summary:
           'Connect operational metrics to inventory, dispatch, and cloud warehouses for accurate planning and forecasting.',
         items: [
-          'MES, IMS, and ERP bidirectional data pipelines',
+          'IMS and ERP bidirectional data pipelines',
           'Inventory velocity and dispatch accuracy dashboards',
           'Predictive maintenance and equipment wear indicators',
           'Cloud-native data warehousing on Azure, AWS, or GCP',
@@ -403,7 +403,7 @@ const SOLUTIONS_MAP: Record<string, SolutionDetailEntry> = {
       {
         step: '01',
         title: 'Signal & Schema Discovery',
-        detail: 'Identify key KPIs, PLC/OPC tags, camera zones, and ERP/MES data sources.',
+        detail: 'Identify key KPIs, PLC/OPC tags, camera zones, and ERP data sources.',
       },
       {
         step: '02',
@@ -428,9 +428,9 @@ const SOLUTIONS_MAP: Record<string, SolutionDetailEntry> = {
         description: 'Custom computer vision, ML models, and workflow automation.',
       },
       {
-        label: 'Manufacturing & Manufapp MES',
-        to: '/industries/manufacturing',
-        description: 'See how real-time machine and shop-floor data powers manufacturing.',
+        label: 'Industrial Operations',
+        to: '/industries/industrial-operations',
+        description: 'See how real-time machine and camera data powers connected operations.',
       },
       {
         label: 'IoT & Industrial Tech',

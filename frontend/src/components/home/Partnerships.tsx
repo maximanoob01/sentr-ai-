@@ -36,7 +36,6 @@ export const Partnerships: React.FC = () => {
       <div className="partnerships__dots partnerships__dots--bl" aria-hidden="true"></div>
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="partnerships__header text-center">
-          <span className="section-label text-blue">OUR PARTNERS</span>
           <h2 className="partnerships__heading">We work with the best partners</h2>
         </div>
         

@@ -31,7 +31,7 @@ export interface IndustryDetailEntry {
   ctaDescription: string;
 }
 
-// PROVISIONAL_CONTENT: Vertical operational profiles synthesize verified Sentr AI capabilities (Aindri, IoT, Manufapp, Cybersecurity, Cloud) without customer-specific KPI claims; replace with approved client benchmarks when available.
+// PROVISIONAL_CONTENT: Vertical operational profiles synthesize verified Sentr AI capabilities (Aindri, IoT, Cybersecurity, Cloud) without customer-specific KPI claims; replace with approved client benchmarks when available.
 const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
   'industrial-operations': {
     slug: 'industrial-operations',
@@ -39,13 +39,13 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     title: 'Industrial Operations &',
     headlineHighlight: 'OT/IT Intelligence',
     subtitle:
-      'Unify CCTV computer vision, PLC & OPC-UA telemetry, industrial cybersecurity, and Manufapp MES execution across multi-site plants and continuous operations.',
+      'Unify CCTV computer vision, PLC & OPC-UA telemetry, industrial cybersecurity, and cloud monitoring across multi-site plants and continuous operations.',
     heroImage: aindriHeroImg,
     heroAlt: 'Connected industrial plant operations monitored by Aindri and IoT sensors',
     overviewHeading: 'One Operational Picture Across Every Line, Bay, and Shift',
     overviewParagraphs: [
       'Industrial facilities generate continuous signals from cameras, PLCs, energy meters, and shop-floor operators—yet visibility often breaks down between isolated OT networks and enterprise IT systems. Sentr AI bridges that gap without ripping out your existing cameras or machinery.',
-      'By pairing Aindri intelligent video monitoring with IoT track-and-trace, Manufapp MES workflows, and Zero Trust OT/IT network security, plant leaders gain live situational awareness and faster exception response.',
+      'By pairing Aindri intelligent video monitoring with IoT track-and-trace and Zero Trust OT/IT network security, plant leaders gain live situational awareness and faster exception response.',
     ],
     challenges: [
       {
@@ -74,15 +74,15 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
         linkLabel: 'Explore Aindri IMS',
       },
       {
-        module: 'Industrial IoT & Manufapp MES',
+        module: 'Industrial IoT & Sensor Telemetry',
         role: 'Machine & Line Synchronization',
         capabilities: [
           'OPC-UA, PLC, and SCADA sensor telemetry capture',
           'Live production output, downtime reason tracking, and quality gates',
           'Edge buffering for uninterrupted capture during network drops',
         ],
-        linkTo: '/industries/manufacturing',
-        linkLabel: 'Explore Manufacturing & MES',
+        linkTo: '/solutions/iot',
+        linkLabel: 'Explore Industrial IoT',
       },
       {
         module: 'OT/IT Cybersecurity & Cloud',
@@ -184,7 +184,7 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     overviewHeading: 'Built for High-Speed Assembly Lines & Strict Traceability',
     overviewParagraphs: [
       'Automotive and precision component manufacturers operate under tight takt times and stringent OEM quality audits. A single missed inspection step or untracked sub-assembly can trigger expensive containment campaigns.',
-      'Sentr AI brings together automated optical quality checks, Manufapp MES production & tool tracking, and Aindri shop-floor safety monitoring to keep lines moving smoothly.',
+      'Sentr AI brings together automated optical quality checks, IoT telemetry, and Aindri shop-floor safety monitoring to keep lines moving smoothly.',
     ],
     challenges: [
       {
@@ -202,15 +202,15 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     ],
     solutionStack: [
       {
-        module: 'Manufapp MES & Tool Lifecycle',
+        module: 'Industrial IoT & Telemetry',
         role: 'Production & Quality Control',
         capabilities: [
           'Real-time machine utilization, OEE, and downtime capture',
           'Digital incoming, in-process, and final quality inspection checklists',
           'Tool wear tracking and preventive maintenance scheduling',
         ],
-        linkTo: '/industries/manufacturing',
-        linkLabel: 'Explore Manufapp MES',
+        linkTo: '/solutions/iot',
+        linkLabel: 'Explore Industrial IoT',
       },
       {
         module: 'Machine Vision & Aindri Safety',
@@ -234,7 +234,7 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     featureImageAlt: 'Automotive shop-floor automation and inspection line',
     ctaTitle: 'Accelerate Smart Automotive Operations',
     ctaDescription:
-      'Connect with our industrial engineering team to evaluate Aindri vision and Manufapp MES on your assembly lines.',
+      'Connect with our industrial engineering team to evaluate Aindri vision and IoT automation on your assembly lines.',
   },
   pharmaceuticals: {
     slug: 'pharmaceuticals',
@@ -340,33 +340,34 @@ const INDUSTRIES_MAP: Record<string, IndustryDetailEntry> = {
     ],
     solutionStack: [
       {
-        module: 'Zero Trust IAM & Workspace Security',
-        role: 'Identity & Data Protection',
+        module: 'Identity & Workspace Security',
+        role: 'Stop Account & Data Leaks',
         capabilities: [
-          'Multi-Factor Authentication (MFA), Single Sign-On (SSO), and Privileged Access Management (PAM)',
-          'Just-in-Time privileged elevation and service account hardening',
-          'Data Loss Prevention (DLP) and anti-phishing across Microsoft 365 & Google Workspace',
+          'Problem: Stolen passwords and unsafe sharing put customer and company data at risk.',
+          'We add extra login checks (MFA), single sign-on, and tighter admin controls.',
+          'Solution: Keep emails, files, and accounts safe across Microsoft 365 and Google Workspace.',
         ],
         linkTo: '/solutions/cybersecurity',
         linkLabel: 'Explore Cybersecurity',
       },
       {
-        module: 'VAPT, Red Teaming & 24/7 SOC',
-        role: 'Continuous Threat Defense',
+        module: 'Security Testing & 24/7 Monitoring',
+        role: 'Catch Threats Early',
         capabilities: [
-          'Vulnerability Assessment & Penetration Testing (VAPT) across apps and networks',
-          'Adversarial Red Teaming exercises to validate detection readiness',
-          '24/7 Security Operations Center (SOC) monitoring and incident containment',
+          'Problem: Hidden security gaps and silent attacks often go unnoticed until damage is done.',
+          'We test your apps and networks regularly to find weak spots before attackers do.',
+          'Solution: Round-the-clock monitoring spots threats early and stops them fast.',
         ],
         linkTo: '/resources/edr-xdr-security-guide',
         linkLabel: 'Read EDR & XDR Guide',
       },
       {
-        module: 'Resilient Cloud Infrastructure',
-        role: 'Compliant Hosting & DR',
+        module: 'Reliable Cloud Hosting & Backup',
+        role: 'Stay Online & Compliant',
         capabilities: [
-          'Multi-region Azure, AWS, and GCP architecture in Indian data centers',
-          'Automated backup, disaster recovery planning, and compliance posture monitoring',
+          'Problem: Outages or lost data can halt business operations and trigger audit issues.',
+          'We run your systems across secure Azure, AWS, and GCP data centers in India.',
+          'Solution: Automatic backups and fast recovery keep your business running smoothly.',
         ],
         linkTo: '/cloud-solutions',
         linkLabel: 'Explore Cloud Solutions',

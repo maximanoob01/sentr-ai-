@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import './AindriPage.css';
-import { AindriNodeGraph } from '../components/AindriNodeGraph';
 import { AindriDemoModal } from '../components/AindriDemoModal';
 
 /* ---- FAQ ---- */
@@ -61,6 +60,7 @@ const FAQAccordion: React.FC = () => {
 };
 
 import heroImg from '../assets/aindri/hero.webp';
+import aindriHeroVideo from '../assets/aindri-hero.mp4';
 import aindriiImg from '../assets/aindri/aindri.webp';
 import girlImg from '../assets/aindri/girl.webp';
 import { getPublicMediaUrl } from '../utils/media';
@@ -74,7 +74,6 @@ import abImg from '../assets/aindri/ab.webp';
 import acImg from '../assets/aindri/ac.webp';
 import adImg from '../assets/aindri/ad.webp';
 import aeImg from '../assets/aindri/ae.webp';
-import warehouseImg from '../assets/aindri/warehouse.webp';
 import cctvHardwareImg from '../assets/cctv.webp';
 import iotFactoryImg from '../assets/solution/iot.webp';
 
@@ -245,19 +244,23 @@ export const AindriPage: React.FC = () => {
 
       {/* ======== 1. PRODUCT HERO ======== */}
       <section className="indri-hero" ref={heroRef} aria-labelledby="indri-hero-heading">
-        <div className="indri-hero__bg" aria-hidden="true" />
+        <div className="indri-hero__bg" aria-hidden="true">
+          <video
+            className="indri-hero__bg-video"
+            src={aindriHeroVideo}
+            poster={heroImg}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          />
+          <div className="indri-hero__bg-overlay" aria-hidden="true" />
+        </div>
         <div className="container indri-hero__inner">
-          {/* Left: Content */}
           <div className="indri-hero__content">
-            <h1 id="indri-hero-heading" className="indri-hero__heading-main fade-in-up" style={{ transitionDelay: '0.1s' }}>
-              Turn your cameras into<br />real-time intelligence
-            </h1>
-            
-            <p className="indri-hero__sub-text fade-in-up" style={{ transitionDelay: '0.2s' }}>
-              Aindri transforms existing security cameras into an intelligent monitoring layer that detects anomalies, understands activity, and helps teams respond in real time.
-            </p>
-            
-            <div className="indri-hero__cta-group fade-in-up" style={{ transitionDelay: '0.25s' }}>
+            <div className="indri-hero__cta-group fade-in-up" style={{ transitionDelay: '0.1s' }}>
               <button type="button" onClick={() => setIsDemoModalOpen(true)} className="indri-btn-white">
                 Request a Demo
               </button>
@@ -272,16 +275,85 @@ export const AindriPage: React.FC = () => {
                 See How It Works
               </button>
             </div>
-          </div>
 
-          {/* Right: Reduced Hero Image with White Background */}
-          <div className="indri-hero__visual fade-in-up" style={{ transitionDelay: '0.2s' }}>
-            <div className="indri-hero__image-card">
-              <img
-                src={heroImg}
-                alt="Aindri AI Smart Camera & Video Intelligence"
-                className="indri-hero__image"
-              />
+            <h1 id="indri-hero-heading" className="indri-hero__heading-main fade-in-up" style={{ transitionDelay: '0.2s' }}>
+              Turn your cameras into real-time intelligence
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      {/* ======== 2.5 FROM SURVEILLANCE TO INTELLIGENCE ======== */}
+      <section id="product" className="surveillance-intel">
+        <div className="container">
+          <div className="surveillance-intel__header fade-in-up">
+            <h2 className="surveillance-intel__heading">From Surveillance to Intelligence.</h2>
+            <p className="surveillance-intel__sub">
+              Aindri is Sentr AI's computer-vision platform designed to turn a facility's existing camera network into a real-time operational intelligence layer.
+              <br/><br/>
+              <strong>It uses AI and machine learning models to understand:</strong>
+            </p>
+          </div>
+          
+          <div className="surveillance-intel__bento">
+            {/* 1. People - Tall */}
+            <div className="bento-card bento-card--people fade-in-up" style={{ transitionDelay: '0.1s' }}>
+              <div className="bento-card__bg" style={{ backgroundImage: `url(${img1})` }}></div>
+              <div className="bento-card__content">
+                <span className="bento-card__tag">Monitoring</span>
+                <h3 className="bento-card__title">People</h3>
+              </div>
+              <div className="bento-card__footer">
+                <span className="bento-card__action">Explore</span>
+              </div>
+            </div>
+            
+            {/* 2. Products - Wide */}
+            <div className="bento-card bento-card--products fade-in-up" style={{ transitionDelay: '0.2s' }}>
+              <div className="bento-card__bg" style={{ backgroundImage: `url(${img2})` }}></div>
+              <div className="bento-card__content">
+                <span className="bento-card__tag">Tracking</span>
+                <h3 className="bento-card__title">Products and<br/>objects</h3>
+              </div>
+              <div className="bento-card__footer">
+                <span className="bento-card__action">Explore</span>
+              </div>
+            </div>
+            
+            {/* 3. Movement - Normal */}
+            <div className="bento-card bento-card--movement fade-in-up" style={{ transitionDelay: '0.3s' }}>
+              <div className="bento-card__bg" style={{ backgroundImage: `url(${img3})` }}></div>
+              <div className="bento-card__content">
+                <span className="bento-card__tag">Flow</span>
+                <h3 className="bento-card__title">Movement</h3>
+              </div>
+              <div className="bento-card__footer">
+                <span className="bento-card__action">Explore</span>
+              </div>
+            </div>
+            
+            {/* 4. Activities - Normal */}
+            <div className="bento-card bento-card--activities fade-in-up" style={{ transitionDelay: '0.4s' }}>
+              <div className="bento-card__bg" style={{ backgroundImage: `url(${img4})` }}></div>
+              <div className="bento-card__content">
+                <span className="bento-card__tag">Operations</span>
+                <h3 className="bento-card__title">Activities</h3>
+              </div>
+              <div className="bento-card__footer">
+                <span className="bento-card__action">Explore</span>
+              </div>
+            </div>
+            
+            {/* 5. Anomalies - Wide */}
+            <div className="bento-card bento-card--anomalies fade-in-up" style={{ transitionDelay: '0.5s' }}>
+              <div className="bento-card__bg" style={{ backgroundImage: `url(${img5})` }}></div>
+              <div className="bento-card__content">
+                <span className="bento-card__tag">Alerts</span>
+                <h3 className="bento-card__title">Operational<br/>anomalies</h3>
+              </div>
+              <div className="bento-card__footer">
+                <span className="bento-card__action">Explore</span>
+              </div>
             </div>
           </div>
         </div>
@@ -354,82 +426,6 @@ export const AindriPage: React.FC = () => {
                     Normal CCTV shows you what went wrong after the damage is done. Aindri turns your existing cameras into an AI monitor that spots problems as they happen and alerts your team right away.
                   </p>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ======== 2.5 FROM SURVEILLANCE TO INTELLIGENCE ======== */}
-      <section id="product" className="surveillance-intel section-y">
-        <div className="container">
-          <div className="surveillance-intel__header fade-in-up">
-            <h2 className="surveillance-intel__heading">From Surveillance to Intelligence.</h2>
-            <p className="surveillance-intel__sub">
-              Aindri is Sentr AI's computer-vision platform designed to turn a facility's existing camera network into a real-time operational intelligence layer.
-              <br/><br/>
-              <strong>It uses AI and machine learning models to understand:</strong>
-            </p>
-          </div>
-          
-          <div className="surveillance-intel__bento">
-            {/* 1. People - Tall */}
-            <div className="bento-card bento-card--people fade-in-up" style={{ transitionDelay: '0.1s' }}>
-              <div className="bento-card__bg" style={{ backgroundImage: `url(${img1})` }}></div>
-              <div className="bento-card__content">
-                <span className="bento-card__tag">Monitoring</span>
-                <h3 className="bento-card__title">People</h3>
-              </div>
-              <div className="bento-card__footer">
-                <span className="bento-card__action">Explore</span>
-              </div>
-            </div>
-            
-            {/* 2. Products - Wide */}
-            <div className="bento-card bento-card--products fade-in-up" style={{ transitionDelay: '0.2s' }}>
-              <div className="bento-card__bg" style={{ backgroundImage: `url(${img2})` }}></div>
-              <div className="bento-card__content">
-                <span className="bento-card__tag">Tracking</span>
-                <h3 className="bento-card__title">Products and<br/>objects</h3>
-              </div>
-              <div className="bento-card__footer">
-                <span className="bento-card__action">Explore</span>
-              </div>
-            </div>
-            
-            {/* 3. Movement - Normal */}
-            <div className="bento-card bento-card--movement fade-in-up" style={{ transitionDelay: '0.3s' }}>
-              <div className="bento-card__bg" style={{ backgroundImage: `url(${img3})` }}></div>
-              <div className="bento-card__content">
-                <span className="bento-card__tag">Flow</span>
-                <h3 className="bento-card__title">Movement</h3>
-              </div>
-              <div className="bento-card__footer">
-                <span className="bento-card__action">Explore</span>
-              </div>
-            </div>
-            
-            {/* 4. Activities - Normal */}
-            <div className="bento-card bento-card--activities fade-in-up" style={{ transitionDelay: '0.4s' }}>
-              <div className="bento-card__bg" style={{ backgroundImage: `url(${img4})` }}></div>
-              <div className="bento-card__content">
-                <span className="bento-card__tag">Operations</span>
-                <h3 className="bento-card__title">Activities</h3>
-              </div>
-              <div className="bento-card__footer">
-                <span className="bento-card__action">Explore</span>
-              </div>
-            </div>
-            
-            {/* 5. Anomalies - Wide */}
-            <div className="bento-card bento-card--anomalies fade-in-up" style={{ transitionDelay: '0.5s' }}>
-              <div className="bento-card__bg" style={{ backgroundImage: `url(${img5})` }}></div>
-              <div className="bento-card__content">
-                <span className="bento-card__tag">Alerts</span>
-                <h3 className="bento-card__title">Operational<br/>anomalies</h3>
-              </div>
-              <div className="bento-card__footer">
-                <span className="bento-card__action">Explore</span>
               </div>
             </div>
           </div>
@@ -631,9 +627,6 @@ export const AindriPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ======== 2. AINDRI AT THE CENTER OF YOUR OPERATIONS ======== */}
-      <AindriNodeGraph />
-
       {/* ======== 4. WHO IS AINDRI FOR ======== */}
       <section id="usecases" className="who-aindri-for">
         <div className="container">
@@ -687,44 +680,6 @@ export const AindriPage: React.FC = () => {
       </section>
 
 
-
-      {/* ======== 6. BUSINESS BENEFITS ======== */}
-      <section className="indri-benefits section-y" style={{ backgroundImage: `url(${warehouseImg})` }}>
-        <div className="indri-benefits__overlay"></div>
-        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-          <div className="indri-benefits__header fade-in-up">
-            <h2 className="indri-benefits__heading">
-              What Aindri Changes<br />for Your Operations
-            </h2>
-            <p className="indri-benefits__sub">
-              Aindri is built to create measurable improvements in how industrial
-              teams manage, monitor and respond to operational data.
-            </p>
-          </div>
-
-          <div className="indri-benefits__grid-glass fade-in-up" style={{ transitionDelay: '0.1s' }}>
-            {[
-              'Better real-time operational visibility across all connected systems',
-              'Faster identification and escalation of production issues',
-              'Reduced reliance on manual monitoring and manual data collection',
-              'More connected production, quality and energy data',
-              'Improved accuracy of operational reporting and records',
-              'Better decision-making based on live, structured data',
-              'Earlier detection of equipment inefficiencies',
-              'Greater oversight of production quality processes',
-            ].map((b, i) => (
-              <div key={i} className="indri-benefits__glass-item">
-                <div className="indri-benefits__glass-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <span>{b}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ======== 6.5 MAKE CAMERAS WORK SMARTER - WAVE PROCESS ======== */}
       <section className="smarter-cameras section-y">

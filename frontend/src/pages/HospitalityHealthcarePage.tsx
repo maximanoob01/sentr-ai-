@@ -1,16 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './HospitalityHealthcarePage.css';
-import wewImg from '../assets/solution/wew.webp';
+import hospitalityHeroVideo from '../assets/solution/hospitality-hero.mp4';
 import securityCameraGif from '../assets/Security Camera Scanning Crowd.gif';
-import officeImg from '../assets/aindri/office.webp';
-import asaImg from '../assets/manfuapp/asa.webp';
-import girlImg from '../assets/aindri/girl.webp';
-import rerImg from '../assets/solution/rer.webp';
-import guestImg from '../assets/manfuapp/guest.webp';
+import hhSafetyImg from '../assets/hospitality/safety-indian.webp';
+import hhGuestImg from '../assets/hospitality/guest-indian.webp';
+import hhOperationsImg from '../assets/hospitality/operations-indian.webp';
+import hhInfrastructureImg from '../assets/hospitality/infrastructure-indian.webp';
 import buildingImg from '../assets/solution/building.webp';
 import oceanImg from '../assets/ocean.webp';
-import warehouseBg from '../assets/aindri/warehouse.webp';
 import mountainBg from '../assets/mountain.webp';
 import ereImg from '../assets/people/ere.png';
 import ere1Img from '../assets/people/ere1.png';
@@ -32,81 +30,72 @@ const HOSPITALITY_PILLARS: HospitalityPillar[] = [
     id: 'safety',
     tag: 'Safety & Security',
     title: 'Enhanced Safety & Security',
-    shortDesc: 'Real-time threat, hazard, and crowd monitoring.',
-    fullTitle: 'Enhanced Safety and Security for Guests and Staff',
+    shortDesc: 'Spot risks and hazards right away.',
+    fullTitle: 'Keep Guests and Staff Safe',
     description:
-      'Create a safer environment with AI-powered monitoring that identifies potential security threats and alerts your team in real time.',
+      'Get instant alerts when something unusual happens so your team can act fast.',
     bullets: [
-      'Detect unauthorized access and suspicious activities.',
-      'Identify smoke, fire, and potential safety hazards.',
-      'Detect weapons and abandoned objects.',
-      'Identify aggressive behavior and unusual activity.',
-      'Monitor overcrowding in lobbies, swimming pools, and event spaces.',
-      'Receive real-time alerts to support faster incident response.',
+      'Spot unauthorized entry and unusual activity.',
+      'Detect smoke, fire, and safety hazards.',
+      'Flag weapons or unattended bags.',
+      'Alert staff when areas get too crowded.',
     ],
-    image: asaImg,
+    image: hhSafetyImg,
   },
   {
     id: 'guest-experience',
     tag: 'Guest Experience',
     title: 'Personalized Guest Experiences',
-    shortDesc: 'VIP recognition, LPR parking, and queue visibility.',
-    fullTitle: 'Deliver Personalized Guest Experiences with AI',
+    shortDesc: 'Faster check-ins and smoother arrivals.',
+    fullTitle: 'Give Guests a Better Experience',
     description:
-      'Improve guest satisfaction while making better use of your available workforce.',
+      'Reduce wait times and help staff greet every guest smoothly.',
     bullets: [
-      'Recognize VIP arrivals and notify relevant staff.',
-      'Automate parking access through License Plate Recognition.',
-      'Monitor queues and waiting times at reception areas.',
-      'Analyze visitor demographics and movement patterns.',
-      'Support personalized digital signage and guest communication.',
-      'Gain insights into guest engagement and experience trends.',
+      'Alert staff when VIP guests arrive.',
+      'Automate parking with number plate reading.',
+      'Track lobby wait times and queues.',
+      'Spot peak hours to plan service better.',
     ],
-    image: guestImg,
+    image: hhGuestImg,
   },
   {
     id: 'operations',
     tag: 'Operations',
     title: 'Optimize Staff & Efficiency',
-    shortDesc: 'Occupancy, traffic flow, and smart workforce planning.',
-    fullTitle: 'Optimize Staff, Reduce Costs, and Improve Efficiency',
+    shortDesc: 'Manage crowds and staff with ease.',
+    fullTitle: 'Run Daily Operations Smoothly',
     description:
-      'Turn video data into actionable insights that help your hospitality business make smarter operational decisions.',
+      'Use live camera insights to place staff where they are needed most.',
     bullets: [
-      'Monitor real-time occupancy across different property areas.',
-      'Analyze visitor traffic and movement patterns.',
-      'Optimize parking space utilization.',
-      'Identify high-traffic areas and operational bottlenecks.',
-      'Improve custodial scheduling based on area usage.',
-      'Monitor service queues and staff response requirements.',
-      'Generate insights to support better workforce planning.',
+      'See live crowd levels across your property.',
+      'Spot busy zones and slow bottlenecks.',
+      'Plan cleaning and housekeeping by usage.',
+      'Use staff hours more efficiently.',
     ],
-    image: girlImg,
+    image: hhOperationsImg,
   },
   {
     id: 'infrastructure',
     tag: 'Infrastructure',
     title: 'Existing Camera Value',
-    shortDesc: 'Works with compatible IP cameras and VMS setups.',
-    fullTitle: 'Maximize the Value of Your Existing Camera Infrastructure',
+    shortDesc: 'Works with the cameras you already own.',
+    fullTitle: 'Use Your Current Cameras',
     description:
-      'Upgrade your security capabilities without replacing your entire surveillance infrastructure. Sentr AI integrates intelligent video analytics with compatible existing IP cameras and video management systems (VMS), helping hospitality providers unlock greater value from their current investments.',
+      'Add smart AI monitoring without buying new cameras or rewiring your building.',
     bullets: [
-      'Integrate with compatible existing IP cameras.',
-      'Centralize monitoring across multiple locations.',
-      'Scale analytics as your property grows.',
-      'Reduce dependence on continuous manual monitoring.',
-      'Access real-time alerts and historical video insights.',
-      'Simplify security and operational management.',
+      'Connects to existing IP cameras.',
+      'Monitor all sites from one dashboard.',
+      'Less manual screen-watching for staff.',
+      'Get instant alerts and saved event clips.',
     ],
-    image: rerImg,
+    image: hhInfrastructureImg,
   },
 ];
 
 const PLATFORM_FEATURES = [
   {
-    title: 'Smarter Detection with Fewer False Alerts',
-    desc: 'Improve monitoring accuracy through AI-powered contextual analysis that helps distinguish genuine security events from ordinary environmental activity.',
+    title: 'Fewer False Alerts',
+    desc: 'Spot real issues and filter out everyday noise.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -115,8 +104,8 @@ const PLATFORM_FEATURES = [
     ),
   },
   {
-    title: 'Flexible and Scalable Deployment',
-    desc: 'Deploy AI video analytics across properties of different sizes, from individual hotels to large hospitality groups with multiple locations.',
+    title: 'Easy to Scale',
+    desc: 'Run on one hotel or across multiple locations.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -126,8 +115,8 @@ const PLATFORM_FEATURES = [
     ),
   },
   {
-    title: 'Advanced Forensic Video Search',
-    desc: 'Find relevant events, people, vehicles, and objects across recorded footage using intelligent search capabilities, helping security teams investigate incidents more efficiently.',
+    title: 'Smart Video Search',
+    desc: 'Find people, vehicles, or objects in seconds.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8" />
@@ -136,8 +125,8 @@ const PLATFORM_FEATURES = [
     ),
   },
   {
-    title: 'Powerful AI Processing',
-    desc: 'Analyze video feeds with advanced AI capabilities to identify important events, detect patterns, and generate meaningful operational insights.',
+    title: 'Live AI Insights',
+    desc: 'Turn camera feeds into instant alerts and trends.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -150,8 +139,8 @@ const PLATFORM_FEATURES = [
     ),
   },
   {
-    title: 'Faster Search and Investigation',
-    desc: 'Reduce the time spent manually reviewing hours of surveillance footage. Search historical video to locate relevant events and support faster investigations.',
+    title: 'Faster Reviews',
+    desc: 'Skip hours of manual CCTV scrubbing.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -160,8 +149,8 @@ const PLATFORM_FEATURES = [
     ),
   },
   {
-    title: 'Intelligent and Accurate Analytics',
-    desc: 'Leverage AI-powered detection and classification to improve visibility across security, safety, and operational activities.',
+    title: 'Accurate Tracking',
+    desc: 'Clear visibility across safety and daily work.',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 3v18h18" />
@@ -360,37 +349,64 @@ export const HospitalityHealthcarePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right 3-Image Monitoring & Hospitality Grid */}
+            {/* Right Hero Video */}
             <div className="hh-hero__visual">
-              <div className="hh-hero__grid-3">
-                <div className="hh-hero__grid-card hh-hero__grid-card--tall">
-                  <img
-                    src={wewImg}
-                    alt="AI Video Monitoring and Guest Detection"
-                    className="hh-hero__grid-img"
-                  />
-                </div>
-                <div className="hh-hero__grid-card">
-                  <img
-                    src={guestImg}
-                    alt="Hospitality Guest Experience Intelligence"
-                    className="hh-hero__grid-img"
-                  />
-                </div>
-                <div className="hh-hero__grid-card">
-                  <img
-                    src={officeImg}
-                    alt="Real-Time Hospitality Operations Monitoring"
-                    className="hh-hero__grid-img"
-                  />
-                </div>
+              <div className="hh-hero__video-card">
+                <video
+                  src={hospitalityHeroVideo}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="hh-hero__video"
+                  aria-label="Hospitality AI Video Monitoring"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── 2. SMARTER HOSPITALITY 4-CARD PHOTO SHOWCASE ── */}
+      {/* ── 2. HOSPITALITY VISION OVERVIEW SECTION ── */}
+      <section ref={overviewRef} className="hh-overview" aria-label="Hospitality Vision Overview">
+        <div className="hh-container">
+          <div className="hh-overview__grid">
+            <div className="hh-overview__media">
+              <img
+                src={securityCameraGif}
+                alt="Security Camera Scanning Crowd"
+                className="hh-overview__img"
+                loading="lazy"
+              />
+            </div>
+            <div className={`hh-overview__copy ${overviewInView ? 'hh-overview__copy--wave' : ''}`}>
+              <div>
+                <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
+                  END-TO-END PROPERTY INTELLIGENCE
+                </span>
+                <h2 className="hh-overview__title">
+                  From Guest Arrival to Departure, Always Aware.
+                </h2>
+              </div>
+              <p>
+                The Sentr AI Vision Platform uses advanced AI-powered video analytics to help hotels, resorts, restaurants, and hospitality venues strengthen security, streamline daily operations, and deliver better guest experiences.
+              </p>
+              <p>
+                From the moment guests arrive until they leave, Sentr AI continuously analyzes activity across your property to identify potential risks, monitor visitor movement, and provide actionable insights. Automate parking access with License Plate Recognition (LPR), identify VIP arrivals, monitor occupancy levels, manage queues, and detect unusual activities before they become serious incidents.
+              </p>
+              <div className="hh-overview__pills" style={{ marginTop: '0.35rem' }}>
+                <span className="hh-overview__pill">LPR Parking Access</span>
+                <span className="hh-overview__pill">VIP Arrival Alerts</span>
+                <span className="hh-overview__pill">Queue &amp; Occupancy</span>
+                <span className="hh-overview__pill">Existing IP Cameras</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 3. SMARTER HOSPITALITY 4-CARD PHOTO SHOWCASE ── */}
       <section
         ref={showcaseRef}
         className="hh-showcase hh-showcase--bg"
@@ -422,7 +438,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
                   key={pillar.id}
                   type="button"
                   onClick={() => setActivePillarId(pillar.id)}
-                  className={`hh-photo-card ${pillar.id === 'infrastructure' ? 'hh-photo-card--blue' : ''} ${isActive ? 'hh-photo-card--active' : ''}`}
+                  className={`hh-photo-card ${isActive ? 'hh-photo-card--active' : ''}`}
                 >
                   <img
                     src={pillar.image}
@@ -475,49 +491,10 @@ export const HospitalityHealthcarePage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── 3. HOSPITALITY VISION OVERVIEW SECTION ── */}
-      <section ref={overviewRef} className="hh-overview" aria-label="Hospitality Vision Overview">
-        <div className="hh-container">
-          <div className="hh-overview__grid">
-            <div className="hh-overview__media">
-              <img
-                src={securityCameraGif}
-                alt="Security Camera Scanning Crowd"
-                className="hh-overview__img"
-                loading="lazy"
-              />
-            </div>
-            <div className={`hh-overview__copy ${overviewInView ? 'hh-overview__copy--wave' : ''}`}>
-              <div>
-                <span className="hh-eyebrow" style={{ color: '#2563eb' }}>
-                  END-TO-END PROPERTY INTELLIGENCE
-                </span>
-                <h2 className="hh-overview__title">
-                  From Guest Arrival to Departure, Always Aware.
-                </h2>
-              </div>
-              <p>
-                The Sentr AI Vision Platform uses advanced AI-powered video analytics to help hotels, resorts, restaurants, and hospitality venues strengthen security, streamline daily operations, and deliver better guest experiences.
-              </p>
-              <p>
-                From the moment guests arrive until they leave, Sentr AI continuously analyzes activity across your property to identify potential risks, monitor visitor movement, and provide actionable insights. Automate parking access with License Plate Recognition (LPR), identify VIP arrivals, monitor occupancy levels, manage queues, and detect unusual activities before they become serious incidents.
-              </p>
-              <div className="hh-overview__pills" style={{ marginTop: '0.35rem' }}>
-                <span className="hh-overview__pill">LPR Parking Access</span>
-                <span className="hh-overview__pill">VIP Arrival Alerts</span>
-                <span className="hh-overview__pill">Queue &amp; Occupancy</span>
-                <span className="hh-overview__pill">Existing IP Cameras</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── 3. THE SENTR AI VISION PLATFORM (SPLIT HEADER + 6 CARDS) ── */}
       <section
         className="hh-platform hh-platform--bg"
         aria-label="The Sentr AI Vision Platform"
-        style={{ backgroundImage: `url(${warehouseBg})` }}
       >
         <div className="hh-platform__overlay" aria-hidden="true" />
         <div className="hh-container" style={{ position: 'relative', zIndex: 2 }}>
@@ -530,7 +507,7 @@ export const HospitalityHealthcarePage: React.FC = () => {
               </h2>
             </div>
             <p className="hh-platform__lead">
-              Sentr AI brings advanced AI-powered video analytics together in one intelligent platform, helping businesses move beyond traditional surveillance.
+              One smart video platform to help you move beyond basic CCTV.
             </p>
           </div>
 
@@ -672,10 +649,10 @@ export const HospitalityHealthcarePage: React.FC = () => {
               },
               {
                 tag: 'Industry',
-                title: 'Manufacturing MES',
-                desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
-                cta: 'Explore Manufacturing',
-                href: '/industries/manufacturing',
+                title: 'Industrial Operations',
+                desc: 'Plant-wide visibility, video monitoring, and unified OT/IT security.',
+                cta: 'Explore Operations',
+                href: '/industries/industrial-operations',
                 variant: 'light',
               },
               {

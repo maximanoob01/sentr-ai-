@@ -78,13 +78,13 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     ],
   },
   {
-    keywords: ['mes', 'manufapp', 'factory', 'manufacturing', 'plant', 'plc', 'scada', 'opc', 'oee', 'iot', 'barcode', 'sensor'],
+    keywords: ['plant', 'plc', 'scada', 'opc', 'oee', 'iot', 'barcode', 'sensor'],
     inquiryType: 'indri',
     answer:
-      'We integrate Manufapp MES and Industrial IoT (PLC, OPC-UA, SCADA, and 1D/2D barcode scanning) across 9 core modules—inventory, planning, quality inspection, maintenance, and live ERP sync with edge buffering.',
-    link: { to: '/industries/manufacturing', label: 'Explore Manufacturing & MES' },
+      'We integrate Industrial IoT (PLC, OPC-UA, SCADA, and 1D/2D barcode scanning) with real-time monitoring, quality checks, and live ERP sync with edge buffering.',
+    link: { to: '/solutions/iot', label: 'Explore Industrial IoT' },
     suggestions: [
-      { label: 'Schedule an MES demo', startLead: true, inquiryType: 'indri' },
+      { label: 'Schedule an IoT demo', startLead: true, inquiryType: 'indri' },
       { label: 'What is Aindri IMS?', query: 'What is Aindri IMS?' },
       { label: 'Logistics & Warehousing', query: 'How do you help warehouses and logistics?' },
     ],
@@ -104,7 +104,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['automotive', 'assembly', 'welding', 'stamping', 'oem', 'traceability'],
     inquiryType: 'indri',
     answer:
-      'For Automotive plants, we track micro-stoppages, line bottlenecks, serialized component genealogy, and shop-floor PPE/zone compliance in real time using Aindri and Manufapp MES.',
+      'For Automotive plants, we track micro-stoppages, line bottlenecks, serialized component genealogy, and shop-floor PPE/zone compliance in real time using Aindri and Industrial IoT.',
     link: { to: '/industries/automotive', label: 'Automotive Solutions' },
     suggestions: [
       { label: 'Book a plant walkthrough', startLead: true, inquiryType: 'indri' },
@@ -137,7 +137,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['industry', 'industries', 'sector', 'sectors', 'serve', 'who do you help'],
     inquiryType: 'general',
     answer:
-      'We serve Manufacturing & MES, Industrial Operations, Logistics & Warehousing, Automotive, Hospitality & Healthcare, Pharmaceuticals, and Financial Services.',
+      'We serve Industrial Operations, Logistics & Warehousing, Automotive, Hospitality & Healthcare, Pharmaceuticals, and Financial Services.',
     suggestions: [
       { label: 'Logistics & Warehousing', query: 'How do you help warehouses and logistics?' },
       { label: 'Automotive', query: 'How do you help automotive plants?' },
@@ -182,7 +182,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['about', 'who are you', 'company', 'sentr ai', 'sentrai', 'noida', 'where', 'location', 'office'],
     inquiryType: 'general',
     answer:
-      'Sentr AI Technologies Pvt. Ltd. is based in Noida (F2, Sector 8, Noida, UP 201301). We unify AI vision monitoring (Aindri IMS), Industrial IoT/MES, Cloud, Cybersecurity, and Enterprise IT under one team.',
+      'Sentr AI Technologies Pvt. Ltd. is based in Noida (F2, Sector 8, Noida, UP 201301). We unify AI vision monitoring (Aindri IMS), Industrial IoT, Cloud, Cybersecurity, and Enterprise IT under one team.',
     link: { to: '/company/about', label: 'About Sentr AI' },
     suggestions: [
       { label: 'What is Aindri IMS?', query: 'What is Aindri IMS?' },
@@ -216,7 +216,7 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening'],
     inquiryType: 'general',
     answer:
-      'Hello! Ask me anything about Aindri IMS, Cloud, Cybersecurity, MES, or Enterprise IT—or tap a question below.',
+      'Hello! Ask me anything about Aindri IMS, Cloud, Cybersecurity, IoT, or Enterprise IT—or tap a question below.',
     suggestions: INITIAL_SUGGESTIONS,
   },
 ];
@@ -230,7 +230,6 @@ export function getRouteTeaser(pathname: string): string {
   if (path.startsWith('/solutions/enterprise-it')) return 'Need IT support or Lenovo hardware?';
   if (path.startsWith('/solutions/iot')) return 'Connecting PLCs or scanners?';
   if (path.startsWith('/solutions/ai')) return 'Exploring AI for your operations?';
-  if (path.startsWith('/industries/manufacturing')) return 'Looking at Manufapp MES?';
   if (path.startsWith('/industries/logistics-warehousing')) return 'Want faster dock verification?';
   if (path.startsWith('/industries/automotive')) return 'Tracking bottlenecks or PPE?';
   if (path.startsWith('/industries/pharmaceuticals')) return 'Need label QA or serialization?';
@@ -313,7 +312,7 @@ export function matchKnowledge(userText: string): KnowledgeMatch {
 
   return {
     answer:
-      "I can help with Aindri IMS, Cloud (Azure/AWS/GCP), Cybersecurity, Manufacturing MES, Enterprise IT, and Partnerships. Try a suggested question below—or share your details and our experts will answer directly!",
+      "I can help with Aindri IMS, Cloud (Azure/AWS/GCP), Cybersecurity, Industrial IoT, Enterprise IT, and Partnerships. Try a suggested question below—or share your details and our experts will answer directly!",
     inquiryType: 'general',
     suggestions: [
       { label: 'What is Aindri IMS?', query: 'What is Aindri IMS?' },

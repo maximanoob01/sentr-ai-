@@ -73,7 +73,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/products/roadmap': {
     title: 'Product Roadmap — Aindri & Enterprise AI Vision | Sentr AI',
     description:
-      'See Sentr AI’s product roadmap across Aindri multi-site vision intelligence, edge orchestration, and Manufapp MES integrations.',
+      'See Sentr AI’s product roadmap across Aindri multi-site vision intelligence, edge orchestration, and Industrial IoT integrations.',
   },
   '/solutions': {
     title: 'Enterprise Technology Solutions | Sentr AI',
@@ -118,17 +118,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/solutions/data-analytics': {
     title: 'Operational Data Analytics & Predictive Intelligence | Sentr AI',
     description:
-      'Unify Aindri vision events, PLC/SCADA telemetry, and MES production logs into real-time operational dashboards and forecasting.',
+      'Unify Aindri vision events, PLC/SCADA telemetry, and operational logs into real-time dashboards and forecasting.',
   },
   '/cloud-solutions': {
     title: 'Cloud Solutions (AWS, Azure & Google Cloud) | Sentr AI',
     description:
       'Cloud migration, managed AWS/Azure/GCP architecture, DevOps, backup, and cost optimization by Sentr AI.',
-  },
-  '/industries/manufacturing': {
-    title: 'Manufacturing & Smart Factory Solutions | Sentr AI',
-    description:
-      'AI vision quality inspection, plant safety monitoring, and Manufapp MES integration for modern manufacturing.',
   },
   '/industries/hospitality-healthcare': {
     title: 'Hospitality & Healthcare Solutions | Sentr AI',
@@ -138,7 +133,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/industries/industrial-operations': {
     title: 'Industrial Operations & OT/IT Intelligence | Sentr AI',
     description:
-      'Unify CCTV computer vision, PLC & OPC-UA telemetry, industrial cybersecurity, and MES execution across multi-site plants.',
+      'Unify CCTV computer vision, PLC & OPC-UA telemetry, industrial cybersecurity, and cloud monitoring across multi-site plants.',
   },
   '/industries/logistics-warehousing': {
     title: 'Logistics & Warehousing Intelligence | Sentr AI',
@@ -148,7 +143,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/industries/automotive': {
     title: 'Automotive & Precision Component Plant Solutions | Sentr AI',
     description:
-      'Zero-defect assembly inspection, part traceability, Manufapp MES tool tracking, and shop-floor PPE monitoring for automotive plants.',
+      'Zero-defect assembly inspection, part traceability, IoT telemetry, and shop-floor PPE monitoring for automotive plants.',
   },
   '/industries/pharmaceuticals': {
     title: 'Pharmaceuticals & Serialized Compliance | Sentr AI',
@@ -178,7 +173,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   '/company/partners': {
     title: 'Technology Partners & Alliances | Sentr AI',
     description:
-      'Explore Sentr AI’s alliance ecosystem across Microsoft, AWS, Google Cloud, Oracle, Lenovo, and Manufapp.',
+      'Explore Sentr AI’s alliance ecosystem across Microsoft, AWS, Google Cloud, Oracle, and Lenovo.',
   },
   '/company/careers': {
     title: 'Careers at Sentr AI — Join Our Engineering & AI Team',
@@ -223,7 +218,6 @@ export const PRERENDER_ROUTES: string[] = [
   '/solutions/digital-workplace',
   '/solutions/data-analytics',
   '/cloud-solutions',
-  '/industries/manufacturing',
   '/industries/hospitality-healthcare',
   '/industries/industrial-operations',
   '/industries/logistics-warehousing',

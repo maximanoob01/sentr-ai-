@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShinyButton } from '../ui/ShinyButton';
 import './Navbar.css';
 import logoImg from '../../assets/logo.webp';
 import logoLightImg from '../../assets/logo1.webp';
@@ -36,22 +35,22 @@ const navItems: NavItem[] = [
       {
         title: 'CORE OFFERINGS',
         items: [
-          { label: 'Intelligent Monitoring', href: '/products/aindri', description: 'AI-powered industrial visibility' },
-          { label: 'AI Solutions', href: '/solutions/ai', description: 'Machine learning & computer vision' }
+          { label: 'Intelligent Monitoring', href: '/products/aindri', description: 'Smart camera alerts' },
+          { label: 'AI Solutions', href: '/solutions/ai', description: 'Vision and automation tools' }
         ]
       },
       {
         title: 'INFRASTRUCTURE',
         items: [
-          { label: 'IoT & Industrial Tech', href: '/solutions/iot', description: 'Sensors, OPC & device connectivity' },
-          { label: 'Cloud Infrastructure', href: '/cloud-solutions#services', description: 'Scalable cloud environments' }
+          { label: 'IoT & Industrial Tech', href: '/solutions/iot', description: 'Connect machines and sensors' },
+          { label: 'Cloud Infrastructure', href: '/cloud-solutions#services', description: 'Secure cloud setup' }
         ]
       },
       {
         title: 'SECURITY & IT',
         items: [
-          { label: 'Cybersecurity', href: '/solutions/cybersecurity', description: 'Enterprise threat protection' },
-          { label: 'Enterprise IT Services', href: '/solutions/enterprise-it', description: 'Managed IT & digital workplace' }
+          { label: 'Cybersecurity', href: '/solutions/cybersecurity', description: 'Protect your systems' },
+          { label: 'Enterprise IT Services', href: '/solutions/enterprise-it', description: 'Everyday IT support' }
         ]
       }
     ],
@@ -72,13 +71,13 @@ const navItems: NavItem[] = [
       {
         title: 'PRODUCTS',
         items: [
-          { label: 'Aindri', href: '/products/aindri', description: 'Intelligent Monitoring System' }
+          { label: 'Aindri', href: '/products/aindri', description: 'AI monitoring for cameras' }
         ]
       },
       {
         title: 'INNOVATION',
         items: [
-          { label: 'Roadmap', href: '/products/roadmap', description: 'What we\'re building next' }
+          { label: 'Roadmap', href: '/products/roadmap', description: 'What we are building next' }
         ]
       }
     ],
@@ -98,10 +97,9 @@ const navItems: NavItem[] = [
       {
         title: 'SECTORS',
         items: [
-          { label: 'Manufacturing', href: '/industries/manufacturing', description: 'Factory & production monitoring' },
-          { label: 'Industrial Operations', href: '/industries/industrial-operations', description: 'Plant-wide visibility' },
-          { label: 'Logistics & Warehousing', href: '/industries/logistics-warehousing', description: 'Dispatch accuracy & dock visibility' },
-          { label: 'Automotive', href: '/industries/automotive', description: 'Assembly traceability & line safety' }
+          { label: 'Industrial Operations', href: '/industries/industrial-operations', description: 'See every shift clearly' },
+          { label: 'Logistics & Warehousing', href: '/industries/logistics-warehousing', description: 'Track docks and orders' },
+          { label: 'Automotive', href: '/industries/automotive', description: 'Safety and part tracking' }
         ]
       },
       {
@@ -110,12 +108,12 @@ const navItems: NavItem[] = [
           {
             label: 'Hospitality & Healthcare',
             href: '/industries/hospitality-healthcare',
-            description: 'Guest experience & clinical operations'
+            description: 'Safer spaces for guests'
           },
           {
             label: 'Pharmaceuticals',
             href: '/industries/pharmaceuticals',
-            description: 'Packaging QA & batch serialization'
+            description: 'Check labels and batches'
           }
         ]
       }
@@ -125,7 +123,7 @@ const navItems: NavItem[] = [
       title: 'Built for Heavy Industry',
       description: 'Learn how our solutions adapt to the unique challenges of manufacturing and continuous operations.',
       buttonText: 'View Case Studies',
-      href: '/industries/manufacturing'
+      href: '/industries/industrial-operations'
     }
   },
   {
@@ -136,11 +134,11 @@ const navItems: NavItem[] = [
       {
         title: 'COMPANY',
         items: [
-          { label: 'About Us', description: 'Our mission and values', href: '/company/about' },
-          { label: 'Careers', description: 'Join our team', href: '/company/careers' },
+          { label: 'About Us', description: 'Who we are', href: '/company/about' },
+          { label: 'Careers', description: 'Work with us', href: '/company/careers' },
           {
             label: 'Blog',
-            description: 'Insights, news and updates',
+            description: 'News and updates',
             href: '/blog',
             icon: (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -157,14 +155,14 @@ const navItems: NavItem[] = [
       {
         title: 'CUSTOMERS & PARTNERS',
         items: [
-          { label: 'Partner Network', description: 'Find a partner or become a partner', href: '/company/partners' },
-          { label: 'Customer Ambassadors', description: 'Become a SentrAI ambassador', href: '/company/contact' }
+          { label: 'Partner Network', description: 'Team up with us', href: '/company/partners' },
+          { label: 'Customer Ambassadors', description: 'Share your story', href: '/company/contact' }
         ]
       },
       {
         title: 'CONNECT',
         items: [
-          { label: 'Contact Us', description: 'Get in touch with an expert', href: '/company/contact' }
+          { label: 'Contact Us', description: 'Talk to our team', href: '/company/contact' }
         ]
       }
     ],
@@ -352,7 +350,9 @@ export const Navbar: React.FC = () => {
                                             {child.icon && <span className="navbar__mega-icon" style={{ opacity: 0.7, display: 'flex', alignItems: 'center' }}>{child.icon}</span>}
                                             {child.label}
                                           </span>
-                                          {child.description && <span className="navbar__mega-desc">{child.description}</span>}
+                                          {child.description && (
+                                            <span className="navbar__mega-desc">{child.description}</span>
+                                          )}
                                         </Link>
                                       ))}
                                     </div>
@@ -410,12 +410,9 @@ export const Navbar: React.FC = () => {
 
           {/* CTA */}
           <div className="navbar__actions">
-            <Link to="/company/contact" className="btn btn-secondary btn-sm">
-              Contact
-            </Link>
-            <ShinyButton to="/products/aindri#demo" className="navbar__demo-btn">
+            <Link to="/products/aindri#demo" className="btn btn-primary btn-sm navbar__demo-btn">
               Request Demo
-            </ShinyButton>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -483,7 +480,10 @@ export const Navbar: React.FC = () => {
                             <div style={{ fontSize: '12px', fontWeight: 700, color: '#64748b', marginBottom: '8px' }}>{col.title}</div>
                             {col.items.map((child) => (
                               <Link key={child.label} to={child.href} className="mobile-menu__child-link" style={{ display: 'block' }}>
-                                {child.label}
+                                <span>{child.label}</span>
+                                {child.description && (
+                                  <span className="mobile-menu__child-desc">{child.description}</span>
+                                )}
                               </Link>
                             ))}
                           </div>

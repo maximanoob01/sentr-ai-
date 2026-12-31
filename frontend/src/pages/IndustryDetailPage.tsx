@@ -23,7 +23,6 @@ import exploreTeamImg from '../assets/people/ere1.png';
 import stackBgImg from '../assets/why us/bg.webp';
 
 const OTHER_INDUSTRIES = [
-  { label: 'Manufacturing & MES', to: '/industries/manufacturing' },
   { label: 'Industrial Operations', to: '/industries/industrial-operations' },
   { label: 'Hospitality & Healthcare', to: '/industries/hospitality-healthcare' },
   { label: 'Logistics & Warehousing', to: '/industries/logistics-warehousing' },
@@ -347,10 +346,10 @@ export const IndustryDetailPage: React.FC = () => {
                 },
                 {
                   tag: 'Industry',
-                  title: 'Manufacturing MES',
-                  desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
-                  cta: 'Explore Manufacturing',
-                  href: '/industries/manufacturing',
+                  title: 'Industrial Operations',
+                  desc: 'Plant-wide visibility, video monitoring, and unified OT/IT security.',
+                  cta: 'Explore Operations',
+                  href: '/industries/industrial-operations',
                   variant: 'light',
                 },
                 {

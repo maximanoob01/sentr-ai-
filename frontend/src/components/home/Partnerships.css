@@ -49,23 +49,23 @@
 
 .partnerships__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
-  max-width: 1000px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .partnerships__card {
   background: #ffffff;
-  border-radius: 12px;
-  padding: var(--space-6) var(--space-8);
+  border-radius: 10px;
+  padding: 0.85rem 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
-  height: 100px;
+  height: 76px;
   overflow: hidden;
 }
 

@@ -131,7 +131,7 @@ const iotServices: IoTServiceCard[] = [
     title: 'Factory Integration',
     tagline: 'One place for all your data.',
     detail:
-      'Tracking, inspection and warehouse data are only useful when they are connected. We link everything to your MES, IMS and ERP, so production, quality and stock all show up in one dashboard. Your team stops switching between tools and starts making decisions from one clear picture.',
+      'Tracking, inspection and warehouse data are only useful when they are connected. We link everything to your IMS and ERP, so production, quality and stock all show up in one dashboard. Your team stops switching between tools and starts making decisions from one clear picture.',
     benefits: [
       'A single view of your factory',
       'Less manual reporting',
@@ -249,7 +249,7 @@ export const IoTSolutionsPage: React.FC = () => {
                 Sentr AI helps manufacturers see exactly what is happening on their lines and in their supply chain.
               </h2>
               <p className="iot-about__desc">
-                We combine software, AI-powered vision and factory systems (MES and IMS). Where hardware is needed, we work with trusted equipment partners and handle the full integration for you.
+                We combine software, AI-powered vision and operational systems (IMS and ERP). Where hardware is needed, we work with trusted equipment partners and handle the full integration for you.
               </p>
 
               <div className="iot-about__tags">
@@ -259,7 +259,7 @@ export const IoTSolutionsPage: React.FC = () => {
                 </span>
                 <span className="iot-about__tag">
                   <span className="iot-about__tag-dot" />
-                  Factory Systems (MES & IMS)
+                  Operational Systems (IMS & ERP)
                 </span>
                 <span className="iot-about__tag">
                   <span className="iot-about__tag-dot" />

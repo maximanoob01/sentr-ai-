@@ -38,21 +38,21 @@ const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     linkLabel: 'Explore Aindri IMS',
   },
   {
-    id: 'manufapp-opc-sync',
+    id: 'iot-opc-telemetry',
     phase: 'LIVE',
     phaseLabel: 'Available Now',
     etaBadge: 'Production',
-    stream: 'Industrial IoT & MES',
-    title: 'OPC-UA / PLC Telemetry & Manufapp MES Synchronization',
+    stream: 'Industrial IoT',
+    title: 'OPC-UA / PLC Telemetry & Edge Synchronization',
     summary:
       'Connects shop-floor machines, energy meters, and inline quality gates with offline-resilient edge buffering and automated ERP synchronization.',
     deliverables: [
-      '9 core manufacturing execution modules from inventory to maintenance',
+      'OPC-UA, PLC, and energy-meter connectors for mixed equipment',
       '1D/2D barcode and DPM track-and-trace genealogy',
       'Live shift-floor visibility on plant TVs, tablets, and web dashboards',
     ],
-    linkTo: '/industries/manufacturing',
-    linkLabel: 'Explore Manufacturing & MES',
+    linkTo: '/solutions/iot',
+    linkLabel: 'Explore Industrial IoT',
   },
   {
     id: 'aindri-multi-site-federation',
@@ -99,7 +99,7 @@ const ROADMAP_MILESTONES: RoadmapMilestone[] = [
       'Correlating visual wear cues from Aindri cameras with PLC vibration, temperature, and energy telemetry to forecast line stoppages before breakdowns occur.',
     deliverables: [
       'Combined camera + sensor anomaly scoring per production line',
-      'Automated maintenance ticket generation inside Manufapp MES',
+      'Automated maintenance ticket generation inside ERP workflows',
       'Natural-language operational briefing summaries for plant heads',
     ],
     linkTo: '/solutions/data-analytics',
@@ -130,7 +130,7 @@ export const RoadmapPage: React.FC = () => {
               Where Sentr AI &amp; Aindri Are Heading Next
             </h1>
             <p className="roadmap-hero__subtitle">
-              A transparent look at capabilities shipping today alongside our directional engineering priorities across edge computer vision, Manufapp MES telemetry, OT/IT security, and multi-cloud governance.
+              A transparent look at capabilities shipping today alongside our directional engineering priorities across edge computer vision, Industrial IoT telemetry, OT/IT security, and multi-cloud governance.
             </p>
             <p className="roadmap-hero__notice">
               Note: Future target quarters and upcoming features represent directional engineering plans rather than binding delivery commitments, and evolve with customer pilot feedback.

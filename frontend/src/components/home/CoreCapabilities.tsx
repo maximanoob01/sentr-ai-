@@ -82,7 +82,7 @@ const capabilities = [
         <path d="M11 3V19M2 8L11 13L20 8" stroke="currentColor" strokeWidth="1.5"/>
       </svg>
     ),
-    title: 'ERP & MES Integration',
+    title: 'ERP & System Integration',
     desc: 'Connect production, inventory and quality data to your existing enterprise systems, eliminating data silos across operations.',
   },
   {

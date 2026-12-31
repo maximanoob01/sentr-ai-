@@ -18,7 +18,6 @@ import awsLogo from '../assets/cloud solutions/aws.webp';
 import gcpLogo from '../assets/alliance logo/googlecloud-horiz.webp';
 import oracleLogo from '../assets/alliance logo/oracle.webp';
 import lenovoLogo from '../assets/lenvo.webp';
-import manufappSlateImg from '../assets/manfuapp/slate.webp';
 
 import alliance1 from '../assets/alliance logo/1.webp';
 import alliance3 from '../assets/alliance logo/3.webp';
@@ -96,16 +95,6 @@ const CONFIRMED_ALLIANCES: ConfirmedAlliance[] = [
     linkLabel: 'Explore Hardware Solutions →',
     linkTo: '/solutions/hardware',
   },
-  {
-    id: 'manufapp',
-    name: 'Manufapp MES',
-    category: 'Smart Factory & Industrial Execution',
-    logo: manufappSlateImg,
-    description:
-      'Shop-floor manufacturing execution integrating 9 core plant modules—inventory, planning, quality inspection, and preventive maintenance—with Aindri.',
-    linkLabel: 'Explore Manufacturing & MES →',
-    linkTo: '/industries/manufacturing',
-  },
 ];
 
 // PROVISIONAL_CONTENT: Alliance logo files 1.webp and 3.webp through 14.webp currently carry generic labels ("Alliance Partner 1"–"Alliance Partner 14") because original asset filenames lack company names; awaiting official partner company names and descriptions.
@@ -129,7 +118,7 @@ const PARTNER_TRACKS = [
   {
     title: 'Technology Alliances',
     summary:
-      'Cloud hyperscalers, enterprise software vendors, and cybersecurity leaders integrating with Aindri, Manufapp MES, and managed workplace stacks.',
+      'Cloud hyperscalers, enterprise software vendors, and cybersecurity leaders integrating with Aindri, cloud infrastructure, and managed workplace stacks.',
     bullets: [
       'Joint reference architectures for hybrid cloud and industrial AI',
       'Validated security, IAM/EDR, and backup interoperability',
@@ -177,9 +166,9 @@ const FEATURED_PAGES = [
   },
   {
     tag: 'Industry',
-    title: 'Manufacturing MES',
-    desc: 'Live shop-floor visibility and Manufapp production intelligence.',
-    to: '/industries/manufacturing',
+    title: 'Industrial Operations',
+    desc: 'Plant-wide visibility, video monitoring, and unified OT/IT security.',
+    to: '/industries/industrial-operations',
     cta: 'Learn More',
     image: cctvImg,
   },
@@ -346,7 +335,7 @@ export const PartnersPage: React.FC = () => {
                     <img
                       src={alliance.logo}
                       alt={alliance.name}
-                      className={alliance.id === 'manufapp' ? 'alliance-card__logo--cover' : 'alliance-card__logo'}
+                      className="alliance-card__logo"
                       loading="lazy"
                     />
                     {alliance.secondaryLogo && (
@@ -626,9 +615,6 @@ export const PartnersPage: React.FC = () => {
                 <h2 className="partners-explore__heading">
                   Real Solutions. Real Impact. A Smarter Future.
                 </h2>
-                <p className="partners-explore__sub">
-                  Discover our platforms, industry deployments, and engineering insights across AI, cloud, and cybersecurity.
-                </p>
                 <Link to="/solutions" className="partners-explore__all-link">
                   View All Solutions <span aria-hidden="true">&rarr;</span>
                 </Link>
@@ -636,9 +622,6 @@ export const PartnersPage: React.FC = () => {
 
               <div className="partners-blog-card">
                 <h3 className="partners-blog-card__title">Stay Inspired. Read Our Blog.</h3>
-                <p className="partners-blog-card__desc">
-                  Explore practical articles on intelligent monitoring, enterprise cloud, cybersecurity, and modern IT from the Sentr AI team.
-                </p>
                 <div className="partners-blog-card__bar">
                   <span className="partners-blog-card__bar-label">Latest insights &amp; guides</span>
                   <Link to="/blog" className="partners-blog-card__btn">

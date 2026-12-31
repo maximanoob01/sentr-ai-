@@ -41,7 +41,6 @@ const CybersecurityPage = lazy(() => import('./pages/CybersecurityPage').then((m
 const SolutionsPage = lazy(() => import('./pages/SolutionsPage').then((m) => ({ default: m.SolutionsPage })));
 const SolutionDetailPage = lazy(() => import('./pages/SolutionDetailPage').then((m) => ({ default: m.SolutionDetailPage })));
 const RoadmapPage = lazy(() => import('./pages/RoadmapPage').then((m) => ({ default: m.RoadmapPage })));
-const ManufacturingPage = lazy(() => import('./pages/ManufacturingPage').then((m) => ({ default: m.ManufacturingPage })));
 const HospitalityHealthcarePage = lazy(() => import('./pages/HospitalityHealthcarePage').then((m) => ({ default: m.HospitalityHealthcarePage })));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage').then((m) => ({ default: m.IndustryDetailPage })));
 const ResourceDetailPage = lazy(() => import('./pages/ResourceDetailPage').then((m) => ({ default: m.ResourceDetailPage })));
@@ -59,7 +58,6 @@ const CONTACT_SUBJECT_OPTIONS = [
   { label: 'Aindri — Intelligent Monitoring', inquiryType: 'indri' },
   { label: 'AI & Computer Vision Solutions', inquiryType: 'other' },
   { label: 'IoT & Industrial Automation', inquiryType: 'other' },
-  { label: 'Manufacturing / Manufapp MES', inquiryType: 'other' },
   { label: 'Cybersecurity Solutions', inquiryType: 'cybersecurity' },
   { label: 'Cloud Infrastructure (Azure / AWS)', inquiryType: 'cloud' },
   { label: 'Enterprise IT & Digital Workplace', inquiryType: 'enterprise-it' },
@@ -617,8 +615,7 @@ export const AppContent: React.FC = () => {
         <Route path="/solutions/enterprise-it" element={<EnterpriseITPage />} />
         <Route path="/solutions/cybersecurity" element={<CybersecurityPage />} />
         <Route path="/solutions/:slug" element={<SolutionDetailPage />} />
-        <Route path="/industries" element={<Navigate to="/industries/manufacturing" replace />} />
-        <Route path="/industries/manufacturing" element={<ManufacturingPage />} />
+        <Route path="/industries" element={<Navigate to="/industries/industrial-operations" replace />} />
         <Route path="/industries/hospitality-healthcare" element={<HospitalityHealthcarePage />} />
         <Route path="/industries/:slug" element={<IndustryDetailPage />} />
         <Route path="/cloud-solutions" element={<CloudSolutionsPage />} />

@@ -37,7 +37,6 @@ const FOOTER_SECTIONS: FooterSection[] = [
     id: 'industries',
     title: 'Industries',
     links: [
-      { label: 'Manufacturing', to: '/industries/manufacturing' },
       { label: 'Industrial Operations', to: '/industries/industrial-operations' },
       { label: 'Logistics & Warehousing', to: '/industries/logistics-warehousing' },
       { label: 'Automotive', to: '/industries/automotive' },

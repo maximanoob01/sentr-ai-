@@ -927,10 +927,10 @@ export const SolutionsPage: React.FC = () => {
               },
               {
                 tag: 'Industry',
-                title: 'Manufacturing MES',
-                desc: 'Real-time shop-floor visibility and Manufapp factory intelligence.',
-                cta: 'Explore Manufacturing',
-                href: '/industries/manufacturing',
+                title: 'Industrial Operations',
+                desc: 'Plant-wide visibility, video monitoring, and unified OT/IT security.',
+                cta: 'Explore Operations',
+                href: '/industries/industrial-operations',
                 variant: 'light',
               },
               {
